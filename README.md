@@ -491,12 +491,34 @@ npm.cmd test -- --watch=false
 ```
 
 La prueba HTTP utiliza una copia temporal de la base y verifica el CRUD, 404,
-CORS y escritura en JSON. Las pruebas Angular verifican el perfil activo,
+CORS y escritura en JSON. Reinicia el proceso real de json-server después de
+crear, modificar y eliminar, y vuelve a consultar los registros. La comprobación
+de persistencia registrada en [evidencias de la API](evidencias/semana-5/persistencia-api.json)
+utiliza cuatro procesos distintos y conserva intacta la base original.
+Para actualizar esa evidencia, ejecuta `npm.cmd run api:verificar -- --evidencia`.
+Las pruebas Angular verifican el perfil activo,
 la compatibilidad de cuentas anteriores, permisos, validaciones, copia SQLite,
-conservación del rol y fallos de conexión.
+conservación del rol y fallos de conexión. También reabren SQLite desde su
+almacenamiento para comprobar que el perfil guardado y la sesión se recuperan.
 
 Documentación de referencia: [JSON Server 0.17.4](https://github.com/typicode/json-server/tree/v0.17.4)
 y [configuración HTTP de Angular](https://angular.dev/guide/http/setup).
+
+## Proyecto independiente de publicaciones
+
+[PublicacionesApi](proyectos/PublicacionesApi/README.md) es un proyecto Ionic
+Angular separado para gestionar publicaciones con JSONPlaceholder. Incluye
+configuración, dependencias y pruebas propias. No incorpora accesos ni
+funciones adicionales a la interfaz de pacientes de AgendaDental.
+
+Implementa listado y consulta por ID, creación, reemplazo, actualización parcial
+y eliminación. La interfaz identifica las escrituras como simuladas y muestra
+su respuesta separada de los datos consultados al servidor.
+
+Para ejecutarlo desde su carpeta, utiliza `npm.cmd ci` y `npm.cmd start`.
+Abre http://127.0.0.1:8102/. El README del proyecto explica las pruebas y la
+compilación. La validación de AgendaDental se limita a su carpeta `src` para
+mantener independientes las suites de ambos proyectos.
 
 ## Evidencias
 

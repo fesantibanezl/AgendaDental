@@ -4,15 +4,16 @@ import { vi } from 'vitest';
 import { Api, ErrorApi } from './api';
 import { PerfilApiService } from './perfil-api.service';
 import { SesionService } from '../acceso/sesion.service';
-import { prepararPersistencia } from '../persistencia/pruebas.helper';
+import { prepararPersistencia, StoragePrueba } from '../persistencia/pruebas.helper';
 
 describe('Mi perfil con API y copia SQLite', () => {
   let servicio: PerfilApiService;
   let sesion: SesionService;
+  let storage: StoragePrueba;
   const datos = { nombre: 'Paciente', apellido: 'Actualizado', correo: 'actualizado@example.com' };
   let api: { obtener: ReturnType<typeof vi.fn>; crear: ReturnType<typeof vi.fn>; modificar: ReturnType<typeof vi.fn> };
   beforeEach(async () => {
-    await prepararPersistencia();
+    ({ storage } = await prepararPersistencia());
     api = { obtener: vi.fn(() => of({ ...datos, id: 'dental07' })),
       crear: vi.fn(() => of({ ...datos, id: 'dental07' })),
       modificar: vi.fn(() => of({ ...datos, id: 'dental07' })) };
@@ -22,6 +23,15 @@ describe('Mi perfil con API y copia SQLite', () => {
     servicio = TestBed.inject(PerfilApiService);
   });
   afterEach(() => vi.unstubAllGlobals());
+  it('recupera el perfil guardado y la sesión al reabrir SQLite desde almacenamiento', async () => {
+    await servicio.guardar(datos);
+    TestBed.resetTestingModule();
+    await prepararPersistencia(storage);
+    const reabierta = TestBed.inject(SesionService);
+    expect((await reabierta.verificarSesion())?.correo).toBe(datos.correo);
+    expect(reabierta.perfil()?.usuario).toBe('dental07');
+    expect(reabierta.esGestion()).toBe(false);
+  });
   it('consulta exclusivamente la cuenta activa y conserva la respuesta en SQLite', async () => {
     expect(await servicio.consultar()).toBe(true);
     expect(api.obtener).toHaveBeenCalledWith('dental07');

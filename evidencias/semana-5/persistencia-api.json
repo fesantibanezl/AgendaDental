@@ -1,0 +1,14 @@
+{
+  "fechaUTC": "2026-11-30T16:11:44.887Z",
+  "resultado": "APROBADO",
+  "procesosDistintos": 4,
+  "comprobaciones": [
+    "POST conservado al reiniciar",
+    "PUT conservado al reiniciar",
+    "DELETE conservado al reiniciar",
+    "Consulta por ID",
+    "Respuesta 404",
+    "CORS",
+    "Base original sin modificaciones"
+  ]
+}

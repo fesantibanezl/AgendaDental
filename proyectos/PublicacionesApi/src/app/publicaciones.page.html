@@ -1,0 +1,58 @@
+<ion-header><ion-toolbar><ion-title>Publicaciones</ion-title></ion-toolbar></ion-header>
+<ion-content>
+  <main [attr.aria-busy]="ocupado()">
+    <h1>Gestión de publicaciones</h1>
+    <p class="nota">JSONPlaceholder simula las escrituras: crear, editar y eliminar no conserva cambios en el servidor. Las publicaciones consultadas mantienen sus datos originales.</p>
+    @if (ocupado()) { <p role="status"><ion-spinner name="dots"></ion-spinner> Procesando solicitud…</p> }
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    @if (mensaje()) { <p role="status">{{ mensaje() }}</p> }
+    <ion-card>
+      <ion-card-header><ion-card-title>Consultar por ID</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <ion-input label="ID de publicación" labelPlacement="stacked" fill="outline" type="number" min="1" [(ngModel)]="consultaId" [disabled]="ocupado()"></ion-input>
+        <ion-button (click)="consultar(consultaId, formulario)" [disabled]="ocupado()">Consultar</ion-button>
+      </ion-card-content>
+    </ion-card>
+    <ion-card>
+      <ion-card-header><ion-card-title>{{ seleccionado() === null ? 'Crear publicación' : 'Editar publicación ' + seleccionado() }}</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <form #formulario="ngForm" (ngSubmit)="guardar(formulario)" novalidate>
+          <ion-input label="ID del autor" labelPlacement="stacked" fill="outline" type="number" name="userId" min="1" required [(ngModel)]="borrador.userId" [disabled]="ocupado()"></ion-input>
+          <ion-input label="Título" labelPlacement="stacked" fill="outline" name="title" required [(ngModel)]="borrador.title" [disabled]="ocupado()"></ion-input>
+          <ion-textarea label="Contenido" labelPlacement="stacked" fill="outline" name="body" required autoGrow [(ngModel)]="borrador.body" [disabled]="ocupado()"></ion-textarea>
+          <div class="acciones">
+            <ion-button type="submit" [disabled]="ocupado()">{{ seleccionado() === null ? 'Crear' : 'Guardar cambios' }}</ion-button>
+            @if (seleccionado() !== null) {
+              <ion-button type="button" fill="outline" (click)="guardar(formulario, true)" [disabled]="ocupado()">Actualizar solo título</ion-button>
+            }
+            <ion-button type="button" fill="outline" (click)="nuevo(formulario)" [disabled]="ocupado()">Nueva publicación</ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+    @if (respuesta(); as resultado) {
+      <ion-card>
+        <ion-card-header><ion-card-title>Respuesta de la operación simulada</ion-card-title></ion-card-header>
+        <ion-card-content>
+          <p>ID: {{ resultado.id }} · Autor: {{ resultado.userId }}</p>
+          <h2>{{ resultado.title }}</h2><p class="respuesta">{{ resultado.body }}</p>
+          <p class="nota">Esta respuesta no confirma persistencia. Un ID devuelto al crear puede no estar disponible para consultas posteriores.</p>
+        </ion-card-content>
+      </ion-card>
+    }
+    <h2>Publicaciones consultadas al servidor</h2>
+    <ion-button fill="outline" (click)="cargar()" [disabled]="ocupado()">Actualizar lista</ion-button>
+    <div class="publicaciones">
+      @for (post of lista(); track post.id) {
+        <ion-card>
+          <ion-card-header><ion-card-subtitle>ID {{ post.id }} · Autor {{ post.userId }}</ion-card-subtitle><ion-card-title>{{ post.title }}</ion-card-title></ion-card-header>
+          <ion-card-content>
+            <p>{{ post.body }}</p>
+            <ion-button (click)="consultar(post.id, formulario)" [disabled]="ocupado()">Consultar y editar</ion-button>
+            <ion-button color="danger" fill="outline" (click)="eliminar(post)" [disabled]="ocupado()">Eliminar</ion-button>
+          </ion-card-content>
+        </ion-card>
+      } @empty { @if (!ocupado() && !error()) { <p>No hay publicaciones disponibles.</p> } }
+    </div>
+  </main>
+</ion-content>
