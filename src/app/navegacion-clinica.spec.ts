@@ -13,8 +13,9 @@ import { AppRoutingModule } from './app-routing.module';
 import { HomePage } from './home/home.page';
 import { ProfesionalesPage } from './profesionales/profesionales.page';
 import { ReservarCitaPage } from './reservar-cita/reservar-cita.page';
+import { PerfilPage } from './perfil/perfil.page';
 
-describe('navegación clínica de Semana 4', () => {
+describe('navegación clínica', () => {
   const perfil = signal<PerfilPaciente | null>(null);
   const paciente: PerfilPaciente = {
     usuario: 'ana01', nombre: 'Ana', apellido: 'Prueba', correo: 'ana@example.com',
@@ -38,7 +39,7 @@ describe('navegación clínica de Semana 4', () => {
 
   afterEach(() => localStorage.removeItem('agendadental.citas.v1'));
 
-  it.each(['/home', '/profesionales', '/home/mis-datos', '/home/experiencia-laboral', '/home/certificaciones'])('envía al login el acceso sin sesión a %s', async ruta => {
+  it.each(['/home', '/perfil', '/profesionales', '/home/mis-datos', '/home/experiencia-laboral', '/home/certificaciones'])('envía al login el acceso sin sesión a %s', async ruta => {
     await harness.navigateByUrl(ruta);
     expect(TestBed.inject(Router).url).toBe('/login');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Agenda Dental');
@@ -58,10 +59,12 @@ describe('navegación clínica de Semana 4', () => {
     expect(equipo.profesionales()).toHaveLength(1);
   });
 
-  it('deja los datos del paciente en Inicio y abre la categoría profesional en una página aparte', async () => {
+  it('muestra los accesos de Inicio sin el formulario del paciente y abre la categoría profesional', async () => {
     perfil.set(paciente);
     await harness.navigateByUrl('/home', HomePage);
-    expect(harness.routeNativeElement?.querySelector('app-mis-datos')).not.toBeNull();
+    expect(TestBed.inject(Router).url).toBe('/home');
+    expect(harness.routeNativeElement?.querySelector('app-mis-datos')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('form')).toBeNull();
     expect(harness.routeNativeElement?.querySelector('app-experiencia-laboral')).toBeNull();
     expect(harness.routeNativeElement?.querySelector('app-certificaciones')).toBeNull();
     expect(harness.routeNativeElement?.querySelector('ion-segment')).toBeNull();
@@ -72,6 +75,29 @@ describe('navegación clínica de Semana 4', () => {
     harness.detectChanges();
     expect(TestBed.inject(Router).url).toBe('/profesionales');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Profesionales y certificaciones');
+  });
+
+  it('abre los datos del paciente exclusivamente desde Mi perfil y permite volver a Inicio', async () => {
+    perfil.set(paciente);
+    await harness.navigateByUrl('/home', HomePage);
+    const acceso = harness.routeNativeElement?.querySelector<HTMLAnchorElement>('a[href="/perfil"]');
+    expect(acceso?.textContent).toContain('Mi perfil');
+    acceso!.click();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+    expect(TestBed.inject(Router).url).toBe('/perfil');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Mi perfil');
+    expect(harness.routeNativeElement?.querySelector('app-mis-datos')).not.toBeNull();
+    expect(harness.routeNativeElement?.querySelector('form')).not.toBeNull();
+    await harness.navigateByUrl('/home', HomePage);
+    expect(harness.routeNativeElement?.querySelector('app-mis-datos')).toBeNull();
+  });
+
+  it('redirige el enlace antiguo de datos del paciente a Mi perfil', async () => {
+    perfil.set(paciente);
+    await harness.navigateByUrl('/home/mis-datos', PerfilPage);
+    expect(TestBed.inject(Router).url).toBe('/perfil');
+    expect(harness.routeNativeElement?.querySelector('app-mis-datos')).not.toBeNull();
   });
 
   it.each(['/home/experiencia-laboral', '/home/certificaciones'])('redirige el enlace antiguo %s a la categoría profesional', async ruta => {
@@ -135,7 +161,7 @@ describe('navegación clínica de Semana 4', () => {
     expect(TestBed.inject(Router).url).toBe('/no-encontrada');
     for (const ruta of ['/home','/login','/registro']) {
       await harness.navigateByUrl(ruta);
-      expect(TestBed.inject(Router).url).toBe('/home/mis-datos');
+      expect(TestBed.inject(Router).url).toBe('/home');
     }
   });
 
