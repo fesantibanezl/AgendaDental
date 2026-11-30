@@ -1,7 +1,7 @@
 {
-  "fechaUTC": "2026-11-30T18:23:32.146171+00:00",
+  "fechaUTC": "2026-11-30T18:39:26.179096+00:00",
   "rama": "semana-5",
-  "estado": "Compilación y pruebas automatizadas aprobadas; validación física pendiente",
+  "estado": "Validación física parcial; APK 1.0.1 compilado para corregir el acceso a la API HTTP",
   "pruebas": {
     "AgendaDental": {
       "archivos": 22,
@@ -39,9 +39,12 @@
   "apk": [
     {
       "archivo": "AgendaDental-S5-debug.apk",
-      "bytes": 15900721,
-      "sha256": "7144428c8df9feb6087b756d377da9337fc16457f976696b47fb3d66401701be",
-      "firmaAPK": "Verificada con apksigner; esquema v2"
+      "bytes": 15459929,
+      "sha256": "057726b1f1f4c1ed234a0890a32d255b338ce88153cc0e4268f1d6f743805c8b",
+      "firmaAPK": "Verificada con apksigner; esquema v2",
+      "versionCode": 2,
+      "versionName": "1.0.1",
+      "certificadoActualizacion": "Coincide con el APK 1.0 anterior, verificado con apksigner"
     },
     {
       "archivo": "Publicaciones-S5-debug.apk",
@@ -53,8 +56,9 @@
   "conexionTelefono": {
     "tipo": "Wi-Fi",
     "apiUrl": "http://192.168.1.87:3000",
-    "servidorLANIniciadoPorAgente": false,
-    "firewallModificado": false
+    "servidorLANIniciadoPorAgente": true,
+    "firewallModificado": false,
+    "preflightApp": "HTTP 204; origen https://localhost y métodos de escritura permitidos"
   },
   "coberturaCriterios": [
     {
@@ -68,7 +72,7 @@
     {
       "area": "Plugins",
       "evidencia": "Cámara, ubicación y mapas integrados; pruebas unitarias y compilación nativa aprobadas",
-      "pendiente": "Captura, permisos, coordenadas y mapa en teléfono real"
+      "pendiente": "Recuperación de foto, coordenadas y mapa en teléfono real; la captura fue confirmada por el usuario"
     },
     {
       "area": "Rendimiento",
@@ -77,9 +81,28 @@
     }
   ],
   "limitaciones": [
-    "El usuario realizará la instalación y la revisión física en su Redmi 13C 5G.",
+    "El usuario confirmó pruebas físicas parciales; falta volver a probar el guardado por API con la versión 1.0.1.",
     "El mapa usa Google Maps JavaScript con Demo Key, no una clave autorizada para el SDK nativo.",
     "La dirección IP de la API corresponde al computador al compilar; si cambia, hay que recompilar.",
     "No se atribuye persistencia real a JSONPlaceholder."
-  ]
+  ],
+  "pruebasFisicas": {
+    "fuente": "Reporte del usuario sobre su Redmi 13C 5G",
+    "confirmadas": [
+      "Instalación y apertura de AgendaDental",
+      "Captura de fotos",
+      "Acceso al servidor desde el navegador del teléfono"
+    ],
+    "pendientes": [
+      "Guardar perfil por API con el APK actualizado 1.0.1",
+      "Recuperar foto al reabrir",
+      "Ubicación y visualización del mapa"
+    ]
+  },
+  "correccionAndroid": {
+    "problemaDetectado": "La vista HTTPS no tenía habilitado el acceso a la API HTTP local",
+    "ajuste": "android.allowMixedContent = true para el prototipo; tráfico HTTP permitido por el manifest debug",
+    "verificacion": "Configuración comprobada dentro del APK 1.0.1; compilación y firma aprobadas",
+    "resultadoTelefono": "Pendiente de nueva prueba del usuario"
+  }
 }

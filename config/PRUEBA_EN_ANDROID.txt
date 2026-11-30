@@ -1,7 +1,8 @@
 PRUEBA MANUAL EN ANDROID — SEMANA 5
 
 Archivos
-AgendaDental-S5-debug.apk: aplicación de la clínica dental.
+AgendaDental-S5-debug.apk: aplicación de la clínica dental, versión 1.0.1.
+Esta actualización habilita el acceso a la API HTTP desde la vista de Android.
 Publicaciones-S5-debug.apk: proyecto independiente de JSONPlaceholder.
 Son APK de depuración para evaluación. No necesitan depuración USB para
 instalarse manualmente. Requieren Android 7.0 o posterior y una WebView actual.
@@ -76,5 +77,7 @@ de AgendaDental ni las cuentas de paciente.
 Estado de verificación
 Ambos proyectos tienen APK compilado y firma verificada. Aprobaron 161 pruebas
 unitarias de AgendaDental y 10 de Publicaciones, además de las comprobaciones
-HTTP de ambas API. La instalación y las pruebas físicas del teléfono quedan
-a cargo del usuario; no se registran como realizadas.
+HTTP de ambas API. El usuario confirmó la instalación y la captura de fotos
+en su Redmi 13C 5G. También confirmó que el servidor responde desde el navegador
+del teléfono. Quedan pendientes el guardado por API con la actualización 1.0.1,
+la recuperación de la foto al reabrir y las pruebas de ubicación y mapa.

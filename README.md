@@ -483,7 +483,10 @@ servidor de perfiles reales. CORS se configura en el servidor.
 - Emulador Android Studio: cambia `apiUrl` a `http://10.0.2.2:3000`, o utiliza
   `http://localhost:3000` junto con `adb reverse tcp:3000 tcp:3000`.
 
-El manifest de depuración permite HTTP para la API local. Tras cambiar la
+El manifest de depuración permite HTTP para la API local. La configuración
+`android.allowMixedContent` permite acceder a esa API desde la vista HTTPS de
+Capacitor en este prototipo. Esta configuración corresponde a la prueba local;
+un despliegue de producción requiere una API HTTPS. Tras cambiar la
 dirección, recompila con `npm.cmd run build` y sincroniza con
 `npx.cmd cap sync android`.
 
@@ -567,8 +570,9 @@ como alternativa; eso no sustituye la prueba de captura nativa en Android.
 
 No se añaden permisos de almacenamiento: la configuración no utiliza
 saveToGallery. El plugin delega la captura Android a la aplicación de cámara
-del sistema. La prueba física de cámara y la visualización autorizada del mapa
-deben realizarse en Android antes de la entrega.
+del sistema. El usuario confirmó que la captura funciona en su Redmi 13C 5G.
+Quedan por comprobar la recuperación de la foto al reabrir y la visualización
+autorizada del mapa en ese teléfono.
 
 Fuentes: [Google Maps](https://capacitorjs.com/docs/apis/google-maps),
 [Geolocation](https://capacitorjs.com/docs/apis/geolocation) y
@@ -579,8 +583,10 @@ Capacitor sincroniza los cuatro plugins nativos. Se generaron los APK de
 depuración de ambos proyectos y se verificaron sus firmas. AgendaDental cuenta
 con 161 pruebas unitarias aprobadas y PublicacionesApi con 10. La API local
 superó la prueba de persistencia entre reinicios y JSONPlaceholder respondió a
-los cinco métodos HTTP. La Demo Key está configurada; quedan pendientes las
-pruebas físicas de instalación, cámara, ubicación y visualización del mapa.
+los cinco métodos HTTP. El usuario confirmó la instalación y la captura de
+fotos en su Redmi 13C 5G. La Demo Key está configurada; quedan pendientes la
+validación del guardado por API con el APK corregido, la recuperación de la
+foto al reabrir, la ubicación y la visualización del mapa.
 
 ## Evidencias
 
