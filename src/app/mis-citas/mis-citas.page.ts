@@ -20,13 +20,17 @@ export class MisCitasPage implements OnDestroy {
 
   readonly perfil = this.sesion.perfil;
   readonly citas = this.agenda.misCitas;
+  readonly filtroEstado = signal('Todas');
+  readonly citasFiltradas = computed(() => this.citas().filter(cita => this.filtroEstado() === 'Todas' || cita.estado === this.filtroEstado()));
   readonly detalle = computed(() => this.citas().find(cita => cita.id === this.seleccion()) ?? null);
   readonly confirmarCancelacion = signal(false);
   readonly error = signal('');
+  readonly procesando = signal(false);
 
   // Actualiza la lista al volver de una reserva o abrir la página.
-  ionViewWillEnter(): void {
-    this.agenda.sincronizar();
+  async ionViewWillEnter(): Promise<void> {
+    try { await this.agenda.sincronizar(); }
+    catch { this.error.set('No pudimos actualizar las citas. Vuelve a intentarlo.'); }
   }
 
   // AnimationController anima el saludo cuando termina la entrada a la página.
@@ -56,25 +60,32 @@ export class MisCitasPage implements OnDestroy {
   }
 
   // Confirma la cancelación y actualiza la cita mostrada sin salir del detalle.
-  cancelarCita(): void {
+  async cancelarCita(): Promise<void> {
+    if (this.procesando()) return;
     const cita = this.detalle();
     if (!cita) return;
     this.error.set('');
+    this.procesando.set(true);
     try {
-      if (!this.agenda.cancelar(cita.id)) {
-        this.agenda.sincronizar();
+      if (!await this.agenda.cancelar(cita.id)) {
+        await this.agenda.sincronizar();
         this.error.set('La cita ya no está disponible para cancelar.');
       }
       this.confirmarCancelacion.set(false);
     } catch {
       this.error.set('No pudimos cancelar la cita. Vuelve a intentarlo.');
-    }
+    } finally { this.procesando.set(false); }
   }
 
-  cerrarSesion(): void {
+  async cerrarSesion(): Promise<void> {
+    if (this.procesando()) return;
     this.cerrarDetalle();
-    this.sesion.salir();
-    void this.nav.navigateRoot(['/login'], { replaceUrl: true });
+    this.procesando.set(true);
+    try {
+      await this.sesion.salir();
+      await this.nav.navigateRoot(['/login'], { replaceUrl: true });
+    } catch { this.error.set('No pudimos completar el cierre de sesión. Vuelve a intentarlo.'); }
+    finally { this.procesando.set(false); }
   }
 
   ngOnDestroy(): void {

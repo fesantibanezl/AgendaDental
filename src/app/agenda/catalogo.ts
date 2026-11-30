@@ -8,17 +8,66 @@ export const PRESTACIONES = [
 
 type PrestacionId = typeof PRESTACIONES[number]['id'];
 
-interface Profesional {
+export interface Profesional {
   id: string;
-  nombre: string;
+  readonly nombre: string;
+  nombreCompleto: string;
+  tratamiento: 'Dra.' | 'Dr.';
+  especialidad: string;
+  clinica: string;
+  anioIngreso: number;
+  correo: string;
+  nacionalidad: string;
+  formacion: string;
+  idiomas: readonly string[];
+  resena: string;
   prestaciones: readonly PrestacionId[];
 }
 
-// Cada profesional ficticio está asociado a las prestaciones que puede atender.
-export const PROFESIONALES: readonly Profesional[] = [
-  { id: 'camila', nombre: 'Dra. Camila Fuentes', prestaciones: ['evaluacion', 'limpieza'] },
-  { id: 'diego', nombre: 'Dr. Diego Morales', prestaciones: ['limpieza', 'evaluacion'] },
-  { id: 'valentina', nombre: 'Dra. Valentina Rojas', prestaciones: ['ortodoncia'] },
-  { id: 'nicolas', nombre: 'Dr. Nicolás Herrera', prestaciones: ['restauracion'] },
-  { id: 'sofia', nombre: 'Dra. Sofía Muñoz', prestaciones: ['odontopediatria'] },
+// Datos ficticios para la demostración; se conservan los IDs usados por citas y antecedentes.
+const FICHAS_PROFESIONALES: readonly Omit<Profesional, 'nombre'>[] = [
+  {
+    id: 'camila', nombreCompleto: 'Camila Andrea Fuentes Rojas', tratamiento: 'Dra.',
+    especialidad: 'Odontología general', clinica: 'Clínica AgendaDental', anioIngreso: 2019,
+    correo: 'camila.fuentes@example.com', nacionalidad: 'Chilena', formacion: 'Cirujana dentista',
+    idiomas: ['Español', 'Inglés'], prestaciones: ['evaluacion', 'limpieza'],
+    resena: 'Atención de odontología general, evaluación y cuidado preventivo de la salud bucal.',
+  },
+  {
+    id: 'diego', nombreCompleto: 'Diego Andrés Morales Soto', tratamiento: 'Dr.',
+    especialidad: 'Odontología general', clinica: 'Clínica AgendaDental', anioIngreso: 2021,
+    correo: 'diego.morales@example.com', nacionalidad: 'Chilena', formacion: 'Cirujano dentista',
+    idiomas: ['Español'], prestaciones: ['limpieza', 'evaluacion'],
+    resena: 'Evaluación dental y atención preventiva, con una explicación clara de cada visita.',
+  },
+  {
+    id: 'valentina', nombreCompleto: 'Valentina Isabel Rojas Pérez', tratamiento: 'Dra.',
+    especialidad: 'Ortodoncia', clinica: 'Clínica AgendaDental', anioIngreso: 2018,
+    correo: 'valentina.rojas@example.com', nacionalidad: 'Argentina', formacion: 'Odontóloga con formación en ortodoncia',
+    idiomas: ['Español', 'Inglés'], prestaciones: ['ortodoncia'],
+    resena: 'Atención de ortodoncia y acompañamiento durante los controles del tratamiento.',
+  },
+  {
+    id: 'nicolas', nombreCompleto: 'Nicolás Alejandro Herrera Díaz', tratamiento: 'Dr.',
+    especialidad: 'Odontología restauradora', clinica: 'Clínica AgendaDental', anioIngreso: 2020,
+    correo: 'nicolas.herrera@example.com', nacionalidad: 'Chilena', formacion: 'Cirujano dentista',
+    idiomas: ['Español'], prestaciones: ['restauracion'],
+    resena: 'Atención orientada a la restauración dental y al seguimiento de cada paciente.',
+  },
+  {
+    id: 'sofia', nombreCompleto: 'Sofía Belén Muñoz Castro', tratamiento: 'Dra.',
+    especialidad: 'Odontopediatría', clinica: 'Clínica AgendaDental', anioIngreso: 2022,
+    correo: 'sofia.munoz@example.com', nacionalidad: 'Peruana', formacion: 'Cirujana dentista con formación en odontopediatría',
+    idiomas: ['Español', 'Inglés'], prestaciones: ['odontopediatria'],
+    resena: 'Atención dental infantil y orientación a las familias durante las visitas a la clínica.',
+  },
 ];
+
+// La etiqueta de las reservas se deriva del nombre completo, sin guardar otra copia.
+export const PROFESIONALES: readonly Profesional[] = FICHAS_PROFESIONALES.map(persona => ({
+  ...persona, nombre: `${persona.tratamiento} ${persona.nombreCompleto}`,
+}));
+
+export function antiguedadEnClinica(persona: Pick<Profesional, 'anioIngreso'>, anioActual = new Date().getFullYear()): number {
+  return Math.max(0, anioActual - persona.anioIngreso);
+}

@@ -1,0 +1,8 @@
+> ng.cmd generate page no-encontrada --standalone=false --spec=false --project=app
+CREATE src/app/no-encontrada/no-encontrada-routing.module.ts (389 bytes)
+CREATE src/app/no-encontrada/no-encontrada.module.ts (541 bytes)
+CREATE src/app/no-encontrada/no-encontrada.page.html (329 bytes)
+CREATE src/app/no-encontrada/no-encontrada.page.ts (320 bytes)
+CREATE src/app/no-encontrada/no-encontrada.page.scss (0 bytes)
+UPDATE src/app/app-routing.module.ts (1841 bytes)
+[OK] Generated page!

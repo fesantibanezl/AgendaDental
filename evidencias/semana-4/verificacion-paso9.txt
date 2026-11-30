@@ -1,0 +1,79 @@
+AgendaDental - Paso 9 de Semana 4
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+Rama: semana-4.
+
+OBJETIVO
+Ampliar la presencia pertinente de Angular Material y documentar los componentes
+reutilizables, atendiendo la retroalimentación de Semana 3.
+
+CAMBIOS
+Profesionales
+- Campo Material de búsqueda por nombre o especialidad con etiqueta visible.
+- Admite texto sin tildes, diferencias de mayúsculas y espacios sobrantes.
+- Botón Material Limpiar, con nombre accesible y retorno del foco al campo.
+- Selector Material por prestación, combinado con la búsqueda.
+- Contador de resultados con anuncio accesible y singular/plural coherente.
+- Estado vacío con Mostrar todo el equipo, que restablece ambos filtros.
+- Las fichas y acciones de reserva conservan los datos e IDs del catálogo SQLite.
+
+Mis citas
+- Selector Material para todas, confirmadas y canceladas, con contador.
+- Filtrar no modifica ni elimina citas del historial.
+- Si no hay coincidencias, permite Mostrar todas las citas.
+- El detalle consulta todas las citas de la cuenta activa; por eso permanece
+  abierto si cancelar retira la cita del filtro de confirmadas.
+
+InsigniaEstado
+- Mantiene su entrada estado y se presenta mediante mat-chip-set/mat-chip.
+- Se reutiliza en Inicio, Mis citas y el modal de detalle.
+- El estado se expresa con texto y color: confirmada en verde y cancelada neutra.
+
+Coherencia y arquitectura
+- Material comparte la fuente de Ionic con respaldo sans-serif mediante
+  mat.theme y usa los colores de AgendaDental mediante mat.theme-overrides.
+- Los chips se personalizan con mat.chips-overrides, sin modificar CSS interno.
+- Se conservan los calendarios Material en Reserva, Registro, Mis Datos y
+  Certificaciones; textos en español y adaptador de fecha existente.
+- Se mantienen Ionic para navegación, segmentos, tarjetas, modales y alertas;
+  NgModules, standalone:false y carga diferida permanecen en uso.
+- Inventario completo: inventario-componentes-paso9.txt. Continúan los cinco
+  componentes propios reutilizables; no se cuentan librerías/directivas como
+  componentes propios adicionales.
+- Se usa Angular Material 21.2.14 ya instalado, sin añadir dependencias.
+
+VERIFICACIÓN
+pruebas-paso9.txt: 116 pruebas aprobadas en 15 archivos.
+Incluye búsqueda por nombre/especialidad, tildes, combinación de filtros,
+prestaciones de reserva, historial sin pérdida y detalle tras cancelación.
+lint-paso9.txt: aprobado.
+compilacion-paso9.txt: compilación de producción aprobada, incluyendo los
+mixins de tema y tipografía Material.
+android-paso9.txt: cap sync android aprobado con la versión compilada actual.
+navegacion-paso9.txt: seis comprobaciones de Chrome con contexto aislado y datos
+ficticios. Incluyen búsqueda, filtros, reserva con selección, limpieza, catálogo
+sin modificaciones, historial y modal tras cancelar, calendario y color principal.
+Se comprobó la apertura de selectores mediante teclado, la tipografía calculada
+con respaldo sans-serif y la ausencia de desbordamiento horizontal a 320 px.
+No se observaron excepciones JavaScript sin controlar.
+
+REVISIÓN VISUAL
+Anchos de 320, 390 y 1280 px, con capturas:
+busqueda-profesionales-320-paso9.png
+filtros-profesionales-escritorio-paso9.png
+filtro-citas-escritorio-paso9.png
+detalle-chip-movil-paso9.png
+historial-chips-movil-paso9.png
+
+ALCANCE
+No se cambia el esquema de SQLite, la sesión, los permisos, el CRUD ni las
+reglas de agendamiento. Las pruebas usan exclusivamente registros ficticios.
+Los cambios siguen locales en semana-4, sin push, merges ni publicaciones.
+Se conserva el archivo de extensiones previo del usuario.
+La ejecución en Android Studio/emulador y la preparación de la entrega
+corresponden al siguiente paso del plan; cap sync no sustituye la prueba nativa.
+
+REFERENCIAS
+Documentación de Angular Material y API SCSS de la versión instalada:
+https://material.angular.dev/components/select/overview
+https://material.angular.dev/components/chips/overview
+https://material.angular.dev/guide/theming

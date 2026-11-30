@@ -1,0 +1,23 @@
+SQLite 3.50.4: base temporal en memoria; no se modifica la app.
+test_01_creacion_idempotente_y_relaciones (__main__.EsquemaAgendaDental.test_01_creacion_idempotente_y_relaciones) ... ok
+test_02_usuario_normalizado_y_unico (__main__.EsquemaAgendaDental.test_02_usuario_normalizado_y_unico) ... ok
+test_03_verificador_y_sal_no_contrasena_original (__main__.EsquemaAgendaDental.test_03_verificador_y_sal_no_contrasena_original) ... ok
+test_04_perfiles_anteriores_y_datos_unicode (__main__.EsquemaAgendaDental.test_04_perfiles_anteriores_y_datos_unicode) ... ok
+test_05_rut_unico_y_formato_canonico (__main__.EsquemaAgendaDental.test_05_rut_unico_y_formato_canonico) ... ok
+test_06_telefono_y_nacimiento (__main__.EsquemaAgendaDental.test_06_telefono_y_nacimiento) ... ok
+test_07_sesion_unica_y_cierre_sin_borrar_cuenta (__main__.EsquemaAgendaDental.test_07_sesion_unica_y_cierre_sin_borrar_cuenta) ... ok
+test_08_claves_foraneas_y_oferta (__main__.EsquemaAgendaDental.test_08_claves_foraneas_y_oferta) ... ok
+test_09_bloque_ocupado_y_regla_diaria (__main__.EsquemaAgendaDental.test_09_bloque_ocupado_y_regla_diaria) ... ok
+test_10_cancelar_libera_bloque_y_conserva_historial (__main__.EsquemaAgendaDental.test_10_cancelar_libera_bloque_y_conserva_historial) ... ok
+test_11_horarios_fechas_e_historial (__main__.EsquemaAgendaDental.test_11_horarios_fechas_e_historial) ... ok
+test_12_experiencia_condicional (__main__.EsquemaAgendaDental.test_12_experiencia_condicional) ... ok
+test_13_certificacion_condicional_y_fechas_reales (__main__.EsquemaAgendaDental.test_13_certificacion_condicional_y_fechas_reales) ... ok
+test_14_crud_de_antecedentes (__main__.EsquemaAgendaDental.test_14_crud_de_antecedentes) ... ok
+test_15_borrados_no_dejan_huerfanos (__main__.EsquemaAgendaDental.test_15_borrados_no_dejan_huerfanos) ... ok
+test_16_importacion_atomica_y_marcador (__main__.EsquemaAgendaDental.test_16_importacion_atomica_y_marcador) ... ok
+test_17_semillas_conservan_catalogo_actual (__main__.EsquemaAgendaDental.test_17_semillas_conservan_catalogo_actual) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.067s
+
+OK

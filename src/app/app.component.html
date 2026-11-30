@@ -1,3 +1,20 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  @if (sesion.estado() === 'listo') {
+    <ion-router-outlet></ion-router-outlet>
+  } @else {
+    <ion-header><ion-toolbar><ion-title>Agenda Dental</ion-title></ion-toolbar></ion-header>
+    <ion-content>
+      <main class="agenda-screen">
+        @if (sesion.estado() === 'error') {
+          <h1>No pudimos abrir tus datos</h1>
+          <p role="alert">{{ sesion.errorPreparacion() }}</p>
+          <ion-button (click)="preparar()">Reintentar</ion-button>
+        } @else {
+          <h1>Preparando tus datos</h1>
+          <p role="status">Espera un momento mientras abrimos Agenda Dental.</p>
+          <ion-spinner aria-label="Preparando datos"></ion-spinner>
+        }
+      </main>
+    </ion-content>
+  }
 </ion-app>

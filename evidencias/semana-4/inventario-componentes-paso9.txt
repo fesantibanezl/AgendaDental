@@ -1,0 +1,68 @@
+AgendaDental - Inventario de componentes del paso 9
+Fecha: 28 de noviembre de 2026. Rama: semana-4.
+
+ANGULAR MATERIAL
+MatFormField + MatInput
+  Profesionales: buscar por nombre o especialidad con etiqueta visible.
+  Registro/Mis Datos: fecha de nacimiento.
+  Reservar cita: fecha de la cita.
+  Certificaciones: obtención y vencimiento condicional.
+
+MatSelect
+  Profesionales: prestación, combinado con la búsqueda de texto.
+  Mis citas: todas, confirmadas o canceladas, con contador y estado vacío.
+
+MatButton
+  Profesionales: Limpiar búsqueda; retorna el foco al campo de búsqueda.
+
+MatChips
+  InsigniaEstado: estado con texto y color, sin acción interactiva ficticia.
+  Se reutiliza mediante TarjetaCita en Inicio/Mis citas y directamente en el
+  detalle de la cita. La entrada pública sigue siendo estado.
+
+MatDatepicker
+  Reservar cita, Registro, Mis Datos de Home/Perfil y Certificaciones de gestión.
+  Se conserva el adaptador de fechas y los textos de calendario en español.
+
+MÓDULOS Y ESTILO
+ProfesionalesPageModule: MatSelectModule, MatButtonModule y módulos de campo/input
+exportados desde ComponentsModule.
+MisCitasPageModule: MatSelectModule y campo exportado desde ComponentsModule.
+ComponentsModule: agrega MatChipsModule para la insignia, junto con los módulos
+de fecha/input existentes. Los componentes siguen declarados en NgModules.
+global.scss: mat.theme configura la familia tipográfica de Ionic con respaldo
+sans-serif; mat.theme-overrides mantiene el color principal de AgendaDental.
+InsigniaEstado usa mat.chips-overrides para los colores de confirmada/cancelada.
+No se usan selectores de la estructura interna de Material ni fuentes de CDN.
+
+CINCO COMPONENTES PROPIOS REUTILIZABLES
+MisDatos
+  Entrada: titulo. Salida: perfilGuardado.
+  Home y Perfil: datos personales, validaciones y restablecimiento.
+ExperienciaLaboral
+  Entradas: profesionalId y soloLectura. Salida: experienciaGuardada.
+  Home de gestión y ficha de consulta del profesional.
+Certificaciones
+  Entradas: profesionalId y soloLectura. Salida: certificacionGuardada.
+  Home de gestión y ficha de consulta, con fechas condicionales.
+TarjetaCita
+  Entradas: cita y textoAccion. Salida: abrir con el ID de la cita.
+  Inicio y Mis citas.
+InsigniaEstado
+  Entrada: estado. Presentación mediante chips Material.
+  Tarjetas de citas y detalle de Mis citas.
+
+Las tres directivas de validación de nombre, RUT y teléfono son piezas
+compartidas adicionales; no se cuentan como componentes visuales propios.
+
+IONIC
+Se conserva para estructura de páginas, navegación, segmentos de Home, tarjetas,
+formularios móviles, modales, alertas de confirmación y animaciones accesibles.
+El uso de Material se concentra en búsqueda, filtros, fechas y estado.
+
+EVIDENCIAS VISUALES
+busqueda-profesionales-320-paso9.png
+filtros-profesionales-escritorio-paso9.png
+filtro-citas-escritorio-paso9.png
+detalle-chip-movil-paso9.png
+historial-chips-movil-paso9.png

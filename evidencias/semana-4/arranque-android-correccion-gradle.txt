@@ -1,0 +1,12 @@
+{
+  "resultado": "APROBADO",
+  "apk": "Compilación corregida AGP 9.5.3 / Gradle 9.6.0",
+  "ruta": "/login",
+  "plataforma": "android",
+  "nativo": true,
+  "sqlitePlugin": "function",
+  "pantalla": "Agenda Dental",
+  "userVersion": 1,
+  "erroresJavaScript": [],
+  "alcance": "Arranque y disponibilidad SQLite. No crea cuentas, citas ni modifica formularios."
+}

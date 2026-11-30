@@ -1,0 +1,7 @@
+1. OK - Errores inmediatos por campo, máximos sin truncamiento y descripción accesible; el formato inválido no crea sesión.
+2. OK - Se recortan únicamente los espacios externos del usuario y se conserva la contraseña exacta.
+3. OK - Las credenciales incorrectas tienen su propio mensaje y el error se limpia al corregir un campo.
+4. OK - El almacenamiento dañado produce un mensaje distinto y no se sobrescribe.
+5. OK - Paciente y Gestión siguen accediendo a Inicio con sus permisos; volver al login limpia la contraseña.
+6. OK - Registro conserva el checklist, rechaza la confirmación incorrecta y entra a Inicio con la cuenta nueva activa.
+7. OK - No se observaron errores JavaScript en el recorrido.

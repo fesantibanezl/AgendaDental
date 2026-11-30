@@ -1,0 +1,6 @@
+1. OK - Inicio reutiliza la insignia propia con un chip Material y conserva el estado de la próxima cita.
+2. OK - La búsqueda sin tildes y el selector Material se combinan; la reserva conserva profesional/prestación y el diseño cabe en 320 px.
+3. OK - Se busca por especialidad sin tildes; Limpiar y Mostrar todo el equipo restablecen los resultados sin alterar el catálogo.
+4. OK - El filtro Material conserva el historial y el detalle permanece abierto al cancelar; los chips se actualizan en lista y modal.
+5. OK - El calendario compartido continúa operativo y Material utiliza el color principal de AgendaDental.
+6. OK - No se observaron excepciones JavaScript sin controlar.

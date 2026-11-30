@@ -1,0 +1,72 @@
+AgendaDental - Paso 4 de Semana 4
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+Rama: semana-4.
+
+OBJETIVO
+Corregir las validaciones y mensajes del login segun la retroalimentacion
+de Semana 3, compartir reglas con Registro y activar la sesion tras el alta.
+Se conservan las cuentas de paciente y gestion, los roles y las contrasenas.
+
+CAMBIOS
+- Login utiliza ReactiveFormsModule y un formulario reactivo con reglas de
+  dominio compartidas en acceso/reglas-acceso.ts.
+- Usuario de 3 a 8 letras ASCII o numeros. Se aplica trim a los extremos
+  y se rechazan espacios internos. El servicio normaliza a minusculas
+  tanto al registrar como al autenticar y al comprobar el usuario reservado.
+- La contrasena conserva exactamente lo escrito: de 8 a 20 caracteres,
+  sin espacios, con mayuscula, minuscula, numero y simbolo.
+- Los limites se validan sin cortar silenciosamente texto pegado. Una
+  entrada demasiado larga permanece visible y se rechaza antes de autenticar.
+- Los mensajes de formato son propios de cada campo; aparecen al escribir,
+  al salir de un campo vacio o al enviar el formulario. Los campos iniciales
+  sin interaccion no muestran errores anticipados.
+- Se usan helperText y errorText de Ionic. Se actualiza el estado real de
+  los controles Angular para que Ionic mantenga los errores visibles al
+  escribir y la descripcion/invalidacion accesible asociada a la entrada.
+- Cambiar un valor elimina el mensaje anterior de credenciales o procesamiento.
+- Mientras se autentica se bloquean los controles y el envio repetido.
+  Los controles se rehabilitan al terminar, incluso ante un error.
+- Se distinguen formato invalido, credenciales incorrectas, almacenamiento
+  no disponible/ilegible y fallo de navegacion despues de validar la sesion.
+- La contrasena se limpia al completar el acceso. Al volver a Login se
+  restablecen los estados y errores; se conserva la precarga de usuario
+  para el caso excepcional de retorno desde Registro.
+- Un JSON de cuentas ilegible ya no se convierte silenciosamente en una
+  lista vacia: se informa el problema y se conserva el contenido original.
+
+REGISTRO
+Se conserva el checklist de contrasena, la confirmacion y las validaciones
+de los datos personales. El usuario se normaliza con la misma funcion.
+Al crear la cuenta, se inicia sesion con las credenciales capturadas en ese
+intento y se abre Home. Si la cuenta se creo pero falla el acceso, se
+permite continuar por Login y se evita intentar duplicar el alta.
+El registro publico sigue creando pacientes y no concede el rol de gestion.
+
+PRUEBAS
+matriz-acceso-paso4.txt: condiciones de formato y resultados esperados.
+lint-paso4.txt: lint de la version final.
+pruebas-paso4.txt: 58 pruebas en 12 archivos. Incluyen minimos y maximos,
+espacios, mensajes inmediatos, credenciales incorrectas, fallos de acceso,
+envios repetidos, limpieza al volver al login y registro con sesion activa.
+Se mantienen las pruebas previas de roles, agenda, componentes y navegacion.
+compilacion-paso4.txt: compilacion de produccion.
+navegacion-paso4.txt: recorrido de Chrome sobre www, con almacenamiento
+aislado y cuentas ficticias, incluida la comprobacion visual de errores
+antes del blur, accesibilidad de entradas y registro directo a Inicio.
+Las capturas login-errores-movil-paso4.png y login-errores-escritorio-paso4.png
+documentan los mensajes por campo de la version final.
+
+ALCANCE Y CONTINUIDAD
+La persistencia sigue usando el almacenamiento actual; no se presenta
+SQLite ni Ionic Storage como implementados. El siguiente paso 5 diseña
+el almacenamiento y el paso 6 implementa plugins, SQLite y DBTask, segun
+el cambio de orden acordado. No se modifican dependencias ni el archivo
+preexistente .vscode/extensions.json, ni se publica la rama.
+
+RESULTADO FINAL
+Paso 4 completado en semana-4. Lint, las 58 pruebas en 12 archivos y la
+compilacion de produccion finalizaron con codigo 0. El recorrido final de
+navegador completo siete comprobaciones, incluidos errores antes del blur,
+contrasena sin recorte, almacenamiento danado, roles y registro directo a
+Inicio. No se observaron errores JavaScript. Se inspeccionaron las capturas
+finales de movil y escritorio sin problemas de lectura o distribucion.

@@ -1,0 +1,125 @@
+AgendaDental - Paso 6 de Semana 4
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+Rama: semana-4.
+
+IMPLEMENTACIÓN
+Se integraron DBTask, SQLite e Ionic Storage con la aplicación existente.
+Se conservaron NgModules, standalone:false, páginas, roles y reglas de dominio.
+
+DEPENDENCIAS
+- cordova-sqlite-storage 7.0.0.
+- @awesome-cordova-plugins/core y sqlite 9.7.0.
+- @ionic/storage y storage-angular 4.0.0.
+- sql.js 1.17.0, @types/sql.js 1.16.1.
+- @capacitor/android 8.5.3, compatible con @capacitor/core 8.5.3 del proyecto.
+package.json y package-lock.json registran las instalaciones. Los comandos y
+salidas se conservan en comandos-paso6.txt, instalacion-paso6.txt,
+tipos-paso6.txt y dependencias-paso6.txt.
+
+DBTASK Y MOTORES
+src/app/persistencia/dbtask.service.ts centraliza apertura, preparación,
+asignación de SQLiteObject, creación de tablas, verificación de usuario,
+creación de cuenta, activación/consulta/cierre de sesión, perfil y escrituras.
+Una promesa comparte la apertura; una cola ordena las operaciones de la app.
+BehaviorSubject publica preparación y cambios; signals/computed actualizan
+las pantallas después de confirmar las escrituras.
+
+Android abre agendadental.db mediante SQLiteObject y el plugin nativo.
+Se habilita y comprueba foreign_keys antes de crear las tablas. El DDL, las
+semillas y user_version=1 se confirman juntos; no se reinsertan en cada inicio.
+
+En navegador se ejecuta SQLite real mediante WebAssembly, usando el mismo
+esquema y consultas. El archivo exportado se guarda con Ionic Storage. Si esa
+escritura falla, se restaura la imagen anterior en memoria y no se publica el
+cambio. El archivo wasm se copia como asset local al compilar, sin CDN.
+Esta implementación concreta el adaptador web previsto en el paso 5; no es
+una simulación por arreglos y no se presenta como ejecución del plugin Android.
+
+StorageService inicializa Ionic Storage una sola vez. Se utilizan las constantes
+Drivers.IndexedDB y Drivers.LocalStorage. Claves:
+  agendadental.sesion.v2: versión, usuario y estado active.
+  agendadental.preferencias.v1: profesional y segmento, validados antes de guardar.
+  agendadental.sqlite.web.v1: archivo SQLite, exclusivamente en navegador.
+La referencia de sesión no contiene contraseña, sal ni verificador. En web,
+el archivo de base incluye las tablas de credenciales con sus verificadores.
+
+SESIÓN Y CREDENCIALES
+Se conserva PBKDF2-SHA256 con 600000 iteraciones y sal aleatoria de 16 bytes.
+El campo password contiene el verificador hexadecimal, sin la clave original.
+El nombre y tipo de ese campo adaptan deliberadamente el ejemplo del encargo.
+
+La preparación precede a la visualización de rutas privadas. El guard espera
+la inicialización y Login recupera una sesión válida hacia Home. Para restaurar
+deben coincidir versión, usuario, perfil y active en SQL e Ionic Storage.
+Una discordancia desactiva la sesión y vuelve al acceso.
+
+Activar una sesión escribe primero una referencia inactiva, confirma SQL,
+confirma Storage y finalmente publica el perfil. Un fallo no autoriza el acceso.
+Cerrar sesión bloquea inmediatamente la autorización y confirma active=0 en
+ambos almacenes. Un fallo se informa y puede reintentarse incluso después de
+vaciar el perfil en memoria. La revisión de sesión impide que un guardado
+pendiente vuelva a autorizar el perfil después de solicitar el cierre.
+
+SQL y Storage no comparten una transacción atómica. Si ambas escrituras de
+cierre fallan y se mata la aplicación antes de reintentar, no se garantiza el
+cierre persistente; la interfaz informa el fallo y no declara éxito.
+
+MIGRACIÓN
+La primera apertura valida e importa cuentas, citas y antecedentes de las
+tres claves anteriores de localStorage. El marcador local-v1 se confirma en
+la misma transacción. Se conservan UUID, IDs, sal, verificador, perfiles y
+etiquetas históricas de reservas. Las cuentas anteriores pueden tener NULL
+en los campos personales que todavía no existían.
+
+JSON dañado, datos incompatibles, duplicados o referencias inválidas detienen
+la importación y revierten sus filas. Se conserva el origen y se muestra un
+error recuperable. Las claves anteriores no se borran ni reciben nuevas
+escrituras. Una apertura posterior no reimporta ni sobrescribe la nueva base.
+El candidato de sessionStorage se considera una sola vez al migrar.
+
+INTEGRACIÓN CON LA INTERFAZ
+SesionService, CitasService y AntecedentesService delegan persistencia a DBTask.
+CatalogoService carga profesionales/prestaciones desde las tablas. Los
+componentes no ejecutan SQL. Los servicios conservan validaciones y permisos.
+Reservar, cancelar, guardar perfil y agregar antecedentes esperan el resultado
+asíncrono y evitan envíos repetidos. Se muestran errores de escritura y cierre.
+Los segmentos se sincronizan también al reabrir directamente una ruta hija.
+La interfaz de edición/eliminación de antecedentes queda para el paso 7.
+
+VERIFICACIONES
+pruebas-paso6.txt: suite completa de 98 pruebas aprobadas en 14 archivos.
+Incluye SQLite real en memoria, migración, rollback, referencia discordante,
+fallo de Storage, recuperación de archivo, permisos y cierre concurrente.
+pruebas-navegacion-paso6.txt: diez pruebas aprobadas tras el ajuste de segmentos,
+incluyendo el acceso directo a la ruta hija después de preparar la base.
+lint-paso6.txt: comprobación de estilo y reglas Angular aprobada.
+compilacion-paso6.txt: compilación de producción aprobada con wasm y SQL.
+navegacion-paso6.txt: once comprobaciones aprobadas en Chrome con contextos
+aislados y datos ficticios,
+incluyendo inspección del archivo SQLite guardado, registro, sesión, perfil,
+RUT duplicado, antecedentes, migración de formato anterior y origen dañado.
+El segmento visible coincide con la ruta después de recargar. Se cerró y
+reabrió una pestaña para verificar restauración. Se validó nuevamente la
+contraseña importada tras cerrar sesión. No hubo excepciones JavaScript sin
+controlar. Las capturas documentan registro, perfil, experiencia persistida,
+cuenta importada y el error recuperable ante un origen dañado.
+
+La suite limita a dos workers las pruebas de jsdom/Ionic/PBKDF2 reales para
+evitar competencia excesiva de recursos. El puente Cordova se sustituye en
+jsdom; el adaptador nativo se prueba contra un doble que ejecuta el mismo SQL.
+Esta prueba de contrato no sustituye el dispositivo ni el emulador Android.
+
+ANDROID
+Se creó el proyecto android y se sincronizó con Capacitor. El registro
+android-paso6.txt identifica cordova-sqlite-storage@7.0.0. La configuración
+generada declara SQLitePlugin e io.sqlc.SQLitePlugin, con el código nativo
+copiado por cap sync. Los archivos web se actualizan tras la compilación final.
+La sincronización final terminó correctamente; assets-android-paso6.txt registra
+la igualdad de los tres SQL y el wasm entre la salida web y Android.
+La ejecución de Gradle, Android Studio y la prueba del plugin en emulador
+permanecen en el paso de validación Android, tal como se acordó en el plan.
+
+ESTADO DEL TRABAJO
+Los cambios permanecen locales en semana-4. Se conservan los cambios de pasos
+anteriores y el archivo de extensiones previo del usuario. No hubo push, merge,
+publicación ni cambios sobre datos reales de pacientes durante las pruebas.

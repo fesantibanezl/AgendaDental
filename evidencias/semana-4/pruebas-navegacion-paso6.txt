@@ -1,0 +1,45 @@
+
+> agendadental@0.0.1 test
+> ng test --watch=false --include=src/app/navegacion-clinica.spec.ts
+
+Using Vitest configuration file: C:\Users\slfel\Documents\ChatGPT\desarrollo de aplicaciones\AgendaDental\vitest.config.ts
+> Building...
+√ Building...
+Initial chunk files              | Names                       |  Raw size
+styles.css                       | styles                      |  58.57 kB | 
+chunk-GZMYNFMT.js                | -                           |  45.43 kB | 
+chunk-XAQ3VLF6.js                | -                           |  37.68 kB | 
+chunk-4MZ524TO.js                | -                           |  27.81 kB | 
+chunk-5ERX3X4R.js                | -                           |  21.32 kB | 
+chunk-VAMIJKUH.js                | -                           |  17.95 kB | 
+spec-app-navegacion-clinica.js   | spec-app-navegacion-clinica |   7.39 kB | 
+chunk-RSTWSNOR.js                | -                           |   4.75 kB | 
+chunk-J7HF25YY.js                | -                           |   3.40 kB | 
+chunk-IDBKLK3A.js                | -                           |   1.22 kB | 
+init-testbed.js                  | init-testbed                |   1.21 kB | 
+vitest-mock-patch.js             | vitest-mock-patch           | 974 bytes | 
+setup-test-setup.js              | setup-test-setup            | 567 bytes | 
+
+                                 | Initial total               | 228.28 kB
+
+Lazy chunk files                 | Names                       |  Raw size
+chunk-MEEPM3UJ.js                | -                           |  31.43 kB | 
+registro.module-QAAPS7DT.js      | registro-module             |  29.67 kB | 
+mis-citas.module-OEKFHLGZ.js     | mis-citas-module            |  23.99 kB | 
+login.module-WSMVJ234.js         | login-module                |  15.41 kB | 
+perfil.module-NN3HGLAV.js        | perfil-module               |   5.96 kB | 
+reservar-cita.module-JLR5SKRJ.js | reservar-cita-module        |   4.61 kB | 
+home.module-YKJPQBHC.js          | home-module                 |   2.98 kB | 
+profesionales.module-ZH2NBSXI.js | profesionales-module        |   2.73 kB | 
+
+Application bundle generation complete. [29.342 seconds] - 2026-11-28T20:22:10.345Z
+
+
+ RUN  v4.1.12 C:/Users/slfel/Documents/ChatGPT/desarrollo de aplicaciones/AgendaDental
+
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  17:22:13
+   Duration  22.04s (transform 7.93s, setup 3.59s, import 9.06s, tests 4.93s, environment 3.50s)
+

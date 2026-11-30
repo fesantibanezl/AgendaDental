@@ -1,0 +1,10 @@
+√ Copying web assets from www to android\app\src\main\assets\public in 2.23s
+√ Creating capacitor.config.json in android\app\src\main\assets in 3.79ms
+[info] Found 1 Cordova plugin for android:
+       cordova-sqlite-storage@7.0.0
+√ copy android in 2.45s
+√ Updating Android plugins in 27.91ms
+[info] Found 1 Cordova plugin for android:
+       cordova-sqlite-storage@7.0.0
+√ update android in 467.60ms
+[info] Sync finished in 3.208s

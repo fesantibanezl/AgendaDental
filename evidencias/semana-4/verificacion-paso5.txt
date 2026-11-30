@@ -1,0 +1,62 @@
+AgendaDental - Verificación del paso 5 (antes paso 6)
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+Rama: semana-4.
+
+RESULTADO DEL DISEÑO
+Se definieron SQLite como fuente relacional e Ionic Storage para referencia de
+sesión y preferencias, con inicialización y escrituras centralizadas en DBTask.
+Se diseñaron nueve tablas: ocho para datos de la aplicación y una para el
+marcador de importación. Se conservaron los IDs del catálogo y UUID existentes.
+
+ARTEFACTOS
+- diseno-almacenamiento-paso5.txt: diccionario, responsabilidades de servicios,
+  protocolo de sesión, validaciones, permisos, migración y criterios del paso 6.
+- src/assets/db/profesionales.sql: tabla definida en el paso 3b, ahora identificada
+  como parte del esquema v1. Solo se actualizaron sus comentarios.
+- src/assets/db/esquema-v1.sql: tablas restantes, claves foráneas, restricciones
+  condicionales, unicidad de RUT, sesión activa y reservas confirmadas.
+- src/assets/db/semillas-v1.sql: cinco profesionales, cinco prestaciones y siete
+  relaciones, coincidentes con el catálogo TypeScript de la app.
+- scripts/exportar-catalogo.cjs: exportación del catálogo real para comparación.
+- scripts/verificar_esquema.py: verificación con SQLite en memoria, sin tocar
+  la base ni el localStorage de la aplicación.
+- README.md: resumen, relaciones y enlaces a diseño, SQL y evidencias.
+
+PRUEBAS DEL ESQUEMA
+SQLite 3.50.4. Diecisiete pruebas aprobadas, sin omisiones.
+Registro detallado: esquema-paso5.txt.
+1. Creación repetible del DDL, cantidades de semillas y claves foráneas.
+2. Usuario normalizado, límites de longitud y unicidad.
+3. Estructura de verificador PBKDF2 y sal, sin contraseña original.
+4. Perfiles anteriores con NULL y nombres Unicode.
+5. RUT canónico y unicidad.
+6. Formato de teléfono y fechas de nacimiento reales.
+7. Una sola sesión activa y cierre sin borrar cuentas.
+8. Rechazo de referencias inexistentes y ofertas incompatibles.
+9. Bloques ocupados y una cita por paciente/profesional/día.
+10. Cancelación que libera el bloque y conserva historial.
+11. Horarios de treinta minutos, fechas reales e importación de historial.
+12. Año de término según la condición laboral.
+13. Vencimiento según la condición del certificado y fechas reales.
+14. Crear, consultar, modificar y eliminar antecedentes.
+15. Rechazo de borrados que dejarían registros huérfanos.
+16. Rollback de importación fallida y unicidad de su marcador.
+17. Coincidencia de todos los datos de semillas con el catálogo real.
+
+OTRAS COMPROBACIONES
+npm run build: compilación de producción aprobada. Ver compilacion-paso5.txt.
+Los tres archivos SQL se copiaron a www/assets/db sin diferencias de contenido.
+git diff --check: sin errores de espacios.
+package.json y package-lock.json: sin cambios.
+Se conserva el cambio previo de .vscode/extensions.json, SHA256:
+F6AF9D8F519A7E75FDA7D0FC18645857D4AD03A368FE929D36CBA67D91F72BA1.
+
+ALCANCE
+El paso 5 queda completado como diseño del almacenamiento. La aplicación
+conserva su funcionamiento actual. Las pruebas SQLite se ejecutaron en memoria,
+no mediante el plugin nativo. Instalación de plugins, DBTask, migración real,
+Ionic Storage y recuperación de sesión pertenecen al paso 6.
+Se documentó la adaptación de password INTEGER del ejemplo a verificador TEXT
+para conservar las contraseñas existentes. Se distinguieron el adaptador web
+previsto y SQLite nativo, cuya verificación requiere Android.
+Los cambios siguen locales en semana-4; no se realizaron push ni merges.

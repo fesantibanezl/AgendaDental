@@ -1,0 +1,16 @@
+> ng.cmd generate page home --standalone=false --spec=false --project=app
+CREATE src/app/home/home-routing.module.ts (356 bytes)
+CREATE src/app/home/home.module.ts (483 bytes)
+CREATE src/app/home/home.page.html (311 bytes)
+CREATE src/app/home/home.page.ts (285 bytes)
+CREATE src/app/home/home.page.scss (0 bytes)
+UPDATE src/app/app-routing.module.ts (1521 bytes)
+[OK] Generated page!
+> ng.cmd generate page profesionales --standalone=false --spec=false --project=app
+CREATE src/app/profesionales/profesionales-routing.module.ts (392 bytes)
+CREATE src/app/profesionales/profesionales.module.ts (546 bytes)
+CREATE src/app/profesionales/profesionales.page.html (329 bytes)
+CREATE src/app/profesionales/profesionales.page.ts (321 bytes)
+CREATE src/app/profesionales/profesionales.page.scss (0 bytes)
+UPDATE src/app/app-routing.module.ts (1666 bytes)
+[OK] Generated page!

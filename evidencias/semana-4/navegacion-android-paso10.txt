@@ -1,0 +1,12 @@
+1. OK - APK ejecutado en Android API 36.1; puente SQLite nativo disponible, esquema v1, cinco profesionales y relaciones válidas.
+2. OK - El guard bloquea Perfil sin sesión en la aplicación nativa.
+3. OK - Gestión crea y edita experiencia por interfaz; conserva UUID y guarda término condicional en SQLite nativo.
+4. OK - Certificación y vencimiento guardados en SQLite mediante el calendario Material y formulario nativos.
+5. OK - Tras force-stop y nueva apertura se recuperan la sesión de gestión, experiencia editada y certificación con vencimiento.
+6. OK - El paciente consulta los antecedentes guardados sin acciones de gestión.
+7. OK - Datos del paciente guardados por interfaz y recuperados después de cerrar por completo el proceso.
+8. OK - Reserva guardada por interfaz y recuperada en Mis citas después de force-stop y nueva apertura.
+9. OK - Cancelación confirmada conserva la cita como Cancelada en SQLite nativo.
+10. OK - Ruta inválida muestra 404 y permite volver al Inicio autenticado.
+11. OK - Cerrar sesión persiste active=0; después de reiniciar el proceso las rutas privadas permanecen bloqueadas.
+12. OK - Sin excepciones JavaScript; integridad referencial conservada al terminar.

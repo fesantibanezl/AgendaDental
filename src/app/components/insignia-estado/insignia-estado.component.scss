@@ -1,0 +1,4 @@
+@use '@angular/material' as mat;
+
+.confirmada { @include mat.chips-overrides((elevated-container-color: #e3f3ed, label-text-color: #155c47, outline-color: #90bbae)); }
+.cancelada { @include mat.chips-overrides((elevated-container-color: #edf1f1, label-text-color: #455d61, outline-color: #aebfc1)); }

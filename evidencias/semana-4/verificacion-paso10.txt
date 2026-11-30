@@ -1,0 +1,92 @@
+AGENDA DENTAL — SEMANA 4 — PASO 10
+Esta es la validación inicial. La configuración y entrega posteriores a la
+actualización de Gradle se documentan en correccion-gradle-proguard.txt.
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+Rama de trabajo: semana-4.
+
+COMPILACIÓN Y ANDROID STUDIO
+Proyecto Android: android/.
+Capacitor Android 8.5.3; JDK 21.0.8 incluido en Android Studio.
+SDK de compilación/destino 36, mínimo 24; Gradle 8.14.3.
+Comando ejecutado: android/gradlew.bat -p android assembleDebug --no-daemon.
+Resultado: BUILD SUCCESSFUL, 96 tareas ejecutadas, 7 min 59 s.
+Salida completa: compilacion-android-paso10.txt.
+APK: android/app/build/outputs/apk/debug/app-debug.apk.
+SHA256: F80DBCA5A04A96EAA525B6CC8334DFFAA2D9EF254352CCC2442FC51E4B3F9072.
+apksigner verify --verbose: Verifies; firma APK v2 válida.
+Salida: firma-apk-paso10.txt. Compilación de depuración para evaluación.
+
+Se ejecutó npx cap open android y se observó el proyecto abierto en Android
+Studio, rama semana-4, módulos app, capacitor-android y
+capacitor-cordova-android-plugins, configuración app y dispositivo
+Medium Phone API 36.1. La importación inicial de Gradle terminó.
+El aviso de incompatibilidad de Gemini es del servicio del IDE, ajeno a la app.
+
+ENTORNO DE PRUEBA NATIVA
+AVD Medium_Phone_API_36.1, Android API 36.1 x86_64, emulator-5554.
+Instancia temporal en modo read-only, sin cargar ni guardar snapshots:
+se conserva el estado original del AVD del usuario.
+Paquete io.ionic.starter. Instalación mediante adb install -r: Success.
+Todos los registros creados durante el ensayo son ficticios.
+
+La WebView confirmó Capacitor.getPlatform() = android,
+Capacitor.isNativePlatform() = true y sqlitePlugin.openDatabase disponible.
+Se consultó el plugin nativo: user_version=1, cinco profesionales y
+PRAGMA foreign_key_check sin errores.
+
+PRUEBAS FUNCIONALES
+Resultado: 12 comprobaciones nativas aprobadas.
+Los resultados individuales están en navegacion-android-paso10.txt.
+Las operaciones de escritura se realizaron mediante los formularios;
+las consultas directas al plugin solo comprobaron los resultados.
+Se utilizó force-stop y una nueva apertura del proceso para comprobar
+persistencia, además de la navegación dentro de la aplicación.
+Se comprobaron acceso protegido, sesión, gestión de antecedentes, consulta
+del paciente, edición de perfil, reserva y cancelación, 404 y cierre de sesión.
+El recorrido final no registró excepciones JavaScript sin controlar.
+Capturas nativas revisadas: android-login-paso10.png,
+android-experiencia-paso10.png, android-certificacion-paso10.png y
+android-404-paso10.png.
+
+ARCHIVO SQLITE NATIVO
+Después de detener el proceso se leyó databases/agendadental.db mediante
+run-as, sin modificar sus filas. Se abrió la copia con sqlite3 en modo lectura.
+Cabecera SQLite format 3; tamaño 122880 bytes; user_version=1.
+PRAGMA integrity_check = ok; PRAGMA foreign_key_check sin filas.
+Nueve tablas. Cinco profesionales, dos perfiles/sesiones, una experiencia,
+una certificación, una cita y un marcador de migración.
+La experiencia conserva el cargo editado y el término 2024; la certificación
+conserva obtención 2024-01-15 y vencimiento 2030-01-15; la cita de prueba
+2026-12-01 09:00 conserva estado Cancelada. No quedan sesiones activas.
+Detalle y SHA256: sqlite-nativo-paso10.txt.
+La copia privada de la base se conserva en tmp, fuera de la entrega.
+
+OBSERVACIONES DEL ENTORNO Y DEL ENSAYO
+El equipo tiene aproximadamente 8 GB de RAM y quedó con poca memoria libre
+durante Gradle, Android Studio y el primer arranque del AVD. Se observaron
+demoras y un aviso de falta de respuesta de System UI del emulador.
+Fue necesario esperar la disponibilidad de la WebView al reabrir el proceso.
+Un ensayo preliminar forzaba recargas completas de la WebView desde CDP y
+produjo errores de callbacks Cordova durante el reemplazo del documento.
+Se repitió el recorrido mediante navegación Angular, conservando el
+documento y el puente nativo. No se modificó el código de la app por ese ensayo.
+
+VALIDACIÓN PREVIA
+El paso 9 dejó 116 pruebas aprobadas en 15 archivos, lint y build aprobados,
+y cap sync android ejecutado. En el paso 10 se compiló e instaló ese código
+para validar el motor nativo. Los cambios de documentación no alteran el APK.
+
+ENTREGA
+README.md contiene los requisitos, comandos para reconstruir, abrir en
+Android Studio y repetir el recorrido de persistencia.
+Archivos finales en entregas/semana-4, fuera del repositorio de la app:
+E2_FELIPE_SANTIBAÑEZ_S4.zip y AgendaDental-debug.apk, junto con
+LEEME-ENTREGA.txt y SHA256SUMS.txt.
+El ZIP incluye fuente, configuración, wrapper Gradle, SQL y evidencias.
+Excluye node_modules, e2e, cachés, resultados de compilación, historial Git,
+configuración privada y bases locales. cap sync regenera los recursos Android.
+El empaquetado verifica CRC, archivos requeridos y SHA256 de cada entrada;
+MANIFIESTO-S4.json registra el contenido exacto.
+El código de la app continúa en semana-4. Este paso no realiza commits,
+push, merges ni publicaciones. Se conserva el índice Git existente y el
+cambio previo del usuario en .vscode/extensions.json.

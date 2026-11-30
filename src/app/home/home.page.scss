@@ -1,0 +1,28 @@
+.bienvenida {
+  padding: 1.5rem;
+  border-radius: 1rem;
+  color: #fff;
+  background: #075e57;
+}
+.etiqueta { font-size: .75rem; letter-spacing: .12em; }
+.bienvenida h1 { margin-top: .5rem; }
+.bienvenida p { line-height: 1.5; margin-bottom: 0; }
+ion-card-content h2 { margin-top: 0; font-size: 1.2rem; font-weight: 650; }
+ion-card-content ion-button { margin-top: 1rem; }
+.accesos { display: grid; gap: .875rem; }
+.acceso {
+  padding: 1.25rem;
+  border: 1px solid #c8ddda;
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--ion-text-color);
+  text-decoration: none;
+}
+.acceso:hover { border-color: var(--ion-color-primary); }
+.acceso:focus-visible { outline: 3px solid var(--ion-color-primary); outline-offset: 3px; }
+.numero { color: var(--ion-color-primary); font-size: .875rem; font-weight: 700; }
+.acceso h2 { margin: .5rem 0; font-size: 1.2rem; }
+.acceso p { color: var(--agenda-muted); line-height: 1.5; }
+.abrir { color: var(--ion-color-primary); font-weight: 650; }
+.secciones { margin: 1.25rem 0; padding-bottom: .5rem; }
+@media (min-width: 36rem) { .accesos { grid-template-columns: 1fr 1fr; } }

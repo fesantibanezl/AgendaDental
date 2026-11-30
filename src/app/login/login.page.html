@@ -11,17 +11,17 @@
         @if (cuentaCreada()) {
           <p class="confirmacion-registro" role="status">Tu cuenta está lista. Ingresa con tu contraseña.</p>
         }
-        <!-- ngModel sincroniza los campos con TypeScript; ngSubmit ejecuta el ingreso. -->
-        <form class="agenda-form" (ngSubmit)="ingresar()" autocomplete="off" novalidate>
+        <form class="agenda-form" [formGroup]="formulario" (ngSubmit)="ingresar()" novalidate>
           <ion-input
             label="Usuario" labelPlacement="stacked" fill="outline"
-            name="usuario" autocomplete="off" autocapitalize="off"
-            [spellcheck]="false" [(ngModel)]="usuario" required>
+            name="usuario" autocomplete="username" autocapitalize="off"
+            [spellcheck]="false" formControlName="usuario" (ionBlur)="normalizarUsuarioVisible()"
+            [helperText]="ayudaUsuario" [errorText]="mensajeUsuario" required>
           </ion-input>
           <ion-input
             label="Contraseña" labelPlacement="stacked" fill="outline"
-            name="clave" type="password" autocomplete="off"
-            [(ngModel)]="clave" required>
+            name="clave" type="password" autocomplete="current-password"
+            formControlName="clave" [helperText]="ayudaClave" [errorText]="mensajeClave" required>
           </ion-input>
           @if (error()) {
             <p class="agenda-form-error" role="alert">{{ error() }}</p>
@@ -36,7 +36,7 @@
     <!-- Acceso a Registro para quienes todavía no tienen una cuenta. -->
     <section class="crear-cuenta" aria-labelledby="crear-cuenta-titulo">
       <h2 id="crear-cuenta-titulo">¿Todavía no tienes una cuenta?</h2>
-      <ion-button expand="block" fill="outline" routerLink="/registro">Crear cuenta</ion-button>
+      <ion-button expand="block" fill="outline" routerLink="/registro" [disabled]="enviando()">Crear cuenta</ion-button>
     </section>
   </main>
 </ion-content>

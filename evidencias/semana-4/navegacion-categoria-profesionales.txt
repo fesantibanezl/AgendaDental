@@ -1,0 +1,6 @@
+1. OK - Los enlaces antiguos siguen protegidos por sesión.
+2. OK - Inicio conserva Mis Datos y un acceso; la categoría profesional se abre en su página independiente.
+3. OK - Gestión crea y edita experiencia y agrega una certificación con vencimiento dentro de la ficha; SQLite conserva sus IDs y relaciones.
+4. OK - La ficha separa los antecedentes de cada profesional y recupera lo guardado después de recargar.
+5. OK - El paciente consulta ficha, experiencia y certificados en una sola categoría, sin formularios ni acciones de edición. Vista de 320 px sin desbordamiento.
+6. OK - Regreso a Inicio operativo, cinco profesionales conservados, integridad referencial válida y sin excepciones JavaScript.

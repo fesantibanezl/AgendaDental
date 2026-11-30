@@ -1,0 +1,7 @@
+1. OK - Ingreso correcto abre Inicio.
+2. OK - Inicio se adapta a 390 px sin desbordamiento horizontal.
+3. OK - Profesionales muestra las cinco personas del catálogo en móvil y escritorio.
+4. OK - El filtro Ortodoncia muestra solo a la profesional correspondiente.
+5. OK - Reservar conserva Ortodoncia y Valentina, dejando fecha y hora a elección.
+6. OK - Cerrar sesión y abrir directamente las dos rutas nuevas vuelve a Login.
+7. OK - No se observaron errores JavaScript en el recorrido.

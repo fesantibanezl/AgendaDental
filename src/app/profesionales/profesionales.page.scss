@@ -1,0 +1,16 @@
+.filtros-profesionales { display: grid; gap: .875rem; margin-top: 1.25rem; }
+.filtros-profesionales mat-form-field { width: 100%; min-width: 0; }
+ion-card-title { font-size: 1.2rem; }
+ul { padding-left: 1.25rem; line-height: 1.8; }
+.reservas { display: grid; gap: .5rem; margin-top: 1rem; }
+.reservas ion-button { margin: 0; white-space: normal; height: auto; min-height: 2.75rem; }
+.aviso-demo { color: var(--agenda-muted); font-size: .875rem; line-height: 1.5; }
+.datos-profesional { margin: 1rem 0; }
+.datos-profesional dt { font-weight: 650; margin-top: .875rem; }
+.datos-profesional dd { margin: .25rem 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+.resumen-profesional { padding: .875rem; border-radius: .625rem; background: var(--agenda-background); }
+.resumen-profesional dt:first-child { margin-top: 0; }
+h2 { font-size: 1.35rem; line-height: 1.4; }
+@media (max-width: 360px) {
+  ion-title { font-size: 1rem; }
+}

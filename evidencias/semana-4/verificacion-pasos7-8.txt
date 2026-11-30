@@ -1,0 +1,90 @@
+AgendaDental - Pasos 7 y 8 de Semana 4
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+Rama: semana-4.
+
+PASO 7: CRUD DE ANTECEDENTES
+Experiencia Laboral y Certificaciones permiten crear, consultar, editar y eliminar
+registros desde Home con la cuenta de gestión. Pacientes y fichas de consulta
+mantienen acceso de lectura sin formularios ni botones de modificación.
+
+Editar precarga el formulario y conserva UUID y profesional. Guardar cambios
+valida primero y ejecuta UPDATE parametrizado por ID y profesional. Se mantienen
+los campos condicionales: término obligatorio para trabajos finalizados y
+vencimiento requerido solo para certificados que vencen. Al desactivar estas
+condiciones se almacena NULL en la fecha/año que deja de corresponder.
+Cancelar edición descarta el borrador; cambiar de profesional reinicia la edición.
+
+Eliminar abre una alerta Ionic con Conservar y Eliminar. Cualquier cierre que
+no confirme conserva la fila. DELETE se ejecuta únicamente después de confirmar.
+Las acciones se bloquean durante el procesamiento y el éxito se anuncia después
+del commit. Los errores de validación/escritura conservan el registro anterior.
+
+AntecedentesService revalida rol, profesional, ID y datos. Rechaza IDs ausentes
+o asociados a otro profesional. DBTask vuelve a comprobar usuario y gestión
+dentro de la cola de escrituras. La edición y el borrado reutilizan las tablas
+existentes; no requieren cambiar el esquema ni recrear los datos.
+Las citas mantienen su cancelación con historial, sin borrado físico.
+
+PASO 8: GUARDS Y PÁGINA 404
+requiereSesion consulta ahora verificarSesion(), que comprueba el estado
+persistido en SQLite e Ionic Storage. Se usa en las rutas privadas del módulo
+principal y como canActivateChild en Home. Espera la consulta asíncrona y devuelve
+UrlTree hacia Login si no hay sesión o si falla la lectura.
+
+consultarSesionActiva retira la autorización en memoria ante un fallo de lectura,
+evitando que un perfil en caché permita continuar. Una referencia discordante
+desactiva SQL y limpia la sesión, como en el protocolo del paso 6.
+
+soloInvitados protege Login y Registro en app-routing.module.ts: una sesión
+persistida válida recibe una redirección a Home; un invitado puede acceder.
+Los guards devuelven los resultados de navegación sin disparar navigate como
+efecto lateral. No se añade un guard de gestión a los segmentos, porque los
+pacientes deben poder consultarlos; los permisos de modificación se comprueban
+en los servicios y en la persistencia.
+
+La página no-encontrada se generó con Ionic CLI, standalone:false y NgModules.
+Su módulo se carga de forma diferida y la ruta pública está antes del comodín
+final **. Las URLs inválidas, incluso las rutas hijas inexistentes, llegan a
+/no-encontrada. La pantalla muestra 404 y Página no encontrada. Volver a Inicio
+abre /home pasando por su guard: sesión válida -> Inicio, sin sesión -> Login.
+Se conservan PreloadAllModules, las rutas hijas y las cinco páginas clínicas.
+
+VERIFICACIÓN
+- pruebas-pasos7-8.txt: 112 pruebas aprobadas en 15 archivos.
+  Incluye CRUD sobre SQLite real en memoria, preservación de UUID/profesional,
+  rechazo de ediciones inválidas, permisos, IDs ausentes, consultas de pacientes,
+  espera de guards, fallo de Storage, redirecciones y rutas inválidas/hijas.
+- lint-pasos7-8.txt: aprobado.
+- compilacion-pasos7-8.txt: compilación de producción aprobada.
+- android-pasos7-8.txt: cap sync android final aprobado; reconoce
+  cordova-sqlite-storage@7.0.0 y copia la versión compilada actual.
+- generacion-404-paso8.txt: archivos creados por Ionic CLI y opciones usadas.
+- navegacion-pasos7-8.txt: diez comprobaciones aprobadas en Chrome aislado.
+  Se inspeccionó el archivo SQLite persistido en Ionic Storage, además de la UI.
+  Se verificaron creación/edición/borrado, conservación al cancelar, recuperación
+  tras recarga, validaciones condicionales, lectura de pacientes, 404, regreso
+  a Home y bloqueo al invalidar una sesión durante el uso.
+  No se observaron excepciones JavaScript sin controlar.
+- Revisión visual a 390 x 1000 y 1280 x 1000:
+  404-movil-paso8.png
+  404-escritorio-paso8.png
+  experiencia-crud-movil-paso7.png
+  certificacion-crud-escritorio-paso7.png
+  consulta-paciente-movil-paso7.png
+- git diff --check: sin errores de espacios.
+
+CONSERVACIÓN Y ALCANCE
+Se mantienen las dependencias y el esquema del paso 6, los cambios anteriores
+y el archivo de extensiones del usuario, cuyo SHA256 continúa siendo:
+F6AF9D8F519A7E75FDA7D0FC18645857D4AD03A368FE929D36CBA67D91F72BA1.
+Las pruebas usan cuentas y registros ficticios en contextos aislados.
+No se modificaron datos reales de pacientes ni se hicieron push, merge o
+publicaciones. Los cambios permanecen locales en semana-4.
+La ejecución de Android Studio/emulador corresponde al paso de validación
+Android; la sincronización no se presenta como prueba del dispositivo.
+
+REFERENCIAS TÉCNICAS
+Angular: guards asíncronos, UrlTree y canActivateChild.
+https://angular.dev/guide/routing/route-guards
+Angular: configuración de rutas y comodines.
+https://angular.dev/guide/routing/define-routes

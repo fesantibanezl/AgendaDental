@@ -1,17 +1,30 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 import { requiereSesion } from './acceso/requiere-sesion';
+import { soloInvitados } from './acceso/solo-invitados';
 
 // Login abre primero; las páginas del paciente se cargan por separado y requieren sesión.
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   {
     path: 'login',
+    canActivate: [soloInvitados],
     loadChildren: () => import('./login/login.module').then(m => m.LoginPageModule),
   },
   {
     path: 'registro',
+    canActivate: [soloInvitados],
     loadChildren: () => import('./registro/registro.module').then(m => m.RegistroPageModule),
+  },
+  {
+    path: 'home',
+    canActivate: [requiereSesion],
+    loadChildren: () => import('./home/home.module').then(m => m.HomePageModule),
+  },
+  {
+    path: 'profesionales',
+    canActivate: [requiereSesion],
+    loadChildren: () => import('./profesionales/profesionales.module').then(m => m.ProfesionalesPageModule),
   },
   {
     path: 'mis-citas',
@@ -28,7 +41,11 @@ const routes: Routes = [
     canActivate: [requiereSesion],
     loadChildren: () => import('./perfil/perfil.module').then(m => m.PerfilPageModule),
   },
-  { path: '**', redirectTo: 'login' },
+  {
+    path: 'no-encontrada',
+    loadChildren: () => import('./no-encontrada/no-encontrada.module').then(m => m.NoEncontradaPageModule),
+  },
+  { path: '**', redirectTo: 'no-encontrada' },
 ];
 
 @NgModule({

@@ -1,0 +1,96 @@
+AgendaDental - Paso 3 de Semana 4
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+Rama de trabajo: semana-4.
+
+ALCANCE
+Crear componentes reutilizables y seleccionar Mis Datos, Experiencia Laboral
+y Certificaciones mediante segmentos, mostrando su contenido dentro de Home.
+El usuario autorizo una cuenta de gestion de demostracion para editar los
+antecedentes de profesionales; las cuentas de pacientes solo los consultan.
+
+COMPONENTES GENERADOS CON IONIC CLI
+Se ejecutaron ionic generate component para components/mis-datos,
+experiencia-laboral, certificaciones, tarjeta-cita e insignia-estado, dentro
+del directorio real components. Los comandos y las salidas exactas se
+conservan en generacion-componentes-paso3.txt. Los cinco componentes usan
+standalone: false y se declaran y exportan desde ComponentsModule.
+La opcion de modulo requirio la ruta virtual absoluta del proyecto
+/src/app/components/components.module.ts; el primer intento relativo fallo
+sin generar archivos, y se corrigio antes de continuar.
+
+REUTILIZACION
+- MisDatosComponent: Home y Perfil. El formulario y la logica se extrajeron
+  de Perfil, conservando validacion, vista previa, guardado, restablecimiento,
+  movimiento reducido y liberacion de la animacion al destruir el componente.
+- ExperienciaLaboralComponent: Home y detalle de Profesionales. Recibe
+  profesionalId y soloLectura, y emite experienciaGuardada.
+- CertificacionesComponent: Home y detalle de Profesionales. Recibe
+  profesionalId y soloLectura, y emite certificacionGuardada.
+- TarjetaCitaComponent: proxima cita de Inicio y listado de Mis citas.
+  Recibe cita y textoAccion; emite el ID para abrir el detalle o el listado.
+- InsigniaEstadoComponent: tarjetas y detalle de las citas.
+
+SEGMENTOS Y RUTAS HIJAS
+/home redirige a /home/mis-datos.
+Los otros segmentos abren /home/experiencia-laboral y /home/certificaciones.
+Home mantiene el resumen y los accesos, con un router-outlet interior para
+los tres componentes. El segmento seleccionado se sincroniza con la ruta.
+canActivateChild aplica requiereSesion a las rutas hijas.
+Se conservan NgModules, la carga diferida de las paginas y PreloadAllModules.
+Los segmentos siguen siendo componentes; no se suman como paginas clinicas.
+
+FORMULARIOS
+Experiencia Laboral solicita empresa, cargo, inicio y trabajo actual.
+El termino solo se muestra si el profesional ya no trabaja en esa empresa.
+Los anios deben ser enteros entre 1900 y el anio actual, con termino igual
+o posterior al inicio. Si continua trabajando, el termino se guarda nulo.
+Certificaciones solicita nombre, obtencion, condicion de vencimiento y
+vencimiento condicional, con calendarios Angular Material en espanol.
+Se rechazan fechas inexistentes, obtencion futura y vencimiento anterior
+a la obtencion. Sin vencimiento, esa fecha se guarda nula.
+Al agregar un registro se restablecen valores, estado de envio y errores
+del formulario, manteniendo visible la confirmacion del resultado.
+
+GESTION Y PERSISTENCIA ACTUAL
+Cuenta ficticia de gestion: Gestion1 / Clinica2026!.
+Se crea en su primer ingreso correcto. Su nombre queda reservado y el
+registro publico siempre crea pacientes, aunque se intente enviar otro rol.
+Las cuentas anteriores sin rol se consideran pacientes. Editar Mis Datos
+conserva el rol; cerrar sesion elimina el permiso activo.
+AntecedentesService valida el permiso de gestion y el profesional antes de
+escribir. La misma informacion se consulta sin formularios editables desde
+una cuenta de paciente y desde el modal de Profesionales.
+Los antecedentes se asocian al profesional y se conservan en la clave
+agendadental.antecedentes.v1 del localStorage existente. Esto permite usar
+los formularios ahora; no representa una implementacion de SQLite.
+DBTask, SQLite, Ionic Storage, edicion y eliminacion de antecedentes,
+validaciones adicionales del login, pagina 404 y Android siguen en los
+pasos correspondientes del plan. No se modificaron dependencias.
+
+VERIFICACIONES
+lint-paso3.txt: npm run lint aprobado.
+pruebas-paso3.txt: npm test -- --watch=false; 31 pruebas en 11 archivos.
+Se comprueban roles, registro publico, proteccion de rutas hijas, fechas
+condicionales, permisos de escritura y recuperacion de antecedentes,
+ademas de mantener las pruebas de agenda y acceso de los pasos anteriores.
+compilacion-paso3.txt: compilacion web de produccion.
+navegacion-paso3.txt: recorrido con Chrome sobre la compilacion de www,
+en un contexto aislado con cuentas y datos ficticios.
+Se comprueban guardado y recarga, calendarios, consulta como paciente,
+reutilizacion en Perfil y Profesionales y seleccion/cancelacion de una cita
+ficticia a traves de la tarjeta y la insignia. Se documentan los resultados
+exactos en esos registros y las capturas de pantalla del paso 3.
+
+REVISION VISUAL
+Se revisaron las vistas moviles y de escritorio. Durante la revision se
+ajustaron los nombres de los segmentos para evitar cortes de palabras y
+el restablecimiento del estado enviado de los formularios despues de guardar.
+El navegador y el servidor temporal de comprobacion se cierran al terminar.
+El cambio previo de .vscode/extensions.json se conserva.
+
+RESULTADO FINAL
+Lint, las 31 pruebas y la compilacion de produccion finalizaron con codigo 0.
+El recorrido final en navegador completo las nueve comprobaciones sin
+errores JavaScript. Se inspeccionaron las capturas finales con los ajustes
+de segmentos y formularios aplicados. Paso 3 completado en la rama local
+semana-4; los cambios no se publicaron ni se integraron en main.

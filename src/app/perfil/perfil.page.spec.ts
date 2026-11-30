@@ -1,3 +1,4 @@
+import { SesionService } from '../acceso/sesion.service';
 import { TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 import { PerfilPageModule } from './perfil.module';
@@ -7,6 +8,7 @@ describe('PerfilPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PerfilPageModule, RouterModule.forRoot([])],
+      providers: [{provide: SesionService, useValue: {perfil: () => null}}],
     }).compileComponents();
   });
 

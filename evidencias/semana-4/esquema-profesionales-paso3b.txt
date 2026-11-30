@@ -1,0 +1,9 @@
+OK - Creación idempotente de la tabla profesionales.
+OK - Inserción y consulta de una ficha con caracteres Unicode.
+OK - Se rechaza: ID duplicado.
+OK - Se rechaza: Correo duplicado sin distinguir mayúsculas.
+OK - Se rechaza: Año no entero.
+OK - Se rechaza: Año fuera de rango.
+OK - Se rechaza: Nombre vacío.
+Columnas: id, nombre_completo, tratamiento, especialidad, clinica, anio_ingreso, correo, nacionalidad, formacion, idiomas, resena
+Esta prueba usa SQLite temporal en memoria; no implica que DBTask esté conectado a la aplicación.

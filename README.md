@@ -1,7 +1,9 @@
 # AgendaDental
 
 App de reservas de una clínica dental para Programación de
-Aplicaciones Móviles, Semana 3. Usa la misma base de dependencias que
+Aplicaciones Móviles. La Semana 4 continúa la versión de Semana 3 en la rama
+`semana-4`. Los pasos 2, 3 y 3b incorporan Inicio, fichas de Profesionales y cinco componentes
+reutilizables, con cinco páginas clínicas además de Login y Registro. Usa la misma base de dependencias que
 SkeletonAPP: Angular 21.2, Ionic Angular 9 y Angular Material 21.2.
 
 ## Ejecutar
@@ -23,25 +25,146 @@ http://127.0.0.1:8201/.
 | --- | --- |
 | `/login` | Acceso con usuario y contraseña, con enlace para crear una cuenta. |
 | `/registro` | Creación de cuenta y validación visible de usuario y contraseña. |
+| `/home` | Inicio con próxima cita y accesos a las cuatro funciones clínicas. |
+| `/home/mis-datos` | Datos del paciente dentro de Inicio; destino predeterminado de `/home`. |
+| `/home/experiencia-laboral` y `/home/certificaciones` | Enlaces antiguos: redirigen a `/profesionales`. |
+| `/profesionales` | Profesionales y certificaciones: catálogo, ficha, experiencia, certificados y acceso a reserva. |
+| `/profesionales?profesional=camila` | Ficha del profesional seleccionado dentro de la categoría; conserva la selección al recargar y permite volver al equipo. |
 | `/mis-citas` | Lista de citas del paciente; detalle y cancelación en un modal. |
 | `/reservar-cita` | Selección de prestación, profesional, fecha y hora, y guardado de la cita. |
-| `/perfil` | Edición del nombre, apellido y correo de la cuenta activa. |
+| `/perfil` | Edición de los datos personales y de contacto de la cuenta activa. |
+| `/no-encontrada` | Página 404 pública con regreso a Inicio. |
 
-Las cinco páginas usan NgModules y se cargan mediante `loadChildren`. El
+Las páginas usan NgModules, `standalone: false` y se cargan mediante `loadChildren`. El
 enrutador redirige la raíz a Login y mantiene `PreloadAllModules`.
+Las cinco páginas clínicas requieren sesión. Al ingresar se abre Inicio.
+Registro crea la cuenta, inicia sesión y abre Inicio. Si la cuenta se creó
+pero no puede activarse la sesión, ofrece continuar por Login sin duplicarla.
+
+## Mapa de navegación de Semana 4
+
+```text
+Login -> Inicio
+  |        |-> Mis citas -> detalle y cancelación dentro de un modal
+  |        |-> Reservar cita -> Mis citas después de confirmar
+  |        |-> Profesionales y certificaciones -> ficha y antecedentes del dentista
+  |        |                                  -> Reservar cita con selección previa
+  |        |-> Mi perfil -> Inicio
+  |        -> Cerrar sesión -> Login
+  -> Registro -> sesión activa -> Inicio
+```
+
+Profesionales reutiliza el catálogo ya utilizado en las reservas. Una selección
+previa solo se acepta si el profesional ofrece la prestación solicitada. La fecha
+y la hora siempre las elige el paciente. Todas las páginas clínicas permiten
+regresar a Inicio.
+
+Inicio muestra las próximas citas, los datos del paciente y accesos a las otras
+páginas. La categoría **Profesionales y certificaciones** se consulta en su propia
+página `/profesionales`: cada ficha reúne datos del dentista, experiencia y
+certificaciones. Gestión administra esos antecedentes desde la misma ficha;
+el paciente solo consulta. Los enlaces antiguos de antecedentes dentro de Home
+redirigen a esa categoría, sin cambiar los datos guardados.
+
+Mis Datos utiliza un `router-outlet` dentro de Home y `canActivateChild`.
+Las páginas privadas conservan `requiereSesion`. El guard espera la persistencia
+y comprueba la sesión en SQLite e Ionic Storage antes de autorizar.
+Las direcciones inválidas abren 404. Las cinco páginas clínicas son Inicio,
+Mis citas, Reservar cita, Mi perfil y Profesionales y certificaciones.
 
 Para probar el acceso, ingresa con el usuario `Dental07` y la contraseña
 `Turno2026!`. La app crea esa cuenta ficticia en el primer ingreso, sin pasar por
 **Crear cuenta**. Si ya registraste `Dental07` en ese navegador, ingresa con la
 contraseña que elegiste al registrarlo.
 
-El navegador guarda un verificador PBKDF2 para cada cuenta. La sesión se conserva
-al recargar la pestaña y se borra al pulsar **Cerrar sesión**. El prototipo no usa
-SQL ni autentica pacientes reales.
+Las cuentas se guardan en SQLite con un verificador PBKDF2. En Android se utiliza
+el plugin nativo; en el navegador, SQL.js conserva la base mediante Ionic Storage.
+La sesión se conserva al reabrir y se desactiva al pulsar **Cerrar sesión**.
+El prototipo utiliza datos ficticios para la evaluación académica.
+
+## Componentes y acceso de gestión
+
+Todos los componentes se generan con Ionic CLI, usan `standalone: false` y se
+declaran y exportan desde `ComponentsModule`:
+
+| Componente | Reutilización |
+| --- | --- |
+| Mis Datos | Formulario de contacto en Home y Perfil, con validación, vista previa y animación al restablecer. |
+| Experiencia Laboral | En la ficha del profesional, con gestión o consulta según la cuenta; empresa, inicio, trabajo actual, término condicional y cargo. |
+| Certificaciones | En la misma ficha, con gestión o consulta según la cuenta; nombre, obtención, vencimiento condicional y calendarios Material. |
+| Tarjeta de cita | En Inicio y Mis citas; recibe la cita y emite su ID al pulsar la acción. |
+| Insignia de estado | Chip Material en las tarjetas y el detalle de la cita; conserva su entrada estado. |
+
+Para gestionar los antecedentes ficticios, ingresa con `Gestion1` y
+`Clinica2026!`. La cuenta se crea en su primer ingreso correcto. El registro
+público siempre crea pacientes y reserva ese nombre para la demostración.
+Las cuentas antiguas sin rol se tratan como pacientes. La edición del perfil
+conserva el rol y el cierre de sesión elimina el acceso de gestión.
+
+En **Profesionales y certificaciones > Ver ficha y certificaciones**, Gestión
+puede crear, consultar, editar y eliminar los antecedentes del profesional elegido.
+Los pacientes solo consultan la ficha y sus antecedentes. El servicio comprueba el permiso
+antes de escribir. Los registros se guardan en SQLite a través de DBTask y se
+recuperan al reabrir. Editar conserva el identificador; eliminar requiere
+confirmación y permite conservar el registro antes de confirmar el borrado.
+
+## Ficha de profesionales del paso 3b
+
+La ficha del paciente muestra nombre completo, tratamiento, especialidad,
+clínica, año de ingreso, antigüedad aproximada, correo, nacionalidad, formación,
+idiomas y presentación, junto con prestaciones, experiencia y certificaciones.
+Los cinco perfiles son ficticios y utilizan correos de ejemplo. Se conservan
+los IDs `camila`, `diego`, `valentina`, `nicolas` y `sofia` para mantener las
+relaciones con las citas y los antecedentes ya guardados.
+
+`anioIngreso` es el dato almacenado. La antigüedad se calcula a partir del año
+actual; no se guarda una cifra que quede desactualizada. `nombre` se deriva
+del tratamiento y de `nombreCompleto` para las etiquetas de reservas.
+Las citas anteriores conservan el nombre que tenían al reservarse.
+
+El esquema [profesionales.sql](src/assets/db/profesionales.sql) define una tabla
+independiente con las columnas `id`, `nombre_completo`, `tratamiento`,
+`especialidad`, `clinica`, `anio_ingreso`, `correo`, `nacionalidad`, `formacion`,
+`idiomas` y `resena`. Incluye clave primaria, correo único sin distinguir
+mayúsculas y restricciones básicas. Idiomas se serializa como JSON; las
+prestaciones se relacionan por ID mediante profesional_prestaciones.
+
+DBTask ejecuta el esquema y las semillas al crear la base. CatalogoService
+consulta los datos cargados de sus tablas para las fichas, los filtros y las
+reservas. El catálogo TypeScript se conserva como referencia de las semillas.
+
+## Validaciones del acceso del paso 4
+
+Login utiliza formularios reactivos y las mismas reglas de dominio que Registro
+y SesionService. El usuario admite de 3 a 8 letras ASCII o números; se eliminan
+los espacios externos y se rechazan los internos. Se guarda en minúsculas para
+evitar cuentas duplicadas por diferencias de mayúsculas. Los límites se validan
+sin truncar silenciosamente el texto pegado en los campos.
+
+La contraseña conserva exactamente lo escrito: de 8 a 20 caracteres, sin
+espacios, con mayúscula, minúscula, número y símbolo. Login muestra mensajes
+de cada campo al escribir, al salir de un campo vacío o al enviar el formulario.
+Se utiliza helperText/errorText de Ionic, con los estados de los controles y
+la descripción accesible asociada a sus entradas.
+
+Durante el ingreso se bloquean los campos y el envío repetido. Un cambio de
+valor limpia el error anterior de credenciales. Se distinguen formato inválido,
+credenciales incorrectas, fallo de almacenamiento y fallo al abrir Inicio.
+Al completar el acceso se limpia la contraseña; al volver a Login se restablecen
+los campos y sus estados. Los datos de cuentas que no puedan leerse como JSON
+no se sobrescriben al intentar iniciar sesión.
+
+El registro conserva el checklist, normaliza el usuario, crea la cuenta e inicia
+sesión antes de abrir Home. Si la cuenta ya se creó pero falla el acceso, se
+informa ese resultado y se evita intentar crearla nuevamente. La validación de
+credenciales, los perfiles y el estado de sesión utilizan DBTask y SQLite.
 
 ## Recorrido de prueba
 
-1. Ingresa, abre **Reservar cita** y elige una prestación y un profesional.
+1. Ingresa para abrir **Inicio**. Recorre sus accesos y abre **Profesionales**.
+   Filtra por una prestación y pulsa su botón de reserva: el formulario conserva
+   la prestación y el profesional. También puedes abrir **Reservar cita** sin
+   selección previa desde Inicio.
 2. Abre el calendario de Angular Material. Elige hoy o un día futuro y luego
    un bloque disponible de 30 minutos, de 09:00 a 17:30 (cierre a las 18:00).
 3. Pulsa **Reservar**. La cita aparece como **Confirmada** en **Mis citas**.
@@ -57,8 +180,277 @@ las citas de la cuenta activa. El saludo de **Mis citas** y el movimiento de
 los campos al pulsar **Restablecer** en **Perfil** usan `AnimationController`
 de Ionic; ambos respetan la preferencia de movimiento reducido.
 
+## Datos del paciente del paso 4b
+
+Registro solicita nombres completos, apellidos completos, RUT, correo, teléfono
+chileno y fecha de nacimiento, además de las credenciales. Admite nombres con
+tildes, apóstrofes o guiones, sin exigir una cantidad fija de nombres o apellidos.
+
+El RUT admite escritura con o sin puntos y guion, valida el dígito verificador
+mediante módulo 11 y se almacena sin puntos, con guion y K mayúscula. Se muestra
+formateado al salir del campo. No se admite asociar el mismo RUT a dos cuentas,
+ni al registrarse ni al actualizar Mis Datos. Esta comprobación valida formato
+y dígito, sin consultar la identidad de la persona en un registro externo.
+Referencia del formato: [SII, RUT y módulo 11](https://www.sii.cl/declaraciones_juradas/ingreso_upload_f3500.html).
+
+El teléfono acepta nueve dígitos nacionales, con o sin prefijo +56, y se guarda
+en formato internacional. Se admiten teléfonos de contacto fijos o móviles.
+Referencia de numeración: [Subtel](https://www.subtel.gob.cl/mtt-informa-la-nueva-forma-de-marcar-desde-telefonos-moviles-y-de-voz-sobre-internet/).
+La fecha de nacimiento se selecciona con Angular Material, desde 1900 hasta hoy,
+y se guarda como día local `AAAA-MM-DD`, sin convertirla a UTC ni guardar la edad.
+
+Mis Datos muestra y permite actualizar la misma información en Home y Perfil.
+Restablecer recupera también los campos nuevos. Una cuenta anterior puede entrar
+y conservar sus datos sin RUT, teléfono o nacimiento; no se inventan esos valores
+para las cuentas de demostración. Puede completarlos gradualmente con valores
+válidos. Los nuevos registros requieren los tres campos y un perfil ya completo
+no permite dejarlos vacíos al guardarlo. El servicio conserva el rol y el usuario
+de acceso y comprueba las validaciones y el RUT duplicado antes de escribir.
+
+Estos campos se conservan en la tabla perfiles. La migración permite NULL para
+los datos que todavía no existían en las cuentas anteriores.
+
+## Diseño de almacenamiento del paso 5
+
+El paso 5 (antes paso 6) definió la distribución y las relaciones de los datos.
+SQLite es la fuente de cuentas, perfiles, catálogo, citas y antecedentes;
+Ionic Storage conserva la referencia de sesión y las preferencias. Las rutas
+privadas esperan la inicialización y comprueban que la sesión almacenada
+concuerde con el estado de la base.
+
+```mermaid
+erDiagram
+  sesion_data ||--|| perfiles : tiene
+  perfiles ||--o{ citas : reserva
+  profesionales ||--o{ profesional_prestaciones : ofrece
+  prestaciones ||--o{ profesional_prestaciones : incluye
+  profesional_prestaciones ||--o{ citas : permite
+  profesionales ||--o{ experiencias_laborales : registra
+  profesionales ||--o{ certificaciones : acredita
+```
+
+La tabla técnica `migraciones` registra la importación de los datos actuales.
+El esquema conserva los IDs y UUID existentes, los datos personales del paso 4b
+y los verificadores de contraseña. Los índices impiden sesiones activas múltiples,
+RUT repetidos y reservas confirmadas que incumplan las reglas de la agenda.
+
+- [Diseño completo](evidencias/semana-4/diseno-almacenamiento-paso5.txt):
+  diccionario de datos, responsabilidades de DBTask, sesión, errores,
+  migración y diferencias entre navegador y Android.
+- [Profesionales](src/assets/db/profesionales.sql),
+  [resto del esquema](src/assets/db/esquema-v1.sql) y
+  [catálogo inicial](src/assets/db/semillas-v1.sql): archivos SQL que ejecuta DBTask
+  desde el paso 6, con las semillas aplicadas una sola vez al crear la base.
+- [Verificación reproducible](scripts/verificar_esquema.py): comprueba las
+  restricciones con SQLite en memoria, sin modificar los datos de la app.
+
+La integración del paso 6 utiliza este esquema y sus restricciones. El diseño
+completo del paso 5 conserva el contexto de las decisiones iniciales.
+
+## Persistencia implementada en el paso 6
+
+DBTask abre `agendadental.db` en Android mediante `SQLiteObject`. En navegador
+usa SQLite WebAssembly (`sql.js`) y conserva el archivo exportado en Ionic
+Storage. Ambos ejecutan el mismo esquema y las mismas consultas parametrizadas.
+El binario WebAssembly se copia desde node_modules a assets al compilar; no
+requiere un CDN. La prueba web no reemplaza la ejecución nativa en el emulador.
+
+Ionic Storage se inicializa una sola vez con los drivers `Drivers.IndexedDB` y
+`Drivers.LocalStorage`. Guarda la referencia de sesión, las preferencias y,
+en navegador, el archivo SQLite. La referencia no contiene contraseña ni sal.
+DBTask publica preparación y datos mediante BehaviorSubject; los servicios
+exponen signals/computed para las pantallas después de confirmar las escrituras.
+
+Al abrir la app se prepara la base y se verifica la sesión antes de mostrar
+las rutas. Si SQL y Storage coinciden, se recupera el perfil y se abre Inicio.
+Cerrar sesión bloquea el acceso y persiste `active=0`; si falla, informa el
+resultado y permite reintentar. Guardar perfil o antecedentes y reservar o
+cancelar citas esperan la operación antes de mostrar éxito.
+
+La primera apertura importa las tres claves anteriores de localStorage dentro
+de una transacción y registra `local-v1`. Conserva las sales/verificadores,
+UUID, relaciones y etiquetas históricas. Un conflicto o JSON dañado detiene la
+importación sin descartar filas. Las claves anteriores quedan como respaldo;
+los servicios ya no escriben cuentas, citas ni antecedentes en ellas.
+
+Dependencias añadidas: cordova-sqlite-storage 7.0.0, Awesome Cordova Plugins
+core/sqlite 9.7.0, Ionic Storage/storage-angular 4.0.0, sql.js 1.17.0 y
+Capacitor Android 8.5.3. El proyecto `android` ya está creado y sincronizado.
+Para actualizarlo después de cambios:
+
+```powershell
+npm.cmd run build
+npx.cmd cap sync android
+```
+
+Los pasos 7 y 8 completan las operaciones de antecedentes y la navegación
+protegida sobre esta persistencia. El paso 10 valida la aplicación instalada
+en Android, además de las pruebas del navegador.
+
+## Android Studio y entrega de Semana 4
+
+Requisitos: Node.js 24, Android Studio, JDK 21 y Android SDK 36. Desde la raíz
+del proyecto, después de descomprimir e instalar las dependencias:
+
+```powershell
+npm.cmd ci
+npm.cmd run build
+npx.cmd cap sync android
+npx.cmd cap open android
+```
+
+Android Studio debe abrir la carpeta `android`. Espera la sincronización de
+Gradle, selecciona la configuración **app** y un dispositivo virtual iniciado
+(se utilizó **Medium Phone API 36.1**) y pulsa **Run**. La primera compilación
+descarga Gradle y dependencias. El primer arranque del emulador también puede
+tardar varios minutos; espera a que aparezca la pantalla de Android.
+
+Para reproducir la validación, utiliza **Medium Phone API 36.1**. El Pixel 3a
+API 30 de este equipo conserva WebView 83, fuera del soporte de Angular 21;
+su versión de Android por sí sola no garantiza una WebView compatible.
+
+El aviso de disponibilidad de Gemini en Android Studio corresponde a ese
+servicio del IDE; no es un requisito de AgendaDental.
+
+También puedes generar el APK de prueba por terminal. Esta instalación usa
+el JDK 21 descargado por Android Studio. El proyecto utiliza AGP 9.5.3 y
+Gradle 9.6.0; conserva esas versiones al reconstruir:
+
+```powershell
+$env:JAVA_HOME = Join-Path $env:USERPROFILE '.jdks\jbr-21.0.11'
+$env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
+.\android\gradlew.bat -p android assembleDebug
+```
+
+Android Studio configura `android/local.properties` con la ruta del SDK de
+cada equipo. Ese archivo local no se distribuye. El APK resultante queda en
+`android/app/build/outputs/apk/debug/app-debug.apk`; es una compilación de
+depuración para evaluación y pruebas.
+
+En este equipo, Android Studio se reinstaló en `Android Studio1`. Si
+Capacitor intenta abrir una instalación anterior, configura su ruta en
+la terminal antes de ejecutar `cap open`:
+
+```powershell
+$env:CAPACITOR_ANDROID_STUDIO_PATH = 'C:\Program Files\Android\Android Studio1\bin\studio64.exe'
+npx.cmd cap open android
+```
+
+La configuración ProGuard utiliza `proguard-android-optimize.txt`, compatible
+con AGP 9. En **Settings > Build, Execution, Deployment > Build Tools > Gradle**,
+selecciona JDK 21 como **Gradle JDK**. La versión de Java con la que arranca
+el IDE puede ser diferente de la utilizada para compilar el proyecto.
+
+Recorrido para comprobar la persistencia nativa:
+
+1. Ingresa como Gestión y agrega una experiencia y una certificación.
+2. Edita la experiencia e incluye año de término cuando no sea actual.
+3. Cierra completamente la app y vuelve a abrirla. Comprueba la sesión y los registros.
+4. Cierra sesión e ingresa como paciente. Consulta los antecedentes sin controles de edición.
+5. Actualiza el perfil, reserva una cita y comprueba los datos al reabrir.
+6. Cancela la cita y comprueba su historial. Cierra sesión y verifica que una ruta privada requiera acceso.
+
+El ZIP de entrega contiene el proyecto, los SQL y las evidencias; excluye
+`node_modules`, `e2e`, cachés, datos locales, historial Git y resultados de
+compilación. Ejecuta los comandos anteriores para reconstruirlo. El APK de
+prueba se entrega como archivo complementario. Las cuentas de demostración
+y los datos de prueba son ficticios; la base de datos del emulador no forma
+parte del ZIP ni del APK.
+
+## CRUD y navegación de los pasos 7 y 8
+
+La gestión dispone de **Editar** y **Eliminar** en cada experiencia y
+certificación de la ficha del profesional. Editar precarga el formulario y cambia el envío a
+**Guardar cambios**; **Cancelar edición** descarta el borrador. Cambiar de
+profesional reinicia la edición. Las fechas de término y vencimiento siguen
+siendo condicionales y una edición inválida conserva el registro anterior.
+Los pacientes consultan estos datos sin controles de gestión.
+
+Eliminar abre una confirmación Ionic. **Conservar**, cerrar o cancelar la alerta
+mantiene el registro; **Eliminar** confirma su borrado en SQLite. Las operaciones
+se comprueban por ID y profesional, revalidan permisos en el servicio y en DBTask,
+esperan el commit y actualizan las listas. Se bloquean envíos repetidos durante
+el procesamiento. La cancelación de citas sigue conservando su historial.
+
+`requiereSesion` protege las páginas privadas y los hijos de Home. Comprueba
+la sesión persistida en cada navegación protegida. Una referencia discordante
+o un fallo de lectura retira la autorización en memoria. `soloInvitados`, en
+`app-routing.module.ts`, redirige las sesiones activas de Login y Registro a Home.
+Ambos devuelven UrlTree para las redirecciones y esperan las consultas asíncronas.
+
+La página **Página no encontrada** se genera como NgModule con `standalone:false`
+y carga diferida. Su ruta pública está antes del comodín final `**`. También
+recibe las rutas hijas inexistentes. **Volver a Inicio** pasa por el guard de Home:
+una sesión válida abre Inicio y una sesión cerrada conduce a Login.
+
+## Angular Material y componentes del paso 9
+
+Profesionales incorpora un campo de búsqueda Material por nombre o especialidad,
+con botón **Limpiar**, y un selector Material por prestación. La búsqueda ignora
+tildes, mayúsculas y espacios sobrantes; se combina con la prestación elegida.
+**Mostrar todo el equipo** restablece ambos filtros cuando no hay coincidencias.
+Las tarjetas conservan la ficha completa y la reserva con sus IDs originales.
+
+Mis citas incorpora un selector Material para **Todas las citas**, **Confirmadas**
+y **Canceladas**, con contador de resultados y un estado vacío que permite
+restablecer el filtro. Filtrar no cambia los datos guardados. El detalle consulta
+el historial completo para permanecer abierto si la cancelación retira la cita
+del filtro de confirmadas.
+
+InsigniaEstado mantiene su interfaz reutilizable y representa el estado con
+`mat-chip-set` y `mat-chip`. Se utiliza en Inicio, las tarjetas de Mis citas y el
+detalle. El texto identifica el estado además del color. Los controles Material
+comparten la tipografía de Ionic mediante `mat.theme` y el color principal
+de AgendaDental mediante `mat.theme-overrides`; los
+chips usan `mat.chips-overrides`, sin modificar estilos internos del paquete.
+
+| Uso | Angular Material | Pantallas o componentes |
+| --- | --- | --- |
+| Buscar profesionales | Form field, input y button | Profesionales |
+| Seleccionar filtros | Form field y select | Profesionales y Mis citas |
+| Mostrar estado | Chips | InsigniaEstado, reutilizada en Inicio, Mis citas y su detalle |
+| Seleccionar fechas | Datepicker, form field e input | Reserva, Registro, Mis Datos y Certificaciones |
+
+Se mantienen los cinco componentes propios, NgModules y `standalone:false`.
+Ionic conserva navegación, tarjetas, modales y confirmaciones.
+El paso utiliza la dependencia Angular Material 21.2.14 ya instalada.
+
 ## Evidencias
 
+- [Categoría Profesionales y certificaciones](evidencias/semana-4/verificacion-categoria-profesionales.txt):
+  reorganización solicitada después del paso 10; Home conserva los datos del paciente y cada ficha reúne los antecedentes del profesional en una página aparte.
+
+- [Corrección de Gradle y ProGuard](evidencias/semana-4/correccion-gradle-proguard.txt):
+  configuración actual con AGP 9.5.3, Gradle 9.6.0 y JDK 21, y nueva compilación Android.
+
+- [Verificación del paso 10](evidencias/semana-4/verificacion-paso10.txt):
+  compilación del APK, Android Studio, pruebas nativas y preparación de la entrega.
+
+- [Verificación del paso 9](evidencias/semana-4/verificacion-paso9.txt):
+  presencia de Material, búsqueda, filtros, estados y pruebas de interfaz.
+
+- [Verificación de los pasos 7 y 8](evidencias/semana-4/verificacion-pasos7-8.txt):
+  CRUD de antecedentes, permisos, confirmaciones, guards y página 404.
+
+- [Verificación del paso 6](evidencias/semana-4/verificacion-paso6.txt):
+  plugins, DBTask, migración, sesiones, SQLite web y sincronización Android.
+
+- [Verificación del paso 5](evidencias/semana-4/verificacion-paso5.txt):
+  diseño relacional y pruebas del esquema con SQLite real en memoria.
+
+- [Verificación del paso 4b](evidencias/semana-4/verificacion-paso4b.txt):
+  datos personales de pacientes, RUT, teléfono y fecha de nacimiento.
+- [Verificación del paso 4](evidencias/semana-4/verificacion-paso4.txt):
+  validaciones del acceso, casos límite, resultados de sesión y registro directo.
+- [Verificación del paso 3b](evidencias/semana-4/verificacion-paso3b.txt):
+  ficha ampliada, esquema de profesionales y compatibilidad de las relaciones.
+- [Verificación del paso 3](evidencias/semana-4/verificacion-paso3.txt):
+  componentes, segmentos, formularios condicionales y acceso de gestión.
+- [Estado inicial de Semana 4](evidencias/semana-4/estado-inicial.txt):
+  rama, dependencias, inventario de la base y resultados del paso 1.
+- [Verificación del paso 2](evidencias/semana-4/verificacion-paso2.txt):
+  mapa de las siete páginas, rutas protegidas, 21 pruebas, compilación y
+  comprobación de Inicio y Profesionales en móvil y escritorio.
 - [Generación de las páginas con Ionic CLI](evidencias/generacion-paginas.txt):
   comandos ejecutados y archivos que creó o actualizó cada uno.
 - [Verificación de la base](evidencias/verificacion-base.txt):

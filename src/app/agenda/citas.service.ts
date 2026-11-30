@@ -1,109 +1,50 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, inject } from '@angular/core';
 import { SesionService } from '../acceso/sesion.service';
-import { PRESTACIONES, PROFESIONALES } from './catalogo';
+import { DBTask } from '../persistencia/dbtask.service';
 import { bloquesLibres } from './horarios';
 
-interface DatosReserva {
-  prestacionId: string;
-  profesionalId: string;
-  fecha: string;
-  hora: string;
-}
-
+interface DatosReserva { prestacionId: string; profesionalId: string; fecha: string; hora: string }
 export interface Cita extends DatosReserva {
-  id: string;
-  usuario: string;
-  prestacion: string;
-  profesional: string;
-  estado: 'Confirmada' | 'Cancelada';
+  id: string; usuario: string; prestacion: string; profesional: string; estado: 'Confirmada' | 'Cancelada';
 }
-
-const CLAVE_CITAS = 'agendadental.citas.v1';
-
 @Injectable({ providedIn: 'root' })
 export class CitasService {
   private readonly sesion = inject(SesionService);
-  private readonly citas = signal<Cita[]>(this.leerCitas());
-
-  // Muestra solo las citas de la cuenta activa, ordenadas por día y hora.
-  readonly misCitas = computed(() => {
-    const usuario = this.sesion.perfil()?.usuario;
-    return this.citas()
-      .filter(cita => cita.usuario === usuario)
-      .sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
-  });
-
-  sincronizar(): void {
-    this.citas.set(this.leerCitas());
-  }
-
-  // Oculta los horarios si el paciente ya tiene cita con ese profesional ese día.
+  private readonly db = inject(DBTask);
+  readonly misCitas = computed(() => this.db.datos().citas.filter(c => c.usuario === this.sesion.perfil()?.usuario)
+    .sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora)));
+  sincronizar(): Promise<void> { return this.db.sincronizar(); }
   disponibilidad(profesionalId: string, fecha: string): { horarios: string[]; repetida: boolean } {
-    const citas = this.leerCitas();
-    const repetida = this.yaTieneCita(citas, this.sesion.perfil()?.usuario, profesionalId, fecha);
-    return { horarios: repetida ? [] : this.disponibles(citas, profesionalId, fecha), repetida };
+    const citas = this.db.datos().citas;
+    const repetida = citas.some(c => c.estado === 'Confirmada' && c.usuario === this.sesion.perfil()?.usuario && c.profesionalId === profesionalId && c.fecha === fecha);
+    return { horarios: repetida ? [] : bloquesLibres(fecha, citas.filter(c => c.estado === 'Confirmada' && c.profesionalId === profesionalId && c.fecha === fecha).map(c => c.hora)), repetida };
   }
-
-  // Antes de guardar, vuelve a comprobar la regla diaria y que el bloque siga libre.
-  reservar(datos: DatosReserva): 'confirmada' | 'duplicada' | 'ocupada' | 'invalida' {
+  async reservar(datos: DatosReserva): Promise<'confirmada' | 'duplicada' | 'ocupada' | 'invalida'> {
+    await this.db.sincronizar();
     const usuario = this.sesion.perfil()?.usuario;
-    const prestacion = PRESTACIONES.find(item => item.id === datos.prestacionId);
-    const profesional = PROFESIONALES.find(item => item.id === datos.profesionalId);
+    const prestacion = this.db.datos().prestaciones.find(p => p.id === datos.prestacionId);
+    const profesional = this.db.datos().profesionales.find(p => p.id === datos.profesionalId);
     if (!usuario || !prestacion || !profesional?.prestaciones.includes(prestacion.id)) return 'invalida';
-
-    const citas = this.leerCitas();
-    if (this.yaTieneCita(citas, usuario, profesional.id, datos.fecha)) return 'duplicada';
-    if (!this.disponibles(citas, profesional.id, datos.fecha).includes(datos.hora)) return 'ocupada';
-
-    this.guardar([...citas, {
-      ...datos,
-      id: crypto.randomUUID(),
-      usuario,
-      prestacion: prestacion.nombre,
-      profesional: profesional.nombre,
-      estado: 'Confirmada',
-    }]);
-    return 'confirmada';
-  }
-
-  // Marca la cita como cancelada para conservar el historial y liberar el horario.
-  cancelar(id: string): boolean {
-    const usuario = this.sesion.perfil()?.usuario;
-    const citas = this.leerCitas();
-    const indice = citas.findIndex(cita => cita.id === id && cita.usuario === usuario && cita.estado === 'Confirmada');
-    if (indice === -1) return false;
-
-    citas[indice] = { ...citas[indice], estado: 'Cancelada' };
-    this.guardar(citas);
-    return true;
-  }
-
-  private yaTieneCita(citas: Cita[], usuario: string | undefined, profesionalId: string, fecha: string): boolean {
-    return !!usuario && citas.some(cita =>
-      cita.estado === 'Confirmada' && cita.usuario === usuario &&
-      cita.profesionalId === profesionalId && cita.fecha === fecha,
-    );
-  }
-
-  private disponibles(citas: Cita[], profesionalId: string, fecha: string): string[] {
-    const ocupados = citas
-      .filter(cita => cita.profesionalId === profesionalId && cita.fecha === fecha && cita.estado === 'Confirmada')
-      .map(cita => cita.hora);
-    return bloquesLibres(fecha, ocupados);
-  }
-
-  // Lee y guarda las reservas de la demo en el almacenamiento del navegador.
-  private leerCitas(): Cita[] {
+    const disponibilidad = this.disponibilidad(profesional.id, datos.fecha);
+    if (disponibilidad.repetida) return 'duplicada';
+    if (!disponibilidad.horarios.includes(datos.hora)) return 'ocupada';
     try {
-      const datos: unknown = JSON.parse(localStorage.getItem(CLAVE_CITAS) ?? '[]');
-      return Array.isArray(datos) ? datos : [];
-    } catch {
-      return [];
+      await this.db.modificar([{ sql: 'INSERT INTO citas (id,usuario,profesional_id,prestacion_id,profesional,prestacion,fecha,hora) VALUES (?,?,?,?,?,?,?,?)',
+        params: [crypto.randomUUID(), usuario, profesional.id, prestacion.id, profesional.nombre, prestacion.nombre, datos.fecha, datos.hora] }], usuario);
+      return 'confirmada';
+    } catch (error) {
+      await this.db.sincronizar();
+      const actual = this.disponibilidad(profesional.id, datos.fecha);
+      if (actual.repetida) return 'duplicada';
+      if (!actual.horarios.includes(datos.hora)) return 'ocupada';
+      throw error;
     }
   }
-
-  private guardar(citas: Cita[]): void {
-    localStorage.setItem(CLAVE_CITAS, JSON.stringify(citas));
-    this.citas.set(citas);
+  async cancelar(id: string): Promise<boolean> {
+    await this.db.sincronizar();
+    const usuario = this.sesion.perfil()?.usuario;
+    if (!usuario || !this.misCitas().some(c => c.id === id && c.estado === 'Confirmada')) return false;
+    await this.db.modificar([{ sql: "UPDATE citas SET estado='Cancelada' WHERE id=? AND usuario=? AND estado='Confirmada'", params: [id, usuario] }], usuario);
+    return true;
   }
 }

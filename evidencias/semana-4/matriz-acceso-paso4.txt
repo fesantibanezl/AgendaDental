@@ -1,0 +1,41 @@
+AgendaDental - Matriz de condiciones del acceso
+Paso 4, 28 de noviembre de 2026.
+
+Usuario vacio: se exige un valor al enviar o salir del campo.
+Usuario de menos de 3 caracteres: rechazado antes de autenticar.
+Usuario de 3 caracteres alfanumericos: formato admitido.
+Usuario de 8 caracteres alfanumericos: formato admitido.
+Usuario de mas de 8 caracteres normalizados: rechazado, sin truncar el texto.
+Usuario con espacios externos: se eliminan con trim; se valida el resultado.
+Usuario con espacios internos: rechazado.
+Usuario con simbolos o letras fuera de A-Z: rechazado por la regla ASCII.
+Mayusculas/minusculas del usuario: misma identidad al registrar e ingresar.
+
+Contrasena vacia: se exige un valor.
+Contrasena de menos de 8 caracteres: rechazada.
+Contrasena de 8 caracteres con todas las condiciones: formato admitido.
+Contrasena de 20 caracteres con todas las condiciones: formato admitido.
+Contrasena de mas de 20 caracteres: rechazada, sin truncar ni modificar.
+Contrasena con espacios, incluso en los extremos: rechazada sin aplicar trim.
+Contrasena sin mayuscula, minuscula, numero o simbolo: rechazada.
+Contrasena de formato valido que no coincide con la cuenta: error de credenciales.
+
+Mientras se escribe: cada campo presenta su primer requisito incumplido.
+Campos iniciales sin interaccion: no muestran errores anticipados.
+Enviar vacios: se marcan ambos campos y aparecen sus mensajes.
+Corregir un campo: se elimina el error anterior de credenciales o procesamiento.
+Envio en curso: controles y boton bloqueados; no se repite la autenticacion.
+Fin del intento: se rehabilitan los controles, incluso ante un error.
+Acceso correcto: sesion activa, navegacion a Home y limpieza de la contrasena.
+Volver a Login: se restablecen la contrasena, los errores y los estados del formulario.
+Almacenamiento no disponible o JSON ilegible: mensaje operativo, sin sobrescribir cuentas.
+Sesion validada con navegacion fallida: mensaje especifico al abrir Inicio.
+
+Registro valido: crea la cuenta, normaliza el usuario, activa la sesion y abre Home.
+Registro duplicado: no autentica ni navega como si se hubiera creado otra cuenta.
+Confirmacion de contrasena diferente: no crea la cuenta.
+Cuenta creada con acceso posterior fallido: permite continuar por Login e impide duplicar el alta.
+Registro publico: sigue creando pacientes; no permite obtener el rol de gestion.
+
+Los resultados se contrastan con las pruebas del paso 4 y el recorrido de
+navegador. Las condiciones de rol y agenda conservan las pruebas anteriores.

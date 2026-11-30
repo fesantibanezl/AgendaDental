@@ -1,0 +1,23 @@
+AgendaDental - Comandos ejecutados durante el paso 6
+Rama: semana-4. Fecha: 28 de noviembre de 2026.
+Directorio de trabajo: AgendaDental.
+
+Consulta de versiones y peerDependencies con npm view.
+
+npm install --save-exact cordova-sqlite-storage@7.0.0 @awesome-cordova-plugins/core@9.7.0 @awesome-cordova-plugins/sqlite@9.7.0 @ionic/storage@4.0.0 @ionic/storage-angular@4.0.0 sql.js@1.17.0 @capacitor/android@8.5.3
+npm install --save-dev --save-exact @types/sql.js
+  Versión resuelta y fijada de tipos: 1.16.1.
+
+npm run lint
+npm test -- --watch=false
+npm test -- --watch=false --include=src/app/navegacion-clinica.spec.ts
+npm run build
+npm ls --depth=0
+
+npx cap add android
+npx cap sync android
+
+Se creó android una sola vez; sync se repite tras la compilación final.
+La prueba en navegador utiliza Chrome con contexto aislado, servidor local y
+datos ficticios. Se inspecciona el archivo SQLite exportado desde Ionic Storage.
+No se ejecutó npx cap open android ni se publicó la aplicación en este paso.

@@ -1,0 +1,83 @@
+AgendaDental - Paso 3b de Semana 4
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+Rama: semana-4.
+
+OBJETIVO
+Ampliar la informacion del profesional que consulta el paciente y preparar
+su tabla propia antes de continuar con el paso 4 del plan.
+
+FICHA AMPLIADA
+Modelo Profesional exportado desde src/app/agenda/catalogo.ts:
+- id: identificador estable del profesional.
+- nombreCompleto: nombre y apellidos del perfil ficticio.
+- tratamiento: Dr. o Dra.
+- especialidad: area principal de atencion.
+- clinica: nombre de la clinica.
+- anioIngreso: anio de incorporacion a la clinica.
+- correo: correo de contacto de ejemplo.
+- nacionalidad: nacionalidad del perfil ficticio.
+- formacion: titulo o formacion descrita en el perfil de demostracion.
+- idiomas: lista de idiomas de atencion.
+- resena: presentacion breve.
+- prestaciones: IDs de las prestaciones que atiende.
+- nombre: etiqueta derivada del tratamiento y el nombre completo.
+
+Se calcula la antiguedad aproximada como anio actual menos anioIngreso.
+No se guarda esa cifra ni una segunda copia del nombre de presentacion.
+Se mantienen cinco perfiles, todos ficticios y con correos example.com.
+No se agregan registros profesionales ni instituciones reales inventadas.
+
+VISUALIZACION
+El listado muestra especialidad, nombre completo, presentacion, clinica,
+anio de ingreso, idiomas y prestaciones. Ver ficha completa abre el detalle
+con los campos restantes, un enlace de correo y los componentes de
+Experiencia Laboral y Certificaciones en modo de solo consulta.
+No se envia ningun mensaje al comprobar el enlace de correo.
+
+COMPATIBILIDAD
+Se conservan los IDs camila, diego, valentina, nicolas y sofia.
+Las reservas y los antecedentes se siguen relacionando por esos IDs.
+Las reservas nuevas usan la etiqueta derivada del nombre completo.
+Las citas anteriores conservan el nombre que guardaron al reservarse.
+No se migran ni se sobrescriben las citas o los antecedentes existentes.
+
+TABLA PREPARADA
+src/assets/db/profesionales.sql define CREATE TABLE IF NOT EXISTS
+profesionales, con estas columnas:
+id, nombre_completo, tratamiento, especialidad, clinica, anio_ingreso,
+correo, nacionalidad, formacion, idiomas y resena.
+Incluye clave primaria, correo unico sin distinguir mayusculas, campos
+obligatorios y restricciones sobre nombre, tratamiento y anio entero.
+Idiomas se serializara como JSON. La relacion con prestaciones se
+concretara en el diseno de almacenamiento del nuevo paso 5.
+
+El esquema fue ejecutado con SQLite temporal en memoria para comprobar
+su creacion idempotente, insercion y consulta, caracteres Unicode,
+unicidad de ID y correo y rechazo de anios no enteros/fuera de rango y
+nombres vacios. Registro: esquema-profesionales-paso3b.txt.
+La aplicacion sigue consultando el catalogo TypeScript. La creacion de
+la base nativa y la ejecucion de este esquema desde DBTask corresponden
+al nuevo paso 6. No se presentan como realizadas en el paso 3b.
+
+VERIFICACIONES
+lint-paso3b.txt: lint de la version ampliada.
+pruebas-paso3b.txt: 32 pruebas en 12 archivos, incluida la comprobacion
+del calculo de antiguedad y la compatibilidad con la navegacion existente.
+compilacion-paso3b.txt: compilacion web de produccion.
+navegacion-paso3b.txt: consulta de las cinco fichas, filtro, reserva y
+recuperacion de citas y antecedentes ficticios previos mediante sus IDs.
+Las capturas de pantalla del paso 3b documentan las vistas finales.
+
+ALCANCE DEL PLAN
+Este cambio es el paso 3b, dentro de semana-4. No inicia el paso 4.
+El orden acordado mantiene el nuevo paso 5 como diseno del almacenamiento
+y el nuevo paso 6 como implementacion de plugins, SQLite y DBTask.
+No se modifican dependencias ni la configuracion previa del editor.
+
+RESULTADO
+Paso 3b completado. Lint, las 32 pruebas y la compilacion de produccion
+finalizaron correctamente. Se completo el recorrido de consulta de las
+cinco fichas, filtro, reserva y compatibilidad de datos previos, sin errores
+JavaScript. Se inspeccionaron las capturas finales de movil y escritorio.
+El esquema SQLite se valido temporalmente; su conexion a la aplicacion
+permanece en el paso 6. Los cambios siguen locales en semana-4.

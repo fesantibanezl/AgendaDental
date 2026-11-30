@@ -1,0 +1,6 @@
+2026-11-28 22:53:18,918 [2887073]   INFO - #com.android.tools.idea.gradle.project.build.invoker.GradleBuildInvoker - Gradle build finished in 1 m 10 s 747 ms
+2026-11-28 22:55:36,482 [3024637]   INFO - #com.android.tools.idea.gradle.project.build.invoker.GradleBuildInvoker - Gradle build finished in 11 s 796 ms
+2026-11-28 22:55:48,981 [3037136]   INFO - #com.android.tools.idea.run.AndroidRunConfigurationExecutor - Launching on device Medium_Phone_API_36.1 [emulator-5556]
+2026-11-28 22:55:49,848 [3038003]   INFO - #com.android.tools.idea.run.tasks.DeployTask - Installing application: io.ionic.starter
+2026-11-28 22:57:25,004 [3133159]   INFO - #com.android.tools.idea.run.activity.launch.ActivityLaunchOptionState - Activating Activity 'io.ionic.starter.MainActivity'  on device emulator-5556
+2026-11-28 22:57:27,879 [3136034]   INFO - #com.android.tools.idea.execution.common.processhandler.AndroidProcessHandler - Adding device Medium_Phone_API_36.1 [emulator-5556] to monitor for launched app: io.ionic.starter

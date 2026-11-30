@@ -1,0 +1,9 @@
+1. OK - Gestión ingresa, edita Mis Datos y conserva sus permisos.
+2. OK - Experiencia muestra el término condicional, rechaza una fecha incoherente y guarda el registro válido.
+3. OK - Certificaciones usa calendarios Material, exige vencimiento cuando corresponde y guarda fechas válidas.
+4. OK - Las rutas hijas y los registros se recuperan al recargar.
+5. OK - Mis Datos se reutiliza en Perfil y Restablecer recupera los datos guardados.
+6. OK - El paciente consulta los antecedentes y no dispone de formularios de edición.
+7. OK - Profesionales reutiliza los dos componentes en un detalle de solo consulta.
+8. OK - La tarjeta emite la selección y la insignia refleja la cancelación de una cita ficticia de prueba.
+9. OK - No se observaron errores JavaScript en el recorrido.

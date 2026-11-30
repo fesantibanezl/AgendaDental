@@ -1,0 +1,63 @@
+<section aria-label="Certificaciones">
+  <h2>Certificaciones</h2>
+  @if (!profesionalId) {
+    <ion-select label="Profesional" labelPlacement="stacked" fill="outline" interface="popover"
+      [value]="seleccionado" [disabled]="guardando()" (ionChange)="seleccionar($event.detail.value)">
+      @for (persona of profesionales; track persona.id) {
+        <ion-select-option [value]="persona.id">{{ persona.nombre }}</ion-select-option>
+      }
+    </ion-select>
+  }
+  @for (certificado of antecedentes.certificacionesDe(seleccionado); track certificado.id) {
+    <ion-card>
+      <ion-card-header><ion-card-title>{{ certificado.nombre }}</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <p>Obtenido: {{ certificado.obtencion | date:'mediumDate' }}</p>
+        <p>{{ certificado.vence ? 'Vence: ' + (certificado.vencimiento | date:'mediumDate') : 'Sin vencimiento' }}</p>
+        @if (editable) {
+          <div class="acciones-registro">
+            <ion-button fill="outline" size="small" [disabled]="guardando()" (click)="editar(certificado)"
+              [attr.aria-label]="'Editar certificación: ' + certificado.nombre">Editar</ion-button>
+            <ion-button fill="clear" color="danger" size="small" [disabled]="guardando()" (click)="eliminar(certificado)"
+              [attr.aria-label]="'Eliminar certificación: ' + certificado.nombre">Eliminar</ion-button>
+          </div>
+        }
+      </ion-card-content>
+    </ion-card>
+  } @empty {
+    <p class="agenda-lead">No hay certificaciones registradas para este profesional.</p>
+  }
+  @if (editable) {
+    <ion-card>
+      <ion-card-header><ion-card-title>{{ editando() ? 'Editar certificación' : 'Agregar certificación' }}</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <form class="agenda-form" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+          <ion-input label="Nombre del certificado" labelPlacement="stacked" fill="outline" formControlName="nombre" required></ion-input>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Fecha de obtención</mat-label>
+            <input matInput readonly [matDatepicker]="obtencion" [max]="hoy" formControlName="obtencion" required>
+            <mat-datepicker-toggle matIconSuffix [for]="obtencion"></mat-datepicker-toggle>
+            <mat-datepicker #obtencion startView="multi-year" touchUi></mat-datepicker>
+          </mat-form-field>
+          <ion-toggle formControlName="vence">El certificado tiene vencimiento</ion-toggle>
+          @if (formulario.controls.vence.value) {
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Fecha de vencimiento</mat-label>
+              <input matInput readonly [matDatepicker]="vencimiento" [min]="formulario.controls.obtencion.value" formControlName="vencimiento" required>
+              <mat-datepicker-toggle matIconSuffix [for]="vencimiento"></mat-datepicker-toggle>
+              <mat-datepicker #vencimiento startView="multi-year" touchUi></mat-datepicker>
+            </mat-form-field>
+          }
+          @if (error()) { <p class="agenda-form-error" role="alert">{{ error() }}</p> }
+          @if (mensaje()) { <p role="status">{{ mensaje() }}</p> }
+          <ion-button type="submit" [disabled]="guardando()" expand="block">{{ guardando() ? 'Guardando…' : editando() ? 'Guardar cambios' : 'Agregar certificación' }}</ion-button>
+          @if (editando()) {
+            <ion-button type="button" fill="outline" [disabled]="guardando()" (click)="cancelarEdicion()">Cancelar edición</ion-button>
+          }
+        </form>
+      </ion-card-content>
+    </ion-card>
+  } @else if (!soloLectura) {
+    <p class="agenda-lead">Consulta los antecedentes del equipo. La cuenta de gestión administra estos registros.</p>
+  }
+</section>

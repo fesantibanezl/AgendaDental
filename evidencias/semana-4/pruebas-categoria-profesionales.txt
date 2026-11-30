@@ -1,0 +1,74 @@
+
+> agendadental@0.0.1 test
+> ng test --watch=false
+
+Using Vitest configuration file: C:\Users\slfel\Documents\ChatGPT\desarrollo de aplicaciones\AgendaDental\vitest.config.ts
+> Building...
+√ Building...
+Initial chunk files                          | Names                                     |  Raw size
+styles.css                                   | styles                                    |  64.42 kB | 
+chunk-JJJ3ICHS.js                            | -                                         |  56.88 kB | 
+chunk-NPJ7LPA3.js                            | -                                         |  33.00 kB | 
+chunk-F2VET75H.js                            | -                                         |  31.57 kB | 
+chunk-YPWBPAFG.js                            | -                                         |  29.66 kB | 
+chunk-6R6SC3MB.js                            | -                                         |  29.62 kB | 
+chunk-4DXCECTF.js                            | -                                         |  28.24 kB | 
+chunk-R7372S64.js                            | -                                         |  17.95 kB | 
+chunk-4W3MRBKD.js                            | -                                         |  17.30 kB | 
+chunk-NAZFNSMK.js                            | -                                         |  15.39 kB | 
+spec-app-persistencia-dbtask.service.js      | spec-app-persistencia-dbtask.service      |   9.72 kB | 
+spec-app-navegacion-clinica.js               | spec-app-navegacion-clinica               |   9.47 kB | 
+spec-app-agenda-antecedentes.service.js      | spec-app-agenda-antecedentes.service      |   8.55 kB | 
+spec-app-app.component.js                    | spec-app-app.component                    |   7.73 kB | 
+spec-app-acceso-sesion.service.js            | spec-app-acceso-sesion.service            |   6.55 kB | 
+chunk-42LOVKC2.js                            | -                                         |   6.00 kB | 
+chunk-O5MMQHXK.js                            | -                                         |   5.85 kB | 
+spec-app-login-login.page.js                 | spec-app-login-login.page                 |   5.40 kB | 
+chunk-RSTWSNOR.js                            | -                                         |   4.75 kB | 
+chunk-R7ILDMK6.js                            | -                                         |   4.48 kB | 
+chunk-Y5WG2CVQ.js                            | -                                         |   4.47 kB | 
+spec-app-registro-registro.page.js           | spec-app-registro-registro.page           |   4.27 kB | 
+chunk-4VDPWUOL.js                            | -                                         |   3.44 kB | 
+chunk-HW32F4XY.js                            | -                                         |   3.43 kB | 
+spec-app-agenda-citas.service.js             | spec-app-agenda-citas.service             |   3.38 kB | 
+spec-app-mis-citas-mis-citas.page.js         | spec-app-mis-citas-mis-citas.page         |   2.84 kB | 
+spec-app-acceso-datos-personales.js          | spec-app-acceso-datos-personales          |   2.80 kB | 
+chunk-QB5B7EBP.js                            | -                                         |   2.71 kB | 
+spec-app-acceso-guards.js                    | spec-app-acceso-guards                    |   2.64 kB | 
+chunk-UHGGO3YG.js                            | -                                         |   1.48 kB | 
+chunk-HKWRYVXJ.js                            | -                                         |   1.22 kB | 
+init-testbed.js                              | init-testbed                              |   1.21 kB | 
+spec-app-reservar-cita-reservar-cita.page.js | spec-app-reservar-cita-reservar-cita.page |   1.14 kB | 
+spec-app-agenda-horarios.js                  | spec-app-agenda-horarios                  |   1.03 kB | 
+chunk-G7DMZX27.js                            | -                                         |   1.01 kB | 
+spec-app-perfil-perfil.page.js               | spec-app-perfil-perfil.page               | 983 bytes | 
+vitest-mock-patch.js                         | vitest-mock-patch                         | 974 bytes | 
+spec-app-agenda-catalogo.js                  | spec-app-agenda-catalogo                  | 621 bytes | 
+setup-test-setup.js                          | setup-test-setup                          | 567 bytes | 
+chunk-LZNPUYAZ.js                            | -                                         | 513 bytes | 
+chunk-Y7NK5F4F.js                            | -                                         | 481 bytes | 
+
+                                             | Initial total                             | 433.74 kB
+
+Lazy chunk files                             | Names                                     |  Raw size
+no-encontrada.module-XLHQYFRK.js             | no-encontrada-module                      |   5.95 kB | 
+profesionales.module-VXCN4576.js             | profesionales-module                      |   3.07 kB | 
+home.module-M25UMXQI.js                      | home-module                               |   3.06 kB | 
+mis-citas.module-QPCNYE72.js                 | mis-citas-module                          | 417 bytes | 
+registro.module-JOTNX4VY.js                  | registro-module                           | 386 bytes | 
+perfil.module-5RFDJK4J.js                    | perfil-module                             | 380 bytes | 
+reservar-cita.module-VCZJXLC2.js             | reservar-cita-module                      | 369 bytes | 
+login.module-YUDBO27D.js                     | login-module                              | 257 bytes | 
+
+Application bundle generation complete. [19.574 seconds] - 2026-11-30T06:25:25.524Z
+
+
+ RUN  v4.1.12 C:/Users/slfel/Documents/ChatGPT/desarrollo de aplicaciones/AgendaDental
+
+Sourcemap for "C:/Users/slfel/Documents/ChatGPT/desarrollo de aplicaciones/AgendaDental/node_modules/@ionic/storage/dist/esm/index.js" points to missing source files
+
+ Test Files  15 passed (15)
+      Tests  119 passed (119)
+   Start at  03:25:27
+   Duration  25.25s (transform 7.07s, setup 2.48s, import 11.56s, tests 30.87s, environment 30.91s)
+

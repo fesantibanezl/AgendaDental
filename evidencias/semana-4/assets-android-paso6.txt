@@ -1,0 +1,4 @@
+assets\db\profesionales.sql : copia web/Android identica
+assets\db\esquema-v1.sql : copia web/Android identica
+assets\db\semillas-v1.sql : copia web/Android identica
+assets\sqlite\sql-wasm.wasm : copia web/Android identica

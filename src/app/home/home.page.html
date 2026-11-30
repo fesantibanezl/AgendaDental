@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Agenda Dental</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()" [disabled]="cerrando()">Cerrar sesión</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="agenda-screen">
+    @if (error()) { <p class="agenda-form-error" role="alert">{{ error() }}</p> }
+    <header class="bienvenida">
+      <span class="etiqueta">TU CLÍNICA DENTAL</span>
+      <h1>Inicio</h1>
+      @if (perfil(); as paciente) {
+        <p>Hola, <strong>{{ paciente.nombre }}</strong>.</p>
+      }
+      <p>Organiza tus próximas visitas y encuentra al profesional que necesitas.</p>
+    </header>
+
+    <section aria-labelledby="proxima-cita-titulo">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>Próximas citas: {{ proximas().length }}</ion-card-subtitle>
+          <ion-card-title id="proxima-cita-titulo">Tu próxima visita</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          @if (siguiente(); as cita) {
+            <app-tarjeta-cita [cita]="cita" textoAccion="Ver mis citas" (abrir)="verCitas()"></app-tarjeta-cita>
+          } @else {
+            <p>Aún no tienes una cita próxima. Elige una prestación y un horario disponible.</p>
+            <ion-button expand="block" routerLink="/reservar-cita">Reservar una cita</ion-button>
+          }
+        </ion-card-content>
+      </ion-card>
+    </section>
+
+    <section class="secciones" aria-label="Datos del paciente">
+      <p class="agenda-lead">Actualiza tus datos personales y de contacto.</p>
+      <router-outlet></router-outlet>
+    </section>
+
+    <nav class="accesos" aria-label="Funciones de la clínica">
+      <a class="acceso" routerLink="/mis-citas">
+        <span class="numero" aria-hidden="true">01</span>
+        <h2>Mis citas</h2>
+        <p>Consulta tus reservas y gestiona sus cancelaciones.</p>
+        <span class="abrir">Consultar citas →</span>
+      </a>
+      <a class="acceso" routerLink="/reservar-cita">
+        <span class="numero" aria-hidden="true">02</span>
+        <h2>Reservar cita</h2>
+        <p>Elige una prestación, un profesional y un horario.</p>
+        <span class="abrir">Elegir horario →</span>
+      </a>
+      <a class="acceso" routerLink="/profesionales">
+        <span class="numero" aria-hidden="true">03</span>
+        <h2>Profesionales y certificaciones</h2>
+        <p>Consulta la ficha, experiencia y certificaciones del equipo de salud dental.</p>
+        <span class="abrir">Revisar profesionales →</span>
+      </a>
+      <a class="acceso" routerLink="/perfil">
+        <span class="numero" aria-hidden="true">04</span>
+        <h2>Mi perfil</h2>
+        <p>Mantén tus datos de contacto actualizados.</p>
+        <span class="abrir">Editar mis datos →</span>
+      </a>
+    </nav>
+  </main>
+</ion-content>

@@ -1,0 +1,81 @@
+AgendaDental - Estado inicial de Semana 4
+Fecha de verificacion: 28 de noviembre de 2026 (America/Santiago).
+
+ALCANCE DEL PASO 1
+Crear la rama de trabajo, conservar la base de Semana 3, instalar las
+dependencias fijadas y ejecutar las verificaciones existentes.
+Este paso no implementa nuevas paginas, componentes ni almacenamiento.
+
+REFERENCIA EN GIT
+Rama activa: semana-4.
+Creada desde main, en el mismo commit que la rama local semana-3.
+Commit de partida: 4e56fa4a913ab5d5caa40462b3c5dcedf198443a.
+Descripcion: fix: habilitar la cuenta de prueba de AgendaDental.
+El codigo fuente, package.json, package-lock.json, angular.json y
+capacitor.config.ts se mantienen iguales a main en esta verificacion.
+Habia un cambio previo de formato en .vscode/extensions.json; se conservo.
+SHA256 de ese archivo al verificar:
+F6AF9D8F519A7E75FDA7D0FC18645857D4AD03A368FE929D36CBA67D91F72BA1.
+
+ENTORNO VERIFICADO
+Node.js: 24.13.1.
+npm: 11.8.0.
+Ionic CLI: 7.2.0.
+Angular core: 21.2.25.
+Ionic Angular: 9.0.9.
+Angular Material: 21.2.14.
+Capacitor core: 8.5.3.
+TypeScript: 5.9.3.
+Vitest: 4.1.12.
+
+INSTALACION Y RESULTADOS
+1. npm ci: correcto, 734 paquetes instalados desde package-lock.json.
+   Se utilizo una cache dentro del espacio de trabajo. El primer intento
+   restringido fallo por acceso DNS al registro; el reintento con acceso
+   ampliado termino con codigo 0. No se actualizaron dependencias.
+2. npm run lint: correcto, todos los archivos pasan lint.
+   Registro: lint-inicial.txt.
+3. npm test -- --watch=false: correcto, 9 archivos y 15 pruebas aprobadas.
+   Registro: pruebas-iniciales.txt.
+4. npm run build: correcto, compilacion de produccion generada en www.
+   Tamano inicial informado: 615.18 kB, transferencia estimada 154.06 kB.
+   Registro: compilacion-inicial.txt.
+La consulta de version de Ionic CLI utilizo IONIC_CONFIG_DIRECTORY apuntando
+a .ionic-local, para evitar modificar la configuracion personal de Ionic.
+
+COBERTURA DE LAS PRUEBAS EXISTENTES
+- Creacion de la aplicacion y de las cinco paginas: 6 pruebas.
+- Acceso de demostracion, perfil y credenciales: 2 pruebas.
+- Horarios, fechas y bloques de treinta minutos: 3 pruebas.
+- Reservas duplicadas, disponibilidad y cancelacion: 4 pruebas.
+Estas pruebas no sustituyen una comprobacion manual de todos los recorridos.
+No se ejecuto Android ni se verifico SQLite en este paso.
+
+INVENTARIO FUNCIONAL DEL PUNTO DE PARTIDA
+- Paginas: Login, Registro, Mis citas, Reservar cita y Perfil.
+- NgModules y standalone: false en las paginas y la aplicacion.
+- Carga diferida mediante loadChildren y precarga con PreloadAllModules.
+- Guard requiereSesion en Mis citas, Reservar cita y Perfil.
+- Cuentas, perfiles y citas en localStorage; sesion en sessionStorage.
+- Contrasenas verificadas mediante PBKDF2; no se guardan en texto plano.
+- Registro vuelve a Login; aun no inicia sesion automaticamente.
+- Ruta comodin redirige a Login; aun no existe una pagina 404.
+- Angular Material utilizado para el calendario de Reservar cita.
+- Animaciones Ionic en el saludo de Mis citas y en los campos de Perfil,
+  con movimiento reducido y liberacion de recursos.
+
+PENDIENTES PARA LOS SIGUIENTES PASOS DEL PLAN
+- Completar el mapa de paginas clinicas con Home y Profesionales.
+- Extraer componentes reutilizables y organizar los segmentos y rutas hijas.
+- Precisar las validaciones y los mensajes inmediatos del login.
+- Incorporar DBTask, SQLite, Ionic Storage y recuperacion de la sesion.
+- Implementar la pagina 404 y ampliar las comprobaciones de navegacion.
+- Conectar el CRUD y conservar las reglas actuales de las citas.
+- Preparar y verificar la plataforma Android y las evidencias de entrega.
+- Documentar la adaptacion de los formularios del encargo al proyecto clinico
+  y resolver la diferencia entre password INTEGER del modelo de referencia
+  y las credenciales alfanumericas de AgendaDental antes de cambiar su esquema.
+
+RESULTADO DEL PASO 1
+La rama semana-4 queda preparada con dependencias instaladas y la base
+de Semana 3 aprobada por lint, las 15 pruebas existentes y compilacion web.

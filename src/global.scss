@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 /*
  * App Global CSS
  * ----------------------------------------------------------------------------
@@ -24,6 +26,11 @@
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
+
+:root {
+  @include mat.theme((typography: (plain-family: var(--ion-font-family, Arial, sans-serif), brand-family: var(--ion-font-family, Arial, sans-serif))));
+  @include mat.theme-overrides((primary: #08756c, on-primary: #fff, primary-container: #d3ede7, on-primary-container: #073e39));
+}
 
 ion-content {
   --background: var(--agenda-background);

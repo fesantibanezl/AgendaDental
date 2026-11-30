@@ -2,7 +2,7 @@
   <ion-toolbar>
     <ion-title>Agenda Dental</ion-title>
     <ion-buttons slot="end">
-      <ion-button routerLink="/login">Volver al acceso</ion-button>
+      <ion-button routerLink="/login" [disabled]="enviando()">Volver al acceso</ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
@@ -13,21 +13,44 @@
     <p class="agenda-lead">Completa tus datos para crear tu acceso a Agenda Dental.</p>
     <ion-card>
       <ion-card-content>
-        <form #formulario="ngForm" class="agenda-form" (ngSubmit)="registrar(formulario)" autocomplete="off" novalidate>
+        <form #formulario="ngForm" class="agenda-form" (ngSubmit)="registrar(formulario)" (input)="limpiarError()" autocomplete="off" novalidate>
+          <h2 class="seccion-formulario">Datos del paciente</h2>
           <div class="nombres">
             <ion-input
-              label="Nombre" labelPlacement="stacked" fill="outline"
-              name="nombre" autocomplete="given-name" [(ngModel)]="nombre" required>
+              label="Nombres completos" labelPlacement="stacked" fill="outline"
+              name="nombre" autocomplete="given-name" [(ngModel)]="nombre" appNombre required
+              [errorText]="errorNombre(nombre) || ''">
             </ion-input>
             <ion-input
-              label="Apellido" labelPlacement="stacked" fill="outline"
-              name="apellido" autocomplete="family-name" [(ngModel)]="apellido" required>
+              label="Apellidos completos" labelPlacement="stacked" fill="outline"
+              name="apellido" autocomplete="family-name" [(ngModel)]="apellido" appNombre required
+              [errorText]="errorNombre(apellido) || ''">
             </ion-input>
           </div>
+          <ion-input label="RUT" labelPlacement="stacked" fill="outline" name="rut"
+            [(ngModel)]="rut" (ionBlur)="rut = formatearRut(rut)" appRut required
+            #rutControl="ngModel" (ngModelChange)="rutControl.control.markAsTouched()"
+            autocapitalize="characters" [spellcheck]="false" placeholder="12.345.678-5"
+            helperText="Con o sin puntos; se comprobará el dígito verificador."
+            [errorText]="errorRut(rut) || ''"></ion-input>
           <ion-input
             label="Correo electrónico" labelPlacement="stacked" fill="outline"
             name="correo" type="email" autocomplete="email" [(ngModel)]="correo" email required>
           </ion-input>
+          <ion-input label="Teléfono de contacto (Chile)" labelPlacement="stacked" fill="outline" name="telefono"
+            type="tel" inputmode="tel" autocomplete="tel" [(ngModel)]="telefono" appTelefono required
+            #telefonoControl="ngModel" (ngModelChange)="telefonoControl.control.markAsTouched()"
+            helperText="9 dígitos o formato +56 9 1234 5678."
+            [errorText]="errorTelefono(telefono) || ''"></ion-input>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Fecha de nacimiento</mat-label>
+            <input matInput readonly name="fechaNacimiento" autocomplete="bday"
+              [matDatepicker]="nacimiento" [min]="minimoNacimiento" [max]="hoy" [(ngModel)]="fechaNacimiento" (dateChange)="limpiarError()" required>
+            <mat-datepicker-toggle matIconSuffix [for]="nacimiento"></mat-datepicker-toggle>
+            <mat-datepicker #nacimiento startView="multi-year" touchUi></mat-datepicker>
+            <mat-error>Selecciona una fecha de nacimiento válida, sin fechas futuras.</mat-error>
+          </mat-form-field>
+          <h2 class="seccion-formulario">Datos de acceso</h2>
           <ion-input
             label="Usuario" labelPlacement="stacked" fill="outline"
             name="usuario" autocomplete="off" autocapitalize="off"
@@ -60,7 +83,7 @@
           @if (error()) {
             <p class="agenda-form-error" role="alert">{{ error() }}</p>
           }
-          <ion-button expand="block" type="submit" [disabled]="enviando()">
+          <ion-button expand="block" type="submit" [disabled]="enviando() || cuentaCreada()">
             {{ enviando() ? 'Creando cuenta…' : 'Crear cuenta' }}
           </ion-button>
         </form>

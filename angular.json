@@ -24,6 +24,11 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               {
+                "glob": "sql-wasm.wasm",
+                "input": "node_modules/sql.js/dist",
+                "output": "assets/sqlite"
+              },
+              {
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "assets"
@@ -39,7 +44,8 @@
               "src/global.scss",
               "src/theme/variables.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "allowedCommonJsDependencies": ["sql.js", "localforage"]
           },
           "configurations": {
             "production": {
@@ -106,7 +112,8 @@
             "buildTarget": "::development",
             "setupFiles": [
               "src/test-setup.ts"
-            ]
+            ],
+            "runnerConfig": "vitest.config.ts"
           },
           "configurations": {
             "ci": {

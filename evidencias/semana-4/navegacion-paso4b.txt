@@ -1,0 +1,7 @@
+1. OK - La cuenta anterior accede y puede actualizar su nombre sin inventar datos personales ni completar obligatoriamente los campos nuevos.
+2. OK - Registro solicita nombres completos, apellidos, RUT con dígito correcto, teléfono y nacimiento; los errores impiden el alta.
+3. OK - El registro inicia sesión y conserva RUT y teléfono normalizados, tildes, apóstrofes y la fecha sin desplazamiento de día.
+4. OK - Mis Datos en Perfil rechaza un teléfono inválido sin perder lo guardado, restablece, actualiza y recupera los datos al recargar.
+5. OK - El mismo RUT no permite crear otra cuenta aunque cambien usuario y formato de entrada.
+6. OK - La cuenta de Gestión mantiene el acceso y su rol sin requerir datos personales ficticios.
+7. OK - No se observaron errores JavaScript en el recorrido.

@@ -1,0 +1,7 @@
+1. OK - El paciente ve las cinco fichas ampliadas en el catálogo móvil sin desbordamiento horizontal.
+2. OK - Las cinco fichas muestran nombre completo, especialidad, clínica, ingreso, antigüedad, correo, nacionalidad, formación e idiomas.
+3. OK - El paciente consulta sin formularios de edición y puede identificar el enlace de correo sin enviar mensajes.
+4. OK - Experiencias y certificaciones anteriores siguen asociadas al profesional por su ID.
+5. OK - El filtro y la reserva conservan los IDs y la combinación profesional-prestación.
+6. OK - Una cita anterior conserva su información y sigue abriendo el detalle.
+7. OK - No se observaron errores JavaScript.

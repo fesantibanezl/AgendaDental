@@ -1,0 +1,14 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-subtitle>{{ cita.fecha | date:'mediumDate' }} · {{ cita.hora }}</ion-card-subtitle>
+    <ion-card-title>{{ cita.prestacion }}</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <p>{{ cita.profesional }}</p>
+    <app-insignia-estado [estado]="cita.estado"></app-insignia-estado>
+    <ion-button expand="block" fill="outline" (click)="abrir.emit(cita.id)"
+      [attr.aria-label]="textoAccion + ': ' + cita.prestacion + ', ' + cita.fecha + ' a las ' + cita.hora">
+      {{ textoAccion }}
+    </ion-button>
+  </ion-card-content>
+</ion-card>

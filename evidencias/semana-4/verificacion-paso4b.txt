@@ -1,0 +1,67 @@
+AgendaDental - Paso 4b de Semana 4
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+Rama: semana-4.
+
+OBJETIVO
+Ampliar el registro y Mis Datos con informacion personal pertinente para
+pacientes de la clinica, incluyendo el RUT solicitado por el usuario.
+
+CAMPOS Y VALIDACIONES
+- Nombres completos y apellidos completos: admiten letras Unicode, tildes,
+  espacios, apostrofes y guiones. Se normalizan los espacios, con un maximo
+  de 100 caracteres por campo, sin exigir dos nombres ni dos apellidos.
+- RUT obligatorio para nuevos registros. Acepta entrada con o sin puntos
+  y guion; comprueba el digito verificador mediante modulo 11.
+  Se presenta con puntos y se guarda sin puntos, con guion y K mayuscula.
+  No se consulta la identidad de la persona en un registro externo.
+- Se rechaza el mismo RUT en otra cuenta, tanto al registrar como al editar
+  el perfil, incluso cuando se escribe con separadores distintos.
+- Correo electronico requerido, con validacion de formato.
+- Telefono chileno requerido para nuevas cuentas: nueve digitos nacionales,
+  fijo o movil, con o sin prefijo +56. Se almacena normalizado con +56.
+- Fecha de nacimiento requerida para nuevas cuentas: calendario de Angular
+  Material, desde 1900 hasta hoy. Se rechazan fechas inexistentes o futuras.
+  Se conserva el dia local como AAAA-MM-DD; no se almacena la edad calculada.
+- Las credenciales mantienen las reglas y el checklist del paso 4.
+- Al editar Registro se limpia el mensaje general del intento anterior;
+  las validaciones de los campos siguen mostrando el problema vigente.
+
+COMPATIBILIDAD Y EDICION
+Mis Datos reutiliza los mismos campos en Home y Perfil. Guardar valida
+antes de persistir y Restablecer recupera todos los valores guardados.
+Las cuentas anteriores y las cuentas de demostracion conservan el acceso
+sin datos nuevos inventados. Pueden completar estos datos gradualmente.
+Un perfil que ya tiene RUT, telefono y nacimiento no permite vaciarlos.
+Actualizar datos personales conserva usuario, rol y verificador de clave.
+El registro publico mantiene exclusivamente el rol de paciente.
+
+VERIFICACION FINAL
+- npm run lint: aprobado. Ver lint-paso4b.txt.
+- npm test -- --watch=false: 87 pruebas aprobadas en 13 archivos.
+  Ver pruebas-paso4b.txt. Incluyen formatos y digito de RUT, telefonos,
+  fechas, nombres Unicode, duplicados, registro y preservacion de roles.
+- npm run build: compilacion de produccion aprobada.
+  Ver compilacion-paso4b.txt.
+- Chrome con contexto aislado y datos ficticios: siete comprobaciones
+  aprobadas. Ver navegacion-paso4b.txt. Se comprobo el calendario con
+  teclado y con mouse, el registro con inicio de sesion, errores,
+  RUT repetido, edicion, restablecimiento y recuperacion tras recarga.
+  No se observaron errores JavaScript durante el recorrido.
+- Revision visual a 390 x 1000 y 1280 x 1000. Capturas:
+  registro-datos-movil-paso4b.png
+  registro-datos-escritorio-paso4b.png
+  mis-datos-movil-paso4b.png
+- git diff --check: sin errores de espacios. package.json y package-lock.json
+  no cambiaron. Se conserva el cambio previo de .vscode/extensions.json.
+
+ALCANCE
+Los datos siguen utilizando el almacenamiento existente del proyecto.
+SQLite no esta integrado en este paso. Los campos se incorporaran al
+diseno de persistencia del paso 5 y a la implementacion del paso 6.
+No se realizaron publicaciones, push ni merges.
+
+REFERENCIAS DE FORMATO
+SII: RUT y modulo 11.
+https://www.sii.cl/declaraciones_juradas/ingreso_upload_f3500.html
+Subtel: numeracion nacional de nueve digitos.
+https://www.subtel.gob.cl/mtt-informa-la-nueva-forma-de-marcar-desde-telefonos-moviles-y-de-voz-sobre-internet/

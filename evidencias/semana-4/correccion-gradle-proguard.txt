@@ -1,0 +1,66 @@
+CORRECCIÓN DE COMPILACIÓN ANDROID — PROGUARD
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+
+El error informado por el usuario es real. La configuración del proyecto
+había cambiado desde la primera compilación del paso 10:
+- Primera validación: AGP 8.13.0, Gradle 8.14.3 y Java 21.
+- Configuración actual: AGP 9.5.3, Gradle 9.6.0 y Java 21.
+El asistente de actualización también añadió opciones de compatibilidad
+en android/gradle.properties. Se conservan esos cambios existentes.
+
+En android/app/build.gradle, release.proguardFiles referenciaba
+getDefaultProguardFile('proguard-android.txt'). AGP 9 rechaza ese archivo
+por su opción -dontoptimize incluso al configurar una compilación debug.
+Se cambió a getDefaultProguardFile('proguard-android-optimize.txt').
+Se conserva minifyEnabled false y proguard-rules.pro.
+No se modificó la lógica Angular, los formularios, los datos ni SQLite.
+
+La instalación anterior de Android Studio quedó incompleta. Capacitor usa
+la instalación completa Android Studio1 mediante la variable de usuario
+CAPACITOR_ANDROID_STUDIO_PATH. Para Gradle se usa el JDK 21.0.11 existente
+en .jdks/jbr-21.0.11; se actualizó la documentación del entorno.
+
+La nueva validación ejecuta:
+android/gradlew.bat -p android assembleDebug --no-daemon --console=plain
+Salida: compilacion-android-correccion-gradle.txt.
+Resultado: BUILD SUCCESSFUL in 8m 43s; 93 tareas ejecutadas; salida 0.
+APK nuevo: android/app/build/outputs/apk/debug/app-debug.apk.
+SHA256: 3CA9801F8C452B341A14BE7D9DDF27D336FF365B51F6FAEE05A4774FEAFF1838.
+Firma verificada por apksigner: Verifies, esquema APK v2.
+Salida: firma-apk-correccion-gradle.txt.
+Las doce pruebas nativas del paso 10 corresponden a la primera compilación;
+no se presentan como una nueva ejecución de esa batería con AGP 9.
+
+Referencia del cambio de configuración:
+https://android-developers.googleblog.com/2026/06/prioritizing-memory-efficiency-steps-for-android-17.html
+
+El Pixel 3a API 30 local conserva com.google.android.webview 83.0.4103.106.
+Se utiliza Medium Phone API 36.1 para la comprobación de arranque del APK nuevo.
+El soporte de Angular 21 requiere un navegador dentro de su Baseline 2025-10-20:
+https://angular.dev/reference/versions#browser-support
+
+Prueba de apertura del APK corregido: APROBADA.
+La instancia temporal Medium Phone API 36.1 demoró en arrancar en frío y
+rechazó inicialmente la instalación con device is still booting. El equipo
+tenía aproximadamente 300 MB libres de 8 GB de RAM. Se cerraron únicamente
+daemons Gradle que --status confirmó como IDLE; el usuario liberó memoria
+cerrando otras aplicaciones. Después Android completó el inicio.
+adb install -r: Success. am start -W: Status ok, actividad MainActivity.
+La primera conexión de comprobación a la WebView se interrumpió; se reconectó
+a la app ya abierta y se comprobó el login visible, plataforma android,
+isNativePlatform true, sqlitePlugin.openDatabase disponible y user_version=1.
+La comprobación final no registró excepciones JavaScript.
+Resultados: instalacion-apk-correccion-gradle.txt y
+arranque-android-correccion-gradle.txt.
+Esta es una prueba de arranque y disponibilidad SQLite; no repite el CRUD.
+
+También se ejecutó Run desde Android Studio con la configuración app y
+Medium Phone API 36.1 seleccionados. El primer intento no pudo terminar
+la instancia anterior de la app; se cerró únicamente ese proceso y se reintentó.
+La nueva compilación del IDE terminó en 11 s 796 ms. Android Studio instaló
+el APK, activó io.ionic.starter.MainActivity y monitorizó el proceso iniciado.
+Extracto: ejecucion-ide-correccion-gradle.txt.
+
+La entrega corregida se genera en entregas/semana-4-corregida,
+conservando la entrega anterior. Incluye el código de compilación actual,
+esta explicación, el registro de validación y un manifiesto SHA256.

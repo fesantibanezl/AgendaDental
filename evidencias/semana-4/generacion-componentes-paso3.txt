@@ -1,0 +1,33 @@
+> ng.cmd generate component components/mis-datos --module=src/app/components/components.module.ts --export --standalone=false --spec=false --project=app
+Path "src/app/components" must be absolute.
+[ERROR] Could not generate component.
+> ng.cmd generate component components/mis-datos --module=/src/app/components/components.module.ts --export --standalone=false --spec=false --project=app
+CREATE src/app/components/mis-datos/mis-datos.component.html (31 bytes)
+CREATE src/app/components/mis-datos/mis-datos.component.ts (316 bytes)
+CREATE src/app/components/mis-datos/mis-datos.component.scss (0 bytes)
+UPDATE src/app/components/components.module.ts (469 bytes)
+[OK] Generated component!
+> ng.cmd generate component components/experiencia-laboral --module=/src/app/components/components.module.ts --export --standalone=false --spec=false --project=app
+CREATE src/app/components/experiencia-laboral/experiencia-laboral.component.html (41 bytes)
+CREATE src/app/components/experiencia-laboral/experiencia-laboral.component.ts (356 bytes)
+CREATE src/app/components/experiencia-laboral/experiencia-laboral.component.scss (0 bytes)
+UPDATE src/app/components/components.module.ts (626 bytes)
+[OK] Generated component!
+> ng.cmd generate component components/certificaciones --module=/src/app/components/components.module.ts --export --standalone=false --spec=false --project=app
+CREATE src/app/components/certificaciones/certificaciones.component.html (37 bytes)
+CREATE src/app/components/certificaciones/certificaciones.component.ts (341 bytes)
+CREATE src/app/components/certificaciones/certificaciones.component.scss (0 bytes)
+UPDATE src/app/components/components.module.ts (766 bytes)
+[OK] Generated component!
+> ng.cmd generate component components/tarjeta-cita --module=/src/app/components/components.module.ts --export --standalone=false --spec=false --project=app
+CREATE src/app/components/tarjeta-cita/tarjeta-cita.component.html (34 bytes)
+CREATE src/app/components/tarjeta-cita/tarjeta-cita.component.ts (328 bytes)
+CREATE src/app/components/tarjeta-cita/tarjeta-cita.component.scss (0 bytes)
+UPDATE src/app/components/components.module.ts (888 bytes)
+[OK] Generated component!
+> ng.cmd generate component components/insignia-estado --module=/src/app/components/components.module.ts --export --standalone=false --spec=false --project=app
+CREATE src/app/components/insignia-estado/insignia-estado.component.html (37 bytes)
+CREATE src/app/components/insignia-estado/insignia-estado.component.ts (340 bytes)
+CREATE src/app/components/insignia-estado/insignia-estado.component.scss (0 bytes)
+UPDATE src/app/components/components.module.ts (1025 bytes)
+[OK] Generated component!

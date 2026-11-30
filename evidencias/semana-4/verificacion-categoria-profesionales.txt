@@ -1,0 +1,56 @@
+AgendaDental — categoría Profesionales y certificaciones
+Fecha: 30 de noviembre de 2026 (America/Santiago)
+Rama: semana-4
+
+Solicitud del usuario
+Separar los profesionales de Home y reunir su información y certificados en
+una sola categoría para consultar al equipo de salud dental.
+
+Comportamiento resultante
+- Inicio conserva las próximas citas, Mis Datos y los accesos a las funciones.
+- /profesionales es una página independiente, protegida por sesión.
+- Cada ficha reúne datos personales y profesionales, experiencia laboral y
+  certificaciones. El paciente consulta; la cuenta de gestión administra
+  experiencias y certificados desde esa misma ficha.
+- /profesionales?profesional=camila permite recargar o compartir la selección;
+  el acceso sigue sujeto al guard de sesión. Volver al equipo abre el catálogo.
+- Los enlaces antiguos /home/experiencia-laboral y /home/certificaciones
+  redirigen a /profesionales, sin pestañas profesionales dentro de Home.
+- Se conservan los componentes reutilizables, NgModules, standalone:false,
+  el esquema de SQLite, los registros y los accesos a la reserva.
+
+Validación de código e interfaz
+- npm.cmd test -- --watch=false: 119 pruebas aprobadas en 15 archivos.
+  Incluye navegación desde Home, redirecciones antiguas y enlace directo
+  a una ficha con retorno al catálogo.
+- npm.cmd run lint: aprobado.
+- Prueba de navegador en Chrome, perfil temporal y SQLite web SQL.js:
+  búsqueda por nombre, gestión de experiencia, certificado con vencimiento,
+  persistencia después de recargar, separación de registros por profesional,
+  consulta del paciente sin edición, regreso a Inicio y guards.
+- Cinco profesionales conservados; PRAGMA foreign_key_check sin incidencias.
+- Sin excepciones JavaScript durante el recorrido.
+- Capturas de catálogo, gestión y consulta en móvil (320/390 px) y escritorio.
+  La consulta a 320 px no produce desbordamiento horizontal.
+- Los datos QA existen únicamente en el perfil temporal de la prueba.
+
+Archivos de resultados
+pruebas-categoria-profesionales.txt
+lint-categoria-profesionales.txt
+compilacion-categoria-profesionales.txt
+android-categoria-profesionales.txt
+apk-categoria-profesionales.txt
+firma-categoria-profesionales.txt
+interfaz-categoria-profesionales.txt
+navegacion-categoria-profesionales.txt
+
+Alcance de Android
+Se genera un APK de depuración actualizado a partir de los recursos de esta
+revisión. Las pruebas nativas anteriores del paso 10 son evidencia histórica;
+esta reorganización se verifica en navegador y mediante compilación Android.
+No se inicia un emulador ni se instala el APK en un dispositivo en esta revisión.
+
+Entrega de esta revisión
+../entregas/semana-4-profesionales, respecto de la raíz del proyecto.
+Incluye código fuente, evidencias y APK; el ZIP tiene manifiesto SHA256 por
+archivo y SHA256SUMS.txt identifica los artefactos de esta revisión.

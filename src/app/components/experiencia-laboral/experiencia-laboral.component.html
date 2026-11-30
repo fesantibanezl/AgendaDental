@@ -1,0 +1,56 @@
+<section aria-label="Experiencia Laboral">
+  <h2>Experiencia Laboral</h2>
+  @if (!profesionalId) {
+    <ion-select label="Profesional" labelPlacement="stacked" fill="outline" interface="popover"
+      [value]="seleccionado" [disabled]="guardando()" (ionChange)="seleccionar($event.detail.value)">
+      @for (persona of profesionales; track persona.id) {
+        <ion-select-option [value]="persona.id">{{ persona.nombre }}</ion-select-option>
+      }
+    </ion-select>
+  }
+  @for (experiencia of antecedentes.experienciasDe(seleccionado); track experiencia.id) {
+    <ion-card>
+      <ion-card-header><ion-card-title>{{ experiencia.cargo }}</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <p>{{ experiencia.empresa }}</p>
+        <p>{{ experiencia.inicio }} – {{ experiencia.actual ? 'Actualidad' : experiencia.termino }}</p>
+        @if (editable) {
+          <div class="acciones-registro">
+            <ion-button fill="outline" size="small" [disabled]="guardando()" (click)="editar(experiencia)"
+              [attr.aria-label]="'Editar experiencia: ' + experiencia.cargo">Editar</ion-button>
+            <ion-button fill="clear" color="danger" size="small" [disabled]="guardando()" (click)="eliminar(experiencia)"
+              [attr.aria-label]="'Eliminar experiencia: ' + experiencia.cargo">Eliminar</ion-button>
+          </div>
+        }
+      </ion-card-content>
+    </ion-card>
+  } @empty {
+    <p class="agenda-lead">No hay experiencias registradas para este profesional.</p>
+  }
+  @if (editable) {
+    <ion-card>
+      <ion-card-header><ion-card-title>{{ editando() ? 'Editar experiencia' : 'Agregar experiencia' }}</ion-card-title></ion-card-header>
+      <ion-card-content>
+        <form class="agenda-form" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+          <ion-input label="Empresa" labelPlacement="stacked" fill="outline" formControlName="empresa" required></ion-input>
+          <ion-input label="Cargo" labelPlacement="stacked" fill="outline" formControlName="cargo" required></ion-input>
+          <ion-input label="Año de inicio" labelPlacement="stacked" fill="outline" type="number"
+            min="1900" [max]="anio" formControlName="inicio" required></ion-input>
+          <ion-toggle formControlName="actual">Actualmente trabaja aquí</ion-toggle>
+          @if (!formulario.controls.actual.value) {
+            <ion-input label="Año de término" labelPlacement="stacked" fill="outline" type="number"
+              [min]="formulario.controls.inicio.value || 1900" [max]="anio" formControlName="termino" required></ion-input>
+          }
+          @if (error()) { <p class="agenda-form-error" role="alert">{{ error() }}</p> }
+          @if (mensaje()) { <p role="status">{{ mensaje() }}</p> }
+          <ion-button type="submit" [disabled]="guardando()" expand="block">{{ guardando() ? 'Guardando…' : editando() ? 'Guardar cambios' : 'Agregar experiencia' }}</ion-button>
+          @if (editando()) {
+            <ion-button type="button" fill="outline" [disabled]="guardando()" (click)="cancelarEdicion()">Cancelar edición</ion-button>
+          }
+        </form>
+      </ion-card-content>
+    </ion-card>
+  } @else if (!soloLectura) {
+    <p class="agenda-lead">Consulta los antecedentes del equipo. La cuenta de gestión administra estos registros.</p>
+  }
+</section>

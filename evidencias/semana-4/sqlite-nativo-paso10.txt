@@ -1,0 +1,77 @@
+{
+  "origen": "Emulador Android API 36.1, paquete io.ionic.starter, databases/agendadental.db; lectura después de force-stop",
+  "cabecera": "SQLite format 3",
+  "bytes": 122880,
+  "sha256": "8dd131262e6bae0611e0f43dcc793241990e1c4d023e0eda089d46d5a7161425",
+  "user_version": 1,
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "tablas": [
+    {
+      "name": "certificaciones"
+    },
+    {
+      "name": "citas"
+    },
+    {
+      "name": "experiencias_laborales"
+    },
+    {
+      "name": "migraciones"
+    },
+    {
+      "name": "perfiles"
+    },
+    {
+      "name": "prestaciones"
+    },
+    {
+      "name": "profesional_prestaciones"
+    },
+    {
+      "name": "profesionales"
+    },
+    {
+      "name": "sesion_data"
+    }
+  ],
+  "filas": {
+    "profesionales": 5,
+    "perfiles": 2,
+    "sesion_data": 2,
+    "experiencias_laborales": 1,
+    "certificaciones": 1,
+    "citas": 1,
+    "migraciones": 1
+  },
+  "sesiones_activas": 0,
+  "experiencia": [
+    {
+      "profesional_id": "camila",
+      "empresa": "Clínica Android QA",
+      "cargo": "Coordinadora Android",
+      "anio_inicio": 2020,
+      "actual": 0,
+      "anio_termino": 2024
+    }
+  ],
+  "certificacion": [
+    {
+      "profesional_id": "camila",
+      "nombre": "Certificación Android QA",
+      "obtencion": "2024-01-15",
+      "vence": 1,
+      "vencimiento": "2030-01-15"
+    }
+  ],
+  "cita": [
+    {
+      "profesional_id": "camila",
+      "prestacion_id": "evaluacion",
+      "fecha": "2026-12-01",
+      "hora": "09:00",
+      "estado": "Cancelada"
+    }
+  ],
+  "alcance": "Datos ficticios. La base privada copiada queda solo en tmp y no se distribuye."
+}

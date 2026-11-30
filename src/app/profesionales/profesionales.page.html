@@ -1,0 +1,106 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Agenda Dental</ion-title>
+    <ion-buttons slot="end">
+      @if (fichaSeleccionada()) {
+        <ion-button routerLink="/profesionales" routerDirection="back">Volver al equipo</ion-button>
+      } @else {
+        <ion-button routerLink="/home" routerDirection="back">Inicio</ion-button>
+      }
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="agenda-screen">
+    @if (fichaSeleccionada(); as persona) {
+      <section class="ficha-profesional" aria-label="Ficha del profesional">
+        <p class="agenda-lead">Profesionales y certificaciones</p>
+        <h1>Ficha del profesional</h1>
+        <h2>{{ persona.nombre }}</h2>
+        <p class="agenda-lead">{{ persona.resena }}</p>
+        <dl class="datos-profesional">
+          <dt>Nombre completo</dt><dd>{{ persona.nombreCompleto }}</dd>
+          <dt>Especialidad</dt><dd>{{ persona.especialidad }}</dd>
+          <dt>Clínica</dt><dd>{{ persona.clinica }}</dd>
+          <dt>Año de ingreso</dt><dd>{{ persona.anioIngreso }}</dd>
+          <dt>Antigüedad aproximada en la clínica</dt>
+          <dd>{{ antiguedad(persona) }} {{ antiguedad(persona) === 1 ? 'año' : 'años' }}</dd>
+          <dt>Correo electrónico</dt><dd><a [href]="'mailto:' + persona.correo">{{ persona.correo }}</a></dd>
+          <dt>Nacionalidad</dt><dd>{{ persona.nacionalidad }}</dd>
+          <dt>Formación</dt><dd>{{ persona.formacion }}</dd>
+          <dt>Idiomas de atención</dt><dd>{{ persona.idiomas.join(', ') }}</dd>
+        </dl>
+        <app-experiencia-laboral [profesionalId]="persona.id" [soloLectura]="!esGestion()"></app-experiencia-laboral>
+        <app-certificaciones [profesionalId]="persona.id" [soloLectura]="!esGestion()"></app-certificaciones>
+      </section>
+    } @else {
+    <h1>Profesionales y certificaciones</h1>
+    <p class="agenda-lead">Conoce al equipo de salud dental, revisa su experiencia y sus certificaciones, y elige con quién atenderte.</p>
+    @if (esGestion()) {
+      <p class="agenda-lead">Acceso de gestión: abre la ficha de un profesional para administrar su experiencia y certificaciones.</p>
+    }
+    <p class="aviso-demo">Equipo de demostración: los nombres y antecedentes son ficticios.</p>
+
+    <section class="filtros-profesionales" aria-label="Buscar profesionales">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Buscar por nombre o especialidad</mat-label>
+        <input #busquedaInput matInput type="search" autocomplete="off" [spellcheck]="false"
+          [value]="busqueda()" (input)="busqueda.set(busquedaInput.value)" placeholder="Ej. Nicolás u ortodoncia">
+        @if (busqueda()) {
+          <button mat-button matSuffix type="button" aria-label="Limpiar búsqueda" (click)="busqueda.set(''); busquedaInput.focus()">Limpiar</button>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Filtrar por prestación</mat-label>
+        <mat-select [value]="filtro()" (selectionChange)="filtro.set($event.value)">
+          <mat-option value="">Todas las prestaciones</mat-option>
+          @for (prestacion of prestaciones; track prestacion.id) {
+            <mat-option [value]="prestacion.id">{{ prestacion.nombre }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </section>
+    <p class="agenda-lead" role="status" aria-live="polite">{{ profesionales().length }} {{ profesionales().length === 1 ? 'profesional disponible' : 'profesionales disponibles' }} en el catálogo.</p>
+
+    <section aria-label="Equipo de la clínica">
+      @for (persona of profesionales(); track persona.id) {
+        <ion-card>
+          <ion-card-header>
+            <ion-card-subtitle>{{ persona.especialidad }}</ion-card-subtitle>
+            <ion-card-title>{{ persona.nombre }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>{{ persona.resena }}</p>
+            <dl class="datos-profesional resumen-profesional">
+              <dt>Clínica</dt><dd>{{ persona.clinica }}</dd>
+              <dt>En la clínica desde</dt><dd>{{ persona.anioIngreso }}</dd>
+              <dt>Idiomas de atención</dt><dd>{{ persona.idiomas.join(', ') }}</dd>
+            </dl>
+            <p>Prestaciones disponibles:</p>
+            <ul>
+              @for (prestacion of persona.prestaciones; track prestacion.id) {
+                <li>{{ prestacion.nombre }}</li>
+              }
+            </ul>
+            <ion-button expand="block" fill="clear" (click)="abrirFicha(persona.id)"
+              [attr.aria-label]="'Ver ficha y certificaciones de ' + persona.nombre">Ver ficha y certificaciones</ion-button>
+            <div class="reservas">
+              @for (prestacion of persona.prestaciones; track prestacion.id) {
+                <ion-button expand="block" fill="outline" routerLink="/reservar-cita"
+                  [queryParams]="{ profesional: persona.id, prestacion: prestacion.id }"
+                  [attr.aria-label]="'Reservar ' + prestacion.nombre + ' con ' + persona.nombre">
+                  Reservar {{ prestacion.nombre }}
+                </ion-button>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+      } @empty {
+        <p>No encontramos profesionales con esos filtros.</p>
+        <ion-button fill="outline" (click)="filtro.set(''); busqueda.set('')">Mostrar todo el equipo</ion-button>
+      }
+    </section>
+    }
+  </main>
+</ion-content>

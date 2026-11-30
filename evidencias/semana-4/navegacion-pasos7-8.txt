@@ -1,0 +1,10 @@
+1. OK - El acceso directo a una ruta privada sin sesión termina en Login.
+2. OK - Las rutas inválidas, incluidas las hijas, muestran 404; volver a Inicio sin sesión conduce al acceso.
+3. OK - La sesión activa impide volver a Login/Registro y permite regresar de 404 a Home.
+4. OK - Experiencia permite crear, editar con el mismo UUID, rechazar años incoherentes, cancelar el borrador y recuperar cambios tras recargar.
+5. OK - Eliminar experiencia requiere confirmar; Conservar mantiene la fila y el borrado confirmado persiste tras reabrir.
+6. OK - Certificaciones permite editar, exige vencimiento cuando corresponde y limpia su fecha al desactivarlo sin cambiar UUID.
+7. OK - La confirmación de borrado de certificaciones conserva o elimina la fila según la decisión y persiste tras recargar.
+8. OK - El paciente consulta los antecedentes guardados sin formularios ni acciones de edición/eliminación.
+9. OK - Una referencia de sesión invalidada durante el uso bloquea la ruta hija, desactiva SQL y restringe el acceso posterior.
+10. OK - No se observaron excepciones JavaScript sin controlar.

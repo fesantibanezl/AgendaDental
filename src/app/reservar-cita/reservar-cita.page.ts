@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { NavController } from '@ionic/angular/lazy';
-import { PRESTACIONES, PROFESIONALES } from '../agenda/catalogo';
+import { CatalogoService } from '../agenda/catalogo.service';
 import { CitasService } from '../agenda/citas.service';
 import { claveFecha } from '../agenda/horarios';
 
@@ -13,7 +14,9 @@ import { claveFecha } from '../agenda/horarios';
 export class ReservarCitaPage {
   private readonly citas = inject(CitasService);
   private readonly nav = inject(NavController);
-  readonly prestaciones = PRESTACIONES;
+  private readonly ruta = inject(ActivatedRoute);
+  private readonly catalogo = inject(CatalogoService);
+  get prestaciones() { return this.catalogo.prestaciones(); }
   readonly error = signal('');
   readonly guardando = signal(false);
 
@@ -27,7 +30,7 @@ export class ReservarCitaPage {
 
   // Filtra el catálogo según la prestación elegida.
   get profesionales() {
-    return PROFESIONALES.filter(persona => persona.prestaciones.some(id => id === this.prestacion));
+    return this.catalogo.profesionales().filter(persona => persona.prestaciones.some(id => id === this.prestacion));
   }
 
   // Al entrar a la página, actualiza la fecha mínima y prepara una reserva nueva.
@@ -40,6 +43,14 @@ export class ReservarCitaPage {
     this.horarios = [];
     this.citaRepetida = false;
     this.error.set('');
+    // Conserva la selección del catálogo solo si es una combinación válida.
+    const parametros = this.ruta.snapshot.queryParamMap;
+    const prestacion = this.prestaciones.find(item => item.id === parametros.get('prestacion'));
+    if (prestacion) {
+      this.prestacion = prestacion.id;
+      const profesional = this.catalogo.profesionales().find(item => item.id === parametros.get('profesional'));
+      if (profesional?.prestaciones.includes(prestacion.id)) this.profesional = profesional.id;
+    }
   }
 
   elegirPrestacion(id: string): void {
@@ -70,7 +81,7 @@ export class ReservarCitaPage {
 
     this.guardando.set(true);
     try {
-      const resultado = this.citas.reservar({
+      const resultado = await this.citas.reservar({
         prestacionId: this.prestacion,
         profesionalId: this.profesional,
         fecha: claveFecha(this.fecha),

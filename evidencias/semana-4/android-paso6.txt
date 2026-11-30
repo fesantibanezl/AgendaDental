@@ -1,0 +1,45 @@
+√ Adding native android project in android in 292.19ms
+√ add in 293.15ms
+√ Copying web assets from www to android\app\src\main\assets\public in 9.01s
+√ Creating capacitor.config.json in android\app\src\main\assets in 24.03ms
+[info] Found 1 Cordova plugin for android:
+       cordova-sqlite-storage@7.0.0
+√ copy android in 10.55s
+√ Updating Android plugins in 359.24ms
+[info] Found 1 Cordova plugin for android:
+       cordova-sqlite-storage@7.0.0
+√ update android in 3.43s
+√ Syncing Gradle in 14.47ms
+[success] android platform added!
+Follow the Developer Workflow guide to get building:
+https://capacitorjs.com/docs/basics/workflow
+√ Copying web assets from www to android\app\src\main\assets\public in 3.35s
+√ Creating capacitor.config.json in android\app\src\main\assets in 35.87ms
+[info] Found 1 Cordova plugin for android:
+       cordova-sqlite-storage@7.0.0
+√ copy android in 4.29s
+√ Updating Android plugins in 90.61ms
+[info] Found 1 Cordova plugin for android:
+       cordova-sqlite-storage@7.0.0
+√ update android in 2.93s
+[info] Sync finished in 7.985s
+√ Copying web assets from www to android\app\src\main\assets\public in 17.88s
+√ Creating capacitor.config.json in android\app\src\main\assets in 32.82ms
+[info] Found 1 Cordova plugin for android:
+       cordova-sqlite-storage@7.0.0
+√ copy android in 19.00s
+√ Updating Android plugins in 794.19ms
+[info] Found 1 Cordova plugin for android:
+       cordova-sqlite-storage@7.0.0
+√ update android in 3.28s
+[info] Sync finished in 23.044s
+√ Copying web assets from www to android\app\src\main\assets\public in 963.63ms
+√ Creating capacitor.config.json in android\app\src\main\assets in 1.21ms
+[info] Found 1 Cordova plugin for android:
+       cordova-sqlite-storage@7.0.0
+√ copy android in 1.05s
+√ Updating Android plugins in 607.13ms
+[info] Found 1 Cordova plugin for android:
+       cordova-sqlite-storage@7.0.0
+√ update android in 3.02s
+[info] Sync finished in 4.403s

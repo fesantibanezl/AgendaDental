@@ -1,0 +1,58 @@
+
+> agendadental@0.0.1 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Initial chunk files                          | Names                                     |  Raw size
+styles.css                                   | styles                                    |  58.57 kB | 
+chunk-6VJTGTBZ.js                            | -                                         |  24.05 kB | 
+chunk-FIEWOTGV.js                            | -                                         |  19.54 kB | 
+chunk-OC72BGIC.js                            | -                                         |  17.84 kB | 
+chunk-MSHGYOS5.js                            | -                                         |  16.40 kB | 
+chunk-WUY2IQTG.js                            | -                                         |  15.33 kB | 
+chunk-HX2FZJJM.js                            | -                                         |  12.73 kB | 
+chunk-FGO6DAHH.js                            | -                                         |  11.42 kB | 
+chunk-GMU5E4XO.js                            | -                                         |   5.46 kB | 
+chunk-RSTWSNOR.js                            | -                                         |   4.75 kB | 
+chunk-6FTOPA7L.js                            | -                                         |   4.48 kB | 
+chunk-LHYQ53FC.js                            | -                                         |   4.31 kB | 
+spec-app-navegacion-clinica.js               | spec-app-navegacion-clinica               |   4.02 kB | 
+spec-app-app.component.js                    | spec-app-app.component                    |   3.51 kB | 
+spec-app-agenda-citas.service.js             | spec-app-agenda-citas.service             |   3.05 kB | 
+chunk-EGWXNJCM.js                            | -                                         |   2.70 kB | 
+spec-app-acceso-sesion.service.js            | spec-app-acceso-sesion.service            |   1.55 kB | 
+init-testbed.js                              | init-testbed                              |   1.21 kB | 
+spec-app-agenda-horarios.js                  | spec-app-agenda-horarios                  |   1.03 kB | 
+chunk-G7DMZX27.js                            | -                                         |   1.01 kB | 
+vitest-mock-patch.js                         | vitest-mock-patch                         | 974 bytes | 
+spec-app-reservar-cita-reservar-cita.page.js | spec-app-reservar-cita-reservar-cita.page | 883 bytes | 
+chunk-2LS2YVEX.js                            | -                                         | 878 bytes | 
+spec-app-mis-citas-mis-citas.page.js         | spec-app-mis-citas-mis-citas.page         | 809 bytes | 
+spec-app-registro-registro.page.js           | spec-app-registro-registro.page           | 715 bytes | 
+spec-app-perfil-perfil.page.js               | spec-app-perfil-perfil.page               | 697 bytes | 
+spec-app-login-login.page.js                 | spec-app-login-login.page                 | 688 bytes | 
+setup-test-setup.js                          | setup-test-setup                          | 365 bytes | 
+
+                                             | Initial total                             | 218.98 kB
+
+Lazy chunk files                             | Names                                     |  Raw size
+profesionales.module-77HHALJ2.js             | profesionales-module                      |   2.56 kB | 
+home.module-FZDUFLIN.js                      | home-module                               |   2.43 kB | 
+reservar-cita.module-4HKCKG22.js             | reservar-cita-module                      | 339 bytes | 
+mis-citas.module-JIZ2CSO7.js                 | mis-citas-module                          | 297 bytes | 
+registro.module-E5WD2G3L.js                  | registro-module                           | 206 bytes | 
+perfil.module-KKREOYDN.js                    | perfil-module                             | 200 bytes | 
+login.module-TI2JIZ4M.js                     | login-module                              | 197 bytes | 
+
+Application bundle generation complete. [10.957 seconds] - 2026-11-28T18:08:33.666Z
+
+
+ RUN  v4.1.12 C:/Users/slfel/Documents/ChatGPT/desarrollo de aplicaciones/AgendaDental
+
+
+ Test Files  10 passed (10)
+      Tests  21 passed (21)
+   Start at  15:08:35
+   Duration  27.91s (transform 22.51s, setup 57.03s, import 49.95s, tests 8.92s, environment 102.09s)
+

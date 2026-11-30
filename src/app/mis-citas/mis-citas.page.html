@@ -2,13 +2,15 @@
   <ion-toolbar>
     <ion-title>Agenda Dental</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="cerrarSesion()">Cerrar sesión</ion-button>
+      <ion-button routerLink="/home" routerDirection="back">Inicio</ion-button>
+      <ion-button (click)="cerrarSesion()" [disabled]="procesando()">Cerrar sesión</ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
   <main class="agenda-screen">
+    @if (error() && !detalle()) { <p class="agenda-form-error" role="alert">{{ error() }}</p> }
     <!-- La interpolación muestra el nombre del paciente en el bloque animado. -->
     <section #saludo class="saludo">
       <h1>Mis citas</h1>
@@ -22,26 +24,31 @@
       <ion-button expand="block" fill="outline" routerLink="/perfil">Mi perfil</ion-button>
     </div>
 
+    <mat-form-field class="filtro-estado" appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Filtrar citas por estado</mat-label>
+      <mat-select [value]="filtroEstado()" (selectionChange)="filtroEstado.set($event.value)">
+        <mat-option value="Todas">Todas las citas</mat-option>
+        <mat-option value="Confirmada">Confirmadas</mat-option>
+        <mat-option value="Cancelada">Canceladas</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <p class="agenda-lead" role="status" aria-live="polite">{{ citasFiltradas().length }} de {{ citas().length }} citas.</p>
+
     <!-- Recorre las citas guardadas y usa una etiqueta para indicar el estado. -->
-    @if (citas().length) {
-      <ion-list class="lista-citas" aria-label="Mis citas">
-        @for (cita of citas(); track cita.id) {
-          <ion-item button [detail]="true" (click)="abrirDetalle(cita.id)">
-            <ion-label>
-              <h2>{{ cita.prestacion }}</h2>
-              <p>{{ cita.fecha | date:'mediumDate' }} · {{ cita.hora }}</p>
-              <p>{{ cita.profesional }}</p>
-            </ion-label>
-            <ion-badge slot="end" [color]="cita.estado === 'Confirmada' ? 'success' : 'medium'">
-              {{ cita.estado }}
-            </ion-badge>
-          </ion-item>
+    @if (citasFiltradas().length) {
+      <section aria-label="Mis citas">
+        @for (cita of citasFiltradas(); track cita.id) {
+          <app-tarjeta-cita [cita]="cita" (abrir)="abrirDetalle($event)"></app-tarjeta-cita>
         }
-      </ion-list>
+      </section>
     } @else {
       <ion-card>
-        <ion-card-header><ion-card-title>Aún no tienes citas</ion-card-title></ion-card-header>
-        <ion-card-content>Usa Reservar cita para elegir un horario.</ion-card-content>
+        <ion-card-header><ion-card-title>{{ citas().length ? 'No hay citas con este estado' : 'Aún no tienes citas' }}</ion-card-title></ion-card-header>
+        <ion-card-content>
+          @if (citas().length) {
+            <ion-button fill="outline" (click)="filtroEstado.set('Todas')">Mostrar todas las citas</ion-button>
+          } @else { Usa Reservar cita para elegir un horario. }
+        </ion-card-content>
       </ion-card>
     }
 
@@ -63,7 +70,7 @@
                 <dt>Fecha</dt><dd>{{ cita.fecha | date:'longDate' }}</dd>
                 <dt>Hora</dt><dd>{{ cita.hora }}</dd>
                 <dt>Estado</dt>
-                <dd><ion-badge [color]="cita.estado === 'Confirmada' ? 'success' : 'medium'">{{ cita.estado }}</ion-badge></dd>
+                <dd><app-insignia-estado [estado]="cita.estado"></app-insignia-estado></dd>
               </dl>
               @if (error()) {
                 <p class="agenda-form-error" role="alert">{{ error() }}</p>

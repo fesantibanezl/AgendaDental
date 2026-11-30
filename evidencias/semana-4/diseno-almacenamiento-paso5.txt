@@ -1,0 +1,259 @@
+AgendaDental - Diseño de almacenamiento de Semana 4
+Paso 5 (antes paso 6). Rama semana-4. Fecha: 28 de noviembre de 2026.
+
+DECISIÓN Y ALCANCE
+SQLite será la fuente de datos de cuentas, perfiles, catálogo, reservas y
+antecedentes. Ionic Storage guardará la referencia de sesión y preferencias.
+DBTask centralizará el acceso y la inicialización. Los servicios de dominio
+seguirán controlando validaciones y permisos; los componentes no ejecutarán SQL.
+Este paso entrega el diseño, SQL y su verificación en memoria. La instalación
+de plugins, implementación de DBTask y conexión de la app corresponden al paso 6.
+
+REQUERIMIENTOS Y ADAPTACIÓN
+Las instrucciones específicas (páginas 5-7) requieren DBTask, SQLiteObject,
+sesiones activas, validación contra la base, registro con acceso a Home,
+cierre de sesión, Storage y CRUD. La rúbrica (indicadores 6-9) evalúa Storage,
+operaciones mediante DBTask, integración y datos en SQLite. El foro agrega la
+comprobación tras reabrir la aplicación y el estado observable del servicio.
+Estos documentos describen SkeletonAPP. El diseño continúa AgendaDental,
+según el alcance acordado y la retroalimentación de la Semana 3.
+
+El ejemplo de sesion_data declara password INTEGER. Se conservarán su nombre
+de tabla, user_name y active, adaptando password a TEXT para guardar el
+verificador PBKDF2-SHA256 existente. sal_hex e iteraciones permiten verificar
+la contraseña sin volver a pedirla ni guardar el texto original. Esta es una
+adaptación deliberada del ejemplo para las credenciales actuales de la app;
+no se presenta el tipo TEXT como reproducción literal de la tabla del encargo.
+
+DISTRIBUCIÓN DE INFORMACIÓN
+1. SQLite nativo: agendadental.db, location default. Esquema versión 1.
+   Tablas relacionales, validación de credenciales, estado active, CRUD y catálogo.
+2. Ionic Storage: inicialización única mediante StorageService.
+   agendadental.sesion.v2 = {version:2, userName:string, active:boolean}.
+   agendadental.preferencias.v1 = {segmentoHome:string, profesionalId:string}.
+   Las preferencias se validan contra segmentos e IDs existentes antes de usarse.
+   La sesión almacenada es una referencia: por sí sola no autoriza una ruta.
+   No se duplican contraseñas, verificadores, sales ni el perfil completo en Storage.
+   Los drivers se seleccionarán según plataforma y disponibilidad al integrar.
+3. Memoria: BehaviorSubject para preparación, sesión/perfil y listas de datos.
+   Los signals/computed actuales podrán derivarse de esas emisiones.
+   Se publican cambios después del commit, nunca antes de confirmar la escritura.
+4. localStorage/sessionStorage actuales: fuentes de importación, no una segunda
+   base que deba seguir recibiendo escrituras tras la migración.
+
+En Android, DBTask usará SQLiteObject mediante la familia de plugins mostrada
+por el profesor: cordova-sqlite-storage y @awesome-cordova-plugins/sqlite.
+Ionic Storage usará @ionic/storage y @ionic/storage-angular. Compatibilidad y
+versiones se verificarán en el paso 6 antes de instalar. Native Storage aparece
+en la guía como otra alternativa; no reemplaza Ionic Storage ni se agrega un
+tercer estado de sesión al diseño.
+
+En navegador, el plugin nativo no se puede dar por probado con ionic serve.
+Se prevé un adaptador web mediante Ionic Storage/IndexedDB con el mismo contrato
+asíncrono de datos, validaciones y permisos. DBTask informará el motor usado en
+las evidencias técnicas. El adaptador web no será presentado como SQLite nativo.
+La persistencia nativa se comprobará en Android Studio en su paso específico.
+No se importan automáticamente datos del Chrome del PC al WebView de Android:
+son almacenes separados. Cada plataforma migra sus propios datos disponibles.
+
+TABLAS Y DICCIONARIO
+Los tipos, CHECK, índices y claves completas están en src/assets/db/*.sql.
+
+sesion_data
+  user_name TEXT PK: usuario ASCII de 3-8 caracteres, normalizado a minúsculas.
+  password TEXT: verificador hexadecimal de 64 caracteres, no contraseña original.
+  sal_hex TEXT: 16 bytes de sal convertidos a 32 caracteres hexadecimales.
+  iteraciones INTEGER: 600000, conserva el algoritmo actual.
+  algoritmo TEXT: PBKDF2-SHA256.
+  active INTEGER: 0/1. Índice parcial único: una cuenta activa por instalación.
+
+perfiles
+  usuario TEXT PK/FK -> sesion_data.user_name. Relación uno a uno.
+  nombre, apellido, correo TEXT: corresponden a Mis Datos.
+  rol TEXT: paciente o gestion. Registro público siempre paciente.
+  rut TEXT UNIQUE nullable: sin puntos, con guion y K mayúscula.
+  telefono TEXT nullable: +56 y nueve dígitos nacionales.
+  fecha_nacimiento TEXT nullable: AAAA-MM-DD local.
+  NULL permite importar cuentas antiguas sin inventar datos. Los nuevos registros
+  requieren los tres campos; un perfil completo no permite borrarlos. Estas
+  reglas, DV, correo, nombres Unicode y fecha no futura se validan en el dominio.
+
+profesionales
+  id TEXT PK: camila, diego, valentina, nicolas, sofia; se conservan los IDs.
+  nombre_completo, tratamiento, especialidad, clinica, correo UNIQUE,
+  nacionalidad, formacion, idiomas y resena TEXT; anio_ingreso INTEGER.
+  idiomas contiene un arreglo JSON validado al leer/escribir desde el servicio.
+  No se almacena antigüedad: se calcula desde anio_ingreso. La etiqueta nombre
+  se forma con tratamiento y nombre_completo, como en el catálogo actual.
+
+prestaciones
+  id TEXT PK, nombre TEXT. IDs existentes: evaluacion, limpieza, ortodoncia,
+  restauracion y odontopediatria.
+
+profesional_prestaciones
+  profesional_id FK -> profesionales.id, prestacion_id FK -> prestaciones.id.
+  PK compuesta. Define la relación muchos a muchos y la oferta válida.
+
+experiencias_laborales
+  id TEXT PK: conserva UUID. profesional_id FK -> profesionales.id.
+  empresa TEXT, anio_inicio INTEGER, actual INTEGER 0/1,
+  anio_termino INTEGER nullable, cargo TEXT.
+  Si actual=1, término NULL; si actual=0, término requerido y >= inicio.
+  El dominio impide años posteriores al año actual.
+
+certificaciones
+  id TEXT PK: conserva UUID. profesional_id FK -> profesionales.id.
+  nombre TEXT, obtencion TEXT AAAA-MM-DD, vence INTEGER 0/1,
+  vencimiento TEXT nullable AAAA-MM-DD.
+  Sin vencimiento: NULL. Con vencimiento: requerido y >= obtención.
+  El dominio impide obtenciones futuras. Se permite un certificado ya vencido.
+
+citas
+  id TEXT PK: conserva UUID. usuario FK -> perfiles.usuario.
+  profesional_id y prestacion_id: FK compuesta -> profesional_prestaciones.
+  profesional y prestacion TEXT: etiquetas históricas ya guardadas en cada cita.
+  fecha TEXT AAAA-MM-DD local, hora TEXT HH:mm, estado Confirmada/Cancelada.
+  Bloques de 30 minutos, 09:00 a 17:30. Un índice único parcial impide dos citas
+  confirmadas en el mismo profesional/fecha/hora. Otro impide dos confirmadas
+  del mismo paciente con el mismo profesional/día, aunque cambie la prestación.
+  Cancelar actualiza el estado, conserva la fila y libera ambas restricciones.
+  La base admite fechas pasadas para migrar historial; el dominio rechaza una
+  reserva nueva en el pasado y comprueba que el inicio sea posterior a ahora.
+
+migraciones
+  clave TEXT PK, completada_en TEXT UTC ISO. Marcador de importación local-v1.
+  Se confirma en la misma transacción que los datos importados; no contiene
+  copias de perfiles ni sustituye PRAGMA user_version para versionar el esquema.
+
+RELACIONES Y BORRADO
+sesion_data 1 -> 1 perfiles 1 -> N citas.
+profesionales N <-> N prestaciones, mediante profesional_prestaciones.
+profesional_prestaciones 1 -> N citas.
+profesionales 1 -> N experiencias_laborales y 1 -> N certificaciones.
+Las FK usan RESTRICT para evitar borrados en cadena del historial. El CRUD del
+paso 7 editará/eliminará antecedentes por ID, previa autorización de gestión.
+La cancelación de citas no equivale a DELETE. Borrar cuentas o profesionales
+no forma parte del alcance actual. El modelo permite su consulta y actualización.
+
+CONTRATO PREVISTO DE DBTASK
+Todos los métodos de lectura/escritura son asíncronos. Las escrituras usan
+parámetros ?; nunca interpolan texto ingresado por usuarios en una consulta.
+  setDatabase(db: SQLiteObject): Promise<void>
+    Asignar y comprobar conexión, habilitar FK antes de abrir transacciones.
+  crearTablas(): Promise<void>
+    Leer user_version. Si es 0, aplicar profesionales.sql, esquema-v1.sql,
+    semillas-v1.sql y user_version=1 en una transacción. Si es 1, conservar
+    contenido. Una versión superior desconocida detiene la apertura.
+  inicializar(): Promise<void>
+    Compartir una única promesa de apertura, creación, importación y restauración.
+  validarUsuario(usuario, clave): Promise<PerfilPaciente|null>
+    Normalizar usuario, consultar verificador/sal, derivar PBKDF2 y comparar.
+  registrarUsuario(datos, clave): Promise<ResultadoRegistro>
+    Validar perfil completo, usuario/RUT únicos; crear cuenta y perfil juntos.
+  registrarSesion(usuario): Promise<void>
+    Verificar cuenta/perfil, desactivar otra sesión y activar la elegida juntos.
+  actualizarEstadoSesion(usuario, active): Promise<void>
+    Cambiar estado sin borrar la cuenta y respetar la sesión única.
+  consultarSesionActiva(): Promise<PerfilPaciente|null>
+    JOIN de sesion_data y perfiles; comprobar coincidencia con Ionic Storage.
+  actualizarPerfil(datos): Promise<boolean>
+    Solo datos personales de la cuenta activa; preservar usuario/rol/credenciales.
+  listarProfesionales(), listarPrestaciones(), consultarDisponibilidad(...),
+  listarMisCitas(), reservar(...), cancelar(...),
+  listarExperiencias(profesionalId), crear/editar/eliminarExperiencia(...),
+  listarCertificaciones(profesionalId), crear/editar/eliminarCertificacion(...).
+    Las firmas finales conservarán los modelos y resultados de dominio actuales.
+
+SesionService coordinará validación y sesión. CitasService y AntecedentesService
+delegarán persistencia a DBTask y mantendrán la autorización del paciente o de
+gestión. El SQL por sí mismo no impone roles de usuario. El catálogo dejará de
+consultarse como fuente mutable en TypeScript: se cargarán los datos de la base.
+No se inyecta SesionService dentro de DBTask para evitar dependencias circulares.
+
+INICIO, SESIÓN Y FALLOS ENTRE ALMACENES
+Al arrancar, el estado será preparando. Las rutas privadas esperarán a que la
+inicialización termine; un fallo de base no equivale a una lista vacía.
+No se abre Home ni se publica una sesión antes de validar ambas persistencias.
+
+Ingreso/registro: validar credenciales/perfil; escribir en Storage la referencia
+con active=false; confirmar la activación SQL; escribir active=true en Storage;
+publicar el perfil y navegar. Si falla una etapa, no publicar sesión. Intentar
+desactivar SQL y mantener/quitar la referencia inactiva. Al reabrir, toda
+discordancia entre SQL y Storage obliga a desactivar y volver a Login.
+
+Cierre: bloquear inmediatamente operaciones privadas en memoria, escribir
+active=false en Storage, desactivar en SQL y retirar la referencia. Si una
+escritura falla, conservar la intención de cierre en memoria, intentar ambas
+operaciones y mostrar el fallo para reintentar. Si ambas fallan no puede
+garantizarse el cierre persistente tras matar la app: se informará el resultado
+sin afirmar que se cerró. Un marcador inactivo en cualquiera de los dos almacenes
+impide restaurar sesión. No existe una transacción atómica SQL+Ionic Storage.
+
+Al volver a abrir: restaurar únicamente si referencia, versión, usuario, perfil
+y active SQL/Storage concuerdan. Un registro nuevo válido inicia sesión; una
+sesión cerrada continúa cerrada. Cambiar de cuenta no mezcla citas ni borradores.
+
+MIGRACIÓN DE LOS DATOS ACTUALES
+Fuentes locales de cada instalación:
+  localStorage agendadental.cuentas.v1 -> sesion_data y perfiles.
+  localStorage agendadental.citas.v1 -> citas.
+  localStorage agendadental.antecedentes.v1 -> experiencias y certificaciones.
+  sessionStorage agendadental.sesion.v1 -> candidato a sesión, no autenticación.
+
+1. Abrir base/Storage, preparar esquema y semillas si corresponde.
+2. Si no existe migraciones.local-v1, leer una instantánea de las tres fuentes.
+   Parsear/validar sin modificar el origen. Campo ausente antiguo pasa a NULL;
+   una ausencia de rol de Semana 3 se interpreta como paciente.
+3. Normalizar usuario/RUT/teléfono/nombres y mapear IDs sin regenerar UUID.
+   Convertir sal number[16] a hexadecimal, conservar verificador/iteraciones.
+   Mapear inicio/termino a anio_inicio/anio_termino; booleanos a 0/1.
+   Si actual=true, término NULL; si vence=false, vencimiento NULL.
+   Conservar fechas locales y etiquetas históricas de cada reserva.
+4. Validar referencias, datos requeridos y conflictos antes de escribir:
+   usuario o RUT duplicados tras normalizar, UUID repetido, cuenta inexistente,
+   oferta inválida, datos dañados y citas confirmadas incompatibles bloquean
+   la importación. Mostrar un diagnóstico sin contraseñas ni datos personales
+   completos; conservar la fuente y no descartar filas silenciosamente.
+5. Importar cuentas/perfiles, citas y antecedentes en una sola transacción.
+   Comparar cantidades/IDs y ejecutar foreign_key_check; insertar local-v1
+   antes del commit. Si algo falla, rollback completo, sin marcador. No usar
+   INSERT OR REPLACE ni IGNORE para esconder conflictos de datos de usuario.
+6. Reabrir/consultar la base y verificar el marcador. Restaurar el candidato
+   de sesión solo si su cuenta fue importada y usando el protocolo de sesión.
+   Una sesión nueva activada después de la migración usa solo la base y Storage.
+7. La próxima inicialización detecta el marcador y no reimporta ni sobrescribe
+   cambios. Los archivos SQL de semillas no se ejecutan en cada apertura.
+   Las claves antiguas quedan como respaldo sin nuevas escrituras; no se borran
+   automáticamente en este paso. Una futura limpieza debe ser una acción explícita.
+
+Los perfiles de demostración conservarán su creación al primer acceso correcto
+si aún no existen. No se asignan RUT, teléfono o nacimiento inventados. Gestion1
+sigue reservado y no se convierte un registro público en gestión.
+
+VALIDACIÓN Y SIGUIENTE PASO
+scripts/verificar_esquema.py prueba el esquema con SQLite real en memoria:
+unicidad, claves foráneas, formatos estructurales, condiciones, sesiones,
+disponibilidad, cancelación, CRUD de antecedentes, rollback y semillas.
+La comprobación no instala plugins ni demuestra funcionamiento de Android.
+
+Para reproducir desde AgendaDental, con dependencias de desarrollo instaladas:
+  node scripts/exportar-catalogo.cjs > ../tmp/catalogo-paso5.json
+  python scripts/verificar_esquema.py --catalogo ../tmp/catalogo-paso5.json
+El segundo comando también funciona sin --catalogo; omite solo esa comparación.
+
+El paso 6 deberá instalar versiones compatibles, implementar DBTask y Storage,
+convertir las operaciones actuales al contrato asíncrono y probar migración y
+recuperación reales. El paso 7 completará la interfaz de edición/eliminación.
+La finalización de este diseño no marca los indicadores de persistencia como
+implementados: requieren la integración y verificación de los pasos siguientes.
+
+FUENTES
+Documentos locales de Semana 4 y mensaje del foro suministrados por el usuario.
+Decisiones de adaptación: alcance acordado de AgendaDental, cuentas de pacientes
+y gestión, y mejoras del paso 4b.
+SQLite: habilitar FK por conexión antes de la transacción.
+https://www.sqlite.org/foreignkeys.html
+SQLite: índices únicos parciales para restricciones sobre filas activas.
+https://www.sqlite.org/partialindex.html
+SQLite: user_version para versión de esquema controlada por la aplicación.
+https://www.sqlite.org/pragma.html#pragma_user_version

@@ -1,0 +1,8 @@
+OK Tras force-stop y nueva apertura se recuperan la sesión de gestión, experiencia editada y certificación con vencimiento.
+OK El paciente consulta los antecedentes guardados sin acciones de gestión.
+OK Datos del paciente guardados por interfaz y recuperados después de cerrar por completo el proceso.
+OK Reserva guardada por interfaz y recuperada en Mis citas después de force-stop y nueva apertura.
+OK Cancelación confirmada conserva la cita como Cancelada en SQLite nativo.
+OK Ruta inválida muestra 404 y permite volver al Inicio autenticado.
+OK Cerrar sesión persiste active=0; después de reiniciar el proceso las rutas privadas permanecen bloqueadas.
+OK Sin excepciones JavaScript; integridad referencial conservada al terminar.

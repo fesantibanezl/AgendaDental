@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular/lazy';
 import { RegistroPageRoutingModule } from './registro-routing.module';
 
 import { RegistroPage } from './registro.page';
+import { ComponentsModule } from '../components/components.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    RegistroPageRoutingModule
+    RegistroPageRoutingModule,
+    ComponentsModule
   ],
   declarations: [RegistroPage]
 })

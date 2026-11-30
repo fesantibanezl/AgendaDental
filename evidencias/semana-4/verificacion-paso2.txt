@@ -1,0 +1,79 @@
+AgendaDental - Verificacion del paso 2 de Semana 4
+Fecha: 28 de noviembre de 2026 (America/Santiago).
+Rama de trabajo: semana-4.
+
+CONFIRMACION DEL PASO 1 ANTES DE EDITAR
+Se verificaron la rama activa y el commit base
+4e56fa4a913ab5d5caa40462b3c5dcedf198443a, compartido con main y semana-3.
+Antes de comenzar el paso 2, el codigo y los archivos de dependencias
+coincidian con main. Se revisaron los registros del paso 1: instalacion
+correcta, lint aprobado, 15 pruebas aprobadas y compilacion de produccion.
+El cambio previo de .vscode/extensions.json se conservo sin modificarlo.
+
+OBJETIVO Y RESULTADO DEL PASO 2
+Completar cinco paginas clinicas independientes del login y del registro.
+Se agregaron Inicio y Profesionales mediante Ionic CLI, con NgModules y
+standalone: false. Se mantuvieron las tres paginas clinicas anteriores.
+
+MAPA DE PAGINAS
+Acceso publico:
+  /login: acceso a la aplicacion.
+  /registro: registro de una cuenta.
+Funciones clinicas, todas protegidas por requiereSesion:
+  /home: Inicio, resumen de proximas citas y cuatro accesos a las funciones.
+  /mis-citas: consulta de reservas y detalle/cancelacion en un modal.
+  /reservar-cita: seleccion de prestacion, profesional, fecha y hora.
+  /perfil: edicion de datos personales.
+  /profesionales: catalogo de profesionales y filtro por prestacion.
+Total: siete paginas; cinco corresponden a funciones clinicas.
+El modal de detalle no se cuenta como una pagina independiente.
+
+RECORRIDOS IMPLEMENTADOS
+- Login correcto -> Inicio.
+- Inicio -> Mis citas / Reservar cita / Profesionales / Mi perfil.
+- Profesionales -> filtro por prestacion -> reserva con seleccion previa.
+- La seleccion previa exige una combinacion valida del catalogo existente.
+- El paciente sigue eligiendo la fecha y la hora.
+- Reservar correctamente -> Mis citas.
+- Todas las paginas clinicas permiten regresar a Inicio.
+- Cerrar sesion desde Inicio -> Login.
+- Sin sesion, el acceso directo a Inicio y Profesionales -> Login.
+- Registro sigue volviendo a Login hasta implementar el paso de sesiones.
+
+ARQUITECTURA Y LIMITES DEL PASO
+Las siete paginas se cargan mediante loadChildren. Se conserva
+PreloadAllModules y la ruta comodin queda al final para que no intercepte
+las nuevas paginas. La raiz sigue redirigiendo a Login.
+Los catalogos y las reglas de citas existentes se reutilizan.
+No se modificaron package.json, package-lock.json ni las credenciales.
+Home queda listo para incorporar componentes y segmentos en el paso 3.
+Experiencia, certificaciones, SQLite, Ionic Storage, pagina 404 y Android
+pertenecen a pasos posteriores y no se presentan como implementados.
+No se publico la rama ni se integro semana-4 en main.
+
+GENERACION Y COMPROBACIONES
+- generacion-paginas-paso2.txt: salida real de Ionic CLI al generar ambas
+  paginas con --standalone=false --spec=false --no-interactive.
+- lint-paso2.txt: npm run lint; correcto, sin errores.
+- pruebas-paso2.txt: npm test -- --watch=false; 21 pruebas aprobadas en
+  10 archivos. Las seis nuevas comprueban proteccion de las nuevas rutas,
+  consulta del catalogo y validacion de los parametros de reserva.
+- compilacion-paso2.txt: npm run build; produccion generada correctamente.
+- navegacion-paso2.txt: comprobacion con Chrome y Playwright en un contexto
+  aislado, sirviendo localmente los archivos compilados de www.
+
+REVISION EN NAVEGADOR
+Ingreso con la cuenta ficticia, llegada a Inicio, acceso al catalogo,
+filtro de Ortodoncia, reserva con Valentina preseleccionada y cierre de
+sesion: correctos. Ambas rutas nuevas rechazaron el acceso posterior sin
+sesion. No se observaron errores JavaScript durante este recorrido.
+Se inspeccionaron capturas a 1280 x 900 y 390 x 844, esperando el fin de
+las transiciones. No se observo desbordamiento horizontal en las nuevas
+pantallas ni problemas de legibilidad en las capturas finales.
+Capturas: inicio-escritorio-paso2.png, inicio-movil-paso2.png,
+profesionales-escritorio-paso2.png y profesionales-movil-paso2.png.
+El servidor temporal y el navegador de pruebas se cerraron al terminar.
+
+RESULTADO
+Paso 2 completado: Inicio y Profesionales son paginas funcionales,
+protegidas, conectadas al recorrido y verificadas en movil y escritorio.
