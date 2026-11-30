@@ -1,0 +1,126 @@
+{
+  "fechaUTC": "2026-11-30T20:56:57.503Z",
+  "checks": [
+    "Ruta privada sin sesión redirige a Login.",
+    "Inicio de sesión y navegación a Inicio.",
+    "Páginas de profesionales, citas y reservas accesibles con sesión.",
+    "Reserva real desde la interfaz, persistencia tras recargar y cancelación verificadas.",
+    "Perfil remoto inexistente (404) conserva y muestra datos locales.",
+    "POST real crea el perfil y actualiza la copia SQLite.",
+    "PUT real actualiza el perfil remoto.",
+    "Al recargar con API inaccesible se recuperan sesión y perfil de SQLite, con aviso de desconexión.",
+    "Una ruta inexistente muestra la página 404.",
+    "Cerrar sesión revoca acceso a páginas privadas.",
+    "Sin excepciones de JavaScript y sin cambios en la base original."
+  ],
+  "errors": [],
+  "requests": [
+    "GET /users/dental07",
+    "GET /users/dental07",
+    "GET /users/dental07",
+    "POST /users",
+    "GET /users/dental07",
+    "PUT /users/dental07",
+    "GET /users/dental07",
+    "GET /users/dental07",
+    "GET /users/dental07",
+    "GET /users/dental07"
+  ],
+  "capturas": [
+    {
+      "archivo": "01-login.png",
+      "descripcion": "Acceso a una ruta privada sin sesión: Login.",
+      "ruta": "/login"
+    },
+    {
+      "archivo": "02-inicio.png",
+      "descripcion": "Inicio y navegación clínica de la cuenta de demostración.",
+      "ruta": "/home"
+    },
+    {
+      "archivo": "03-profesionales.png",
+      "descripcion": "Catálogo de profesionales ficticios, filtros y componentes.",
+      "ruta": "/profesionales"
+    },
+    {
+      "archivo": "04-reservar-cita.png",
+      "descripcion": "Reserva con prestación, profesional, fecha futura y hora seleccionados.",
+      "ruta": "/reservar-cita"
+    },
+    {
+      "archivo": "05-cita-persistida.png",
+      "descripcion": "Cita confirmada recuperada tras recargar la aplicación.",
+      "ruta": "/mis-citas"
+    },
+    {
+      "archivo": "06-detalle-cita.png",
+      "descripcion": "Detalle de cita y opción de cancelación.",
+      "ruta": "/mis-citas"
+    },
+    {
+      "archivo": "07-perfil-404-datos-locales.png",
+      "descripcion": "Perfil remoto inexistente: datos locales y opción de sincronizar, sin error de conexión.",
+      "ruta": "/perfil"
+    },
+    {
+      "archivo": "08-perfil-api-guardado.png",
+      "descripcion": "Confirmación de actualización del perfil mediante API real temporal.",
+      "ruta": "/perfil"
+    },
+    {
+      "archivo": "09-perfil-sin-conexion.png",
+      "descripcion": "Fallo de conexión: datos locales conservados y aviso visible.",
+      "ruta": "/perfil"
+    },
+    {
+      "archivo": "10-ruta-404.png",
+      "descripcion": "Página de ruta inexistente; situación distinta de un 404 de la API.",
+      "ruta": "/no-encontrada"
+    }
+  ],
+  "tiemposHTTP": [
+    {
+      "metodo": "GET",
+      "ruta": "/users/dental07",
+      "estado": 404,
+      "milisegundos": 38
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/users/dental07",
+      "estado": 404,
+      "milisegundos": 22
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/users/dental07",
+      "estado": 404,
+      "milisegundos": 23
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/users",
+      "estado": 201,
+      "milisegundos": 66
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/users/dental07",
+      "estado": 200,
+      "milisegundos": 16
+    },
+    {
+      "metodo": "PUT",
+      "ruta": "/users/dental07",
+      "estado": 200,
+      "milisegundos": 25
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/users/dental07",
+      "estado": 200,
+      "milisegundos": 19
+    }
+  ],
+  "alcance": "Chrome aislado de 390 x 1100, compilación producción y JSON Server temporal; red HTTP redirigida al servidor temporal. Tiempos de una ejecución local con instrumentación, sin valor de benchmark ni medición nativa. No verifica Android."
+}

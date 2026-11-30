@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { Observable, catchError, defer, firstValueFrom, map, of, switchMap, throwError } from 'rxjs';
 import { Api, ErrorApi, UsuarioApi } from './api';
 import { SesionService } from '../acceso/sesion.service';
 import { DatosPersonales } from '../acceso/datos-personales';
@@ -9,18 +9,19 @@ export class PerfilApiService {
   private readonly api = inject(Api);
   private readonly sesion = inject(SesionService);
 
-  async consultar(): Promise<boolean> {
-    const perfil = await this.sesion.verificarSesion();
-    if (!perfil) throw new Error('La sesión ya no está activa.');
-    let remoto: UsuarioApi;
-    try { remoto = await firstValueFrom(this.api.obtener(perfil.usuario)); }
-    catch (error) {
-      // Una cuenta creada antes de esta integración conserva sus datos locales.
-      if (error instanceof ErrorApi && error.estado === 404) return false;
-      throw error;
-    }
-    await this.conservar(perfil.usuario, remoto);
-    return true;
+  consultar(): Observable<boolean> {
+    // La página inicia la petición al suscribirse y puede cancelarla al destruirse.
+    return defer(() => this.sesion.verificarSesion()).pipe(switchMap(perfil => {
+      if (!perfil) return throwError(() => new Error('La sesión ya no está activa.'));
+      return this.api.obtener(perfil.usuario).pipe(
+        switchMap(remoto => defer(() => this.conservar(perfil.usuario, remoto)).pipe(map(() => true))),
+        catchError(error => {
+          // Un 404 indica un perfil remoto inexistente, no una desconexión.
+          if (error instanceof ErrorApi && error.estado === 404) return of(false);
+          return throwError(() => error);
+        }),
+      );
+    }));
   }
   async guardar(datos: DatosPersonales): Promise<void> {
     const preparado = await this.sesion.prepararPerfil(datos);

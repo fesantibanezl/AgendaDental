@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { of, throwError } from 'rxjs';
+import { firstValueFrom, of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
 import { Api, ErrorApi } from './api';
 import { PerfilApiService } from './perfil-api.service';
@@ -33,14 +33,14 @@ describe('Mi perfil con API y copia SQLite', () => {
     expect(reabierta.esGestion()).toBe(false);
   });
   it('consulta exclusivamente la cuenta activa y conserva la respuesta en SQLite', async () => {
-    expect(await servicio.consultar()).toBe(true);
+    expect(await firstValueFrom(servicio.consultar())).toBe(true);
     expect(api.obtener).toHaveBeenCalledWith('dental07');
     expect(sesion.perfil()?.apellido).toBe('Actualizado');
     expect((await sesion.verificarSesion())?.correo).toBe(datos.correo);
   });
   it('crea el perfil remoto de una cuenta anterior solo al guardar', async () => {
     api.obtener.mockReturnValue(throwError(() => new ErrorApi(404, 'No existe')));
-    expect(await servicio.consultar()).toBe(false);
+    expect(await firstValueFrom(servicio.consultar())).toBe(false);
     expect(api.crear).not.toHaveBeenCalled();
     await servicio.guardar(datos);
     expect(api.crear).toHaveBeenCalledWith(expect.objectContaining({ id: 'dental07', ...datos }));
@@ -56,10 +56,10 @@ describe('Mi perfil con API y copia SQLite', () => {
   });
   it('rechaza respuestas ajenas y no permite que la API eleve el rol', async () => {
     api.obtener.mockReturnValue(of({ ...datos, id: 'otro01' }));
-    await expect(servicio.consultar()).rejects.toThrow('cuenta activa');
+    await expect(firstValueFrom(servicio.consultar())).rejects.toThrow('cuenta activa');
     expect(sesion.perfil()?.apellido).toBe('Demo');
     api.obtener.mockReturnValue(of({ ...datos, id: 'dental07', rol: 'gestion' }));
-    await servicio.consultar();
+    await firstValueFrom(servicio.consultar());
     expect(sesion.esGestion()).toBe(false);
   });
   it('conserva los datos anteriores si falla la conexión y no simula éxito', async () => {
@@ -76,5 +76,17 @@ describe('Mi perfil con API y copia SQLite', () => {
     await expect(servicio.guardar({ ...datos, rut: '12345678-5' })).rejects.toThrow('RUT');
     expect(api.crear).not.toHaveBeenCalled();
     expect(api.modificar).not.toHaveBeenCalled();
+  });
+  it('no solicita datos antes de suscribirse y cancela una lectura pendiente sin cambiar SQLite', async () => {
+    const respuesta = new Subject<{ id: string; nombre: string; apellido: string; correo: string }>();
+    api.obtener.mockReturnValue(respuesta);
+    const consulta = servicio.consultar();
+    expect(api.obtener).not.toHaveBeenCalled();
+    const suscripcion = consulta.subscribe();
+    await vi.waitFor(() => expect(respuesta.observed).toBe(true));
+    suscripcion.unsubscribe();
+    expect(respuesta.observed).toBe(false);
+    respuesta.next({ ...datos, id: 'dental07' });
+    expect((await sesion.verificarSesion())?.apellido).toBe('Demo');
   });
 });
