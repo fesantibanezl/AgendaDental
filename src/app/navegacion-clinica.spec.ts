@@ -14,6 +14,7 @@ import { HomePage } from './home/home.page';
 import { ProfesionalesPage } from './profesionales/profesionales.page';
 import { ReservarCitaPage } from './reservar-cita/reservar-cita.page';
 import { PerfilPage } from './perfil/perfil.page';
+import { PerfilApiService } from './api/perfil-api.service';
 
 describe('navegación clínica', () => {
   const perfil = signal<PerfilPaciente | null>(null);
@@ -28,6 +29,7 @@ describe('navegación clínica', () => {
     await TestBed.configureTestingModule({
       imports: [AppRoutingModule, IonicModule.forRoot({ animated: false })],
       providers: [
+        {provide: PerfilApiService, useValue: {consultar: async () => false}},
         {provide: DBTask, useValue: {}},
         {provide: CatalogoService, useValue: {profesionales: () => PROFESIONALES, prestaciones: () => PRESTACIONES}},
         {provide: CitasService, useValue: {misCitas: () => [], sincronizar: async () => undefined}},
@@ -65,6 +67,7 @@ describe('navegación clínica', () => {
     expect(TestBed.inject(Router).url).toBe('/home');
     expect(harness.routeNativeElement?.querySelector('app-mis-datos')).toBeNull();
     expect(harness.routeNativeElement?.querySelector('form')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('a[href="/usuarios-api"], ion-button[href="/usuarios-api"]')).toBeNull();
     expect(harness.routeNativeElement?.querySelector('app-experiencia-laboral')).toBeNull();
     expect(harness.routeNativeElement?.querySelector('app-certificaciones')).toBeNull();
     expect(harness.routeNativeElement?.querySelector('ion-segment')).toBeNull();
@@ -98,6 +101,13 @@ describe('navegación clínica', () => {
     await harness.navigateByUrl('/home/mis-datos', PerfilPage);
     expect(TestBed.inject(Router).url).toBe('/perfil');
     expect(harness.routeNativeElement?.querySelector('app-mis-datos')).not.toBeNull();
+  });
+
+  it('redirige la antigua pantalla de demostración a Mi perfil sin mostrar usuarios ajenos', async () => {
+    perfil.set(paciente);
+    await harness.navigateByUrl('/usuarios-api', PerfilPage);
+    expect(TestBed.inject(Router).url).toBe('/perfil');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Mi perfil');
   });
 
   it.each(['/home/experiencia-laboral', '/home/certificaciones'])('redirige el enlace antiguo %s a la categoría profesional', async ruta => {

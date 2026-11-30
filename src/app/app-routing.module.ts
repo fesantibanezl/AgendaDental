@@ -43,8 +43,8 @@ const routes: Routes = [
   },
   {
     path: 'usuarios-api',
-    canActivate: [requiereSesion],
-    loadChildren: () => import('./usuarios-api/usuarios-api.module').then(m => m.UsuariosApiPageModule),
+    redirectTo: '/perfil',
+    pathMatch: 'full',
   },
   {
     path: 'no-encontrada',

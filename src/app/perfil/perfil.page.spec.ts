@@ -3,12 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 import { PerfilPageModule } from './perfil.module';
 import { PerfilPage } from './perfil.page';
+import { PerfilApiService } from '../api/perfil-api.service';
 
 describe('PerfilPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PerfilPageModule, RouterModule.forRoot([])],
-      providers: [{provide: SesionService, useValue: {perfil: () => null}}],
+      providers: [{provide: SesionService, useValue: {perfil: () => null}},
+        {provide: PerfilApiService, useValue: {consultar: async () => false}}],
     }).compileComponents();
   });
 

@@ -7,7 +7,7 @@ import { Profesional, PRESTACIONES } from '../agenda/catalogo';
 import { Certificacion, ExperienciaLaboral } from '../agenda/antecedentes';
 import { ABRIR_CONEXION } from './conexion';
 import { Credencial, salBytes, salHex, verificarClave } from './credenciales';
-import { AlmacenamientoSesionError, MigracionError } from './errores';
+import { AlmacenamientoSesionError, MigracionError, RutDuplicadoError } from './errores';
 import { FilaSQL, MotorNativo, MotorSQL, SentenciaSQL } from './motor-sql';
 import { insertarPerfil, leerPerfil, prepararMigracion } from './migracion';
 import { CLAVE_SESION, SesionGuardada, StorageService } from './storage.service';
@@ -201,6 +201,13 @@ export class DBTask {
         params: [perfil.nombre, perfil.apellido, perfil.correo, perfil.rut ?? null, perfil.telefono ?? null, perfil.fechaNacimiento ?? null, perfil.usuario] }]);
       if (revision === this.revisionSesion) this.perfilActivo.set(perfil);
       return 'guardado';
+    });
+  }
+  async validarPerfil(perfil: PerfilPaciente): Promise<void> {
+    await this.inicializar();
+    await this.serializar(async () => {
+      if (this.perfil()?.usuario !== perfil.usuario) throw new AlmacenamientoSesionError();
+      if (await this.rutOcupadoInterno(perfil.rut, perfil.usuario)) throw new RutDuplicadoError();
     });
   }
   async modificar(sentencias: SentenciaSQL[], usuario: string, gestion = false): Promise<void> {

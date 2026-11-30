@@ -1,4 +1,5 @@
-<section aria-label="Mis Datos">
+<section aria-label="Mis Datos" [attr.aria-busy]="cargando() || guardando()">
+  @if (cargando()) { <p role="status">Actualizando tu perfil…</p> }
 <h2>{{ titulo }}</h2>
     @if (perfil(); as paciente) {
       <p class="agenda-lead">Usuario: <strong>{{ paciente.usuario }}</strong></p>
@@ -11,30 +12,30 @@
         }
         <!-- ngModel actualiza el borrador; solo Guardar aplica los cambios a la cuenta. -->
         <form #formulario="ngForm" class="agenda-form" autocomplete="off" (ngSubmit)="guardar(formulario)" novalidate>
-          <ion-input #campoNombre label="Nombres completos" labelPlacement="stacked" fill="outline"
+          <ion-input [disabled]="cargando() || guardando()" #campoNombre label="Nombres completos" labelPlacement="stacked" fill="outline"
             name="nombre" autocomplete="given-name" [(ngModel)]="borrador.nombre" appNombre required
             [errorText]="errorNombre(borrador.nombre) || ''"></ion-input>
-          <ion-input #campoApellido label="Apellidos completos" labelPlacement="stacked" fill="outline"
+          <ion-input [disabled]="cargando() || guardando()" #campoApellido label="Apellidos completos" labelPlacement="stacked" fill="outline"
             name="apellido" autocomplete="family-name" [(ngModel)]="borrador.apellido" appNombre required
             [errorText]="errorNombre(borrador.apellido) || ''"></ion-input>
-          <ion-input label="RUT" labelPlacement="stacked" fill="outline" name="rut" [(ngModel)]="borrador.rut"
+          <ion-input [disabled]="cargando() || guardando()" label="RUT" labelPlacement="stacked" fill="outline" name="rut" [(ngModel)]="borrador.rut"
             (ionBlur)="borrador.rut = formatearRut(borrador.rut)" appRut [required]="datosCompletos"
             #rutControl="ngModel" (ngModelChange)="rutControl.control.markAsTouched()"
             autocapitalize="characters" [spellcheck]="false" placeholder="12.345.678-5"
             helperText="Con o sin puntos; se comprobará el dígito verificador."
             [errorText]="errorRut(borrador.rut) || ''"></ion-input>
-          <ion-input label="Correo electrónico" labelPlacement="stacked" fill="outline"
+          <ion-input [disabled]="cargando() || guardando()" label="Correo electrónico" labelPlacement="stacked" fill="outline"
             name="correo" type="email" [(ngModel)]="borrador.correo" email required></ion-input>
-          <ion-input label="Teléfono de contacto (Chile)" labelPlacement="stacked" fill="outline" name="telefono"
+          <ion-input [disabled]="cargando() || guardando()" label="Teléfono de contacto (Chile)" labelPlacement="stacked" fill="outline" name="telefono"
             type="tel" inputmode="tel" autocomplete="tel" [(ngModel)]="borrador.telefono" appTelefono [required]="datosCompletos"
             #telefonoControl="ngModel" (ngModelChange)="telefonoControl.control.markAsTouched()"
             helperText="9 dígitos o formato +56 9 1234 5678."
             [errorText]="errorTelefono(borrador.telefono) || ''"></ion-input>
           <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <mat-label>Fecha de nacimiento</mat-label>
-            <input matInput readonly name="fechaNacimiento" autocomplete="bday" [matDatepicker]="nacimiento"
+            <input matInput readonly [disabled]="cargando() || guardando()" name="fechaNacimiento" autocomplete="bday" [matDatepicker]="nacimiento"
               [min]="minimoNacimiento" [max]="hoy" [(ngModel)]="borrador.fechaNacimiento" [required]="datosCompletos">
-            <mat-datepicker-toggle matIconSuffix [for]="nacimiento"></mat-datepicker-toggle>
+            <mat-datepicker-toggle [disabled]="cargando() || guardando()" matIconSuffix [for]="nacimiento"></mat-datepicker-toggle>
             <mat-datepicker #nacimiento startView="multi-year" touchUi></mat-datepicker>
             <mat-error>Selecciona una fecha de nacimiento válida, sin fechas futuras.</mat-error>
           </mat-form-field>
@@ -49,8 +50,8 @@
           }
           <div class="acciones-perfil">
             <ion-button type="button" fill="outline" expand="block"
-              (click)="restablecer(formulario)" [disabled]="guardando()">Restablecer</ion-button>
-            <ion-button type="submit" expand="block" [disabled]="guardando()">{{ guardando() ? 'Guardando…' : 'Guardar' }}</ion-button>
+              (click)="restablecer(formulario)" [disabled]="guardando() || cargando()">Restablecer</ion-button>
+            <ion-button type="submit" expand="block" [disabled]="guardando() || cargando()">{{ guardando() ? 'Guardando…' : 'Guardar' }}</ion-button>
           </div>
         </form>
       </ion-card-content>

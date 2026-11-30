@@ -1,7 +1,8 @@
-import { Component, ElementRef, EventEmitter, Input, OnDestroy, Output, ViewChild, effect, inject, signal } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, effect, inject, signal } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { AnimationController, type Animation } from '@ionic/angular/lazy';
-import { RutDuplicadoError, SesionService } from '../../acceso/sesion.service';
+import { SesionService } from '../../acceso/sesion.service';
+import { PerfilApiService } from '../../api/perfil-api.service';
 import { errorDatosPersonales, errorNombre, errorRut, errorTelefono, fechaNacimientoISO, fechaNacimientoLocal, formatearRut } from '../../acceso/datos-personales';
 
 @Component({
@@ -10,11 +11,12 @@ import { errorDatosPersonales, errorNombre, errorRut, errorTelefono, fechaNacimi
   styleUrls: ['./mis-datos.component.scss'],
   standalone: false,
 })
-export class MisDatosComponent implements OnDestroy {
+export class MisDatosComponent implements OnInit, OnDestroy {
   @Input() titulo = 'Mis Datos';
   @Output() perfilGuardado = new EventEmitter<void>();
   @ViewChild(NgForm) private formulario?: NgForm;
   private readonly sesion = inject(SesionService);
+  private readonly remoto = inject(PerfilApiService);
   private readonly animaciones = inject(AnimationController);
   private animacionCampos?: Animation;
   @ViewChild('campoNombre', { read: ElementRef, static: true }) private campoNombre!: ElementRef<HTMLElement>;
@@ -24,6 +26,7 @@ export class MisDatosComponent implements OnDestroy {
   readonly mensaje = signal('');
   readonly error = signal('');
   readonly guardando = signal(false);
+  readonly cargando = signal(false);
   readonly errorNombre = errorNombre;
   readonly errorRut = errorRut;
   readonly errorTelefono = errorTelefono;
@@ -39,15 +42,26 @@ export class MisDatosComponent implements OnDestroy {
   private readonly sincronizacion = effect(() => this.cargarPerfil(this.formulario));
 
   // Carga los datos guardados como borrador cada vez que se abre Perfil.
-  recargar(): void {
+  ngOnInit(): void { void this.recargar(); }
+
+  async recargar(): Promise<void> {
+    if (this.cargando() || this.guardando()) return;
     this.cargarPerfil(this.formulario);
     this.mensaje.set('');
     this.error.set('');
+    if (!this.perfil()) return;
+    this.cargando.set(true);
+    try {
+      await this.remoto.consultar();
+      this.cargarPerfil(this.formulario);
+    } catch {
+      this.error.set('No pudimos actualizar tu perfil desde el servidor. Se muestran los últimos datos guardados en este dispositivo.');
+    } finally { this.cargando.set(false); }
   }
 
   // Valida los campos y aplica los cambios del borrador al perfil.
   async guardar(formulario: NgForm): Promise<void> {
-    if (this.guardando()) return;
+    if (this.guardando() || this.cargando()) return;
     this.mensaje.set('');
     this.error.set('');
     formulario.form.markAllAsTouched();
@@ -60,15 +74,12 @@ export class MisDatosComponent implements OnDestroy {
 
     this.guardando.set(true);
     try {
-      if (!await this.sesion.actualizarPerfil(datos)) {
-        this.error.set('No pudimos actualizar los datos. Revisa la información e inténtalo de nuevo.');
-        return;
-      }
+      await this.remoto.guardar(datos);
       this.cargarPerfil(formulario);
       this.mensaje.set('Perfil actualizado.');
       this.perfilGuardado.emit();
     } catch (error) {
-      this.error.set(error instanceof RutDuplicadoError ? error.message : 'No pudimos guardar el perfil. Vuelve a intentarlo.');
+      this.error.set(error instanceof Error ? error.message : 'No pudimos guardar el perfil. Vuelve a intentarlo.');
     } finally { this.guardando.set(false); }
   }
 

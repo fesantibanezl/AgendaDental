@@ -3,7 +3,7 @@
 App de reservas de una clínica dental para Programación de
 Aplicaciones Móviles. La Semana 5 continúa la versión de Semana 4 en la rama
 `semana-5`. La aplicación incorpora Inicio, fichas de Profesionales y cinco componentes
-reutilizables y gestión de usuarios de demostración mediante una API local. Usa la misma base de dependencias que
+reutilizables y consulta y actualización del perfil mediante una API local. Usa la misma base de dependencias que
 SkeletonAPP: Angular 21.2, Ionic Angular 9 y Angular Material 21.2.
 
 ## Ejecutar
@@ -33,12 +33,12 @@ http://127.0.0.1:8201/.
 | `/mis-citas` | Lista de citas del paciente; detalle y cancelación en un modal. |
 | `/reservar-cita` | Selección de prestación, profesional, fecha y hora, y guardado de la cita. |
 | `/perfil` | Edición de los datos personales y de contacto de la cuenta activa. |
-| `/usuarios-api` | Gestión de usuarios ficticios mediante la API local: listado, consulta, creación, edición y eliminación. |
+| `/usuarios-api` | Enlace anterior: redirige a Mi perfil. |
 | `/no-encontrada` | Página 404 pública con regreso a Inicio. |
 
 Las páginas usan NgModules, `standalone: false` y se cargan mediante `loadChildren`. El
 enrutador redirige la raíz a Login y mantiene `PreloadAllModules`.
-Las páginas clínicas y la gestión de usuarios de demostración requieren sesión. Al ingresar se abre Inicio.
+Las páginas clínicas requieren sesión. Al ingresar se abre Inicio.
 Registro crea la cuenta, inicia sesión y abre Inicio. Si la cuenta se creó
 pero no puede activarse la sesión, ofrece continuar por Login sin duplicarla.
 
@@ -51,7 +51,6 @@ Login -> Inicio
   |        |-> Profesionales y certificaciones -> ficha y antecedentes del dentista
   |        |                                  -> Reservar cita con selección previa
   |        |-> Mi perfil -> Inicio
-  |        |-> Usuarios de demostración -> consulta y gestión de registros ficticios
   |        -> Cerrar sesión -> Login
   -> Registro -> sesión activa -> Inicio
 ```
@@ -215,7 +214,7 @@ los datos que todavía no existían en las cuentas anteriores.
 ## Diseño de almacenamiento
 
 El diseño de almacenamiento define la distribución y las relaciones de los datos.
-SQLite es la fuente de cuentas, perfiles, catálogo, citas y antecedentes;
+SQLite conserva las cuentas, la copia local de perfiles, el catálogo, las citas y los antecedentes;
 Ionic Storage conserva la referencia de sesión y las preferencias. Las rutas
 privadas esperan la inicialización y comprueban que la sesión almacenada
 concuerde con el estado de la base.
@@ -415,58 +414,74 @@ Se mantienen los cinco componentes propios, NgModules y `standalone:false`.
 Ionic conserva navegación, tarjetas, modales y confirmaciones.
 La aplicación utiliza la dependencia Angular Material 21.2.14 ya instalada.
 
-## API local y gestión de usuarios
+## API local y datos del perfil
 
-La API utiliza `json-server` 0.17.4, fijado como dependencia de desarrollo del
-proyecto. Su instalación local permite reproducir el entorno mediante `npm ci`.
-Se mantiene Node.js 24, compatible con las dependencias actuales del proyecto.
-
-Desde la raíz de AgendaDental, inicia el servidor en una terminal independiente:
+La API utiliza `json-server` 0.17.4 como dependencia local de desarrollo.
+Se mantiene Node.js 24, compatible con el proyecto actual. Desde la raíz de
+AgendaDental, inicia el servidor en una terminal independiente:
 
 ```powershell
 npm.cmd run api
 ```
 
 El servidor escucha en el puerto 3000 y utiliza [api/db.json](api/db.json).
-La base contiene dos usuarios ficticios, con los campos `id`, `nombre`,
-`apellido` y `correo`, y una colección `posts` vacía. Estos usuarios son
-independientes de las cuentas y perfiles almacenados en SQLite. La demostración
-no envía contraseñas ni los datos de Mi perfil al servidor.
+La colección `users` comienza vacía. No incorpora cuentas adicionales: cada
+perfil utiliza como `id` el nombre de usuario de una cuenta existente, como
+`dental07` o `gestion1`. Las credenciales y los roles permanecen en SQLite y
+no se envían a la API. `posts` es una colección vacía independiente de
+JSONPlaceholder.
 
-El recurso `/users` admite GET y POST; `/users/:id` admite GET, PUT y DELETE.
-Las escrituras se guardan en el archivo JSON. `/posts` queda disponible como
-colección local, independiente del servicio externo JSONPlaceholder.
+### Consulta y actualización en Mi perfil
 
-Inicia también la aplicación con `npm.cmd start` y, tras ingresar, abre
-**Usuarios de demostración** desde Inicio. Puedes listar usuarios, consultar
-uno para editarlo, crear registros y eliminarlos con confirmación. Los nombres
-y el correo son obligatorios; el formulario comprueba su formato y rechaza
-correos repetidos en la lista cargada. La API simulada no implementa reglas
-de unicidad ni autenticación del servidor y se utiliza en una red de pruebas.
+Tras iniciar sesión, abre **Mi perfil**. La página consulta únicamente el perfil
+de la cuenta activa mediante GET `/users/:id`. Si la cuenta aún no tiene
+registro remoto, conserva sus datos locales. Al guardar por primera vez,
+envía POST `/users`; en guardados posteriores utiliza PUT `/users/:id`.
+Los datos recibidos se validan y se conservan también en SQLite para el saludo,
+las citas y las siguientes aperturas de la aplicación.
 
-El servicio [Api](src/app/api/api.ts) utiliza HttpClient, HttpHeaders,
-Observable, retry y catchError. `HttpClientModule` se importa en AppModule.
-Las lecturas reintentan hasta dos veces ante fallos de conexión o errores 5xx;
-las escrituras no se reintentan automáticamente. La interfaz muestra carga,
-éxito y error, conserva el borrador ante errores y bloquea envíos simultáneos.
-CORS lo configura el servidor; no se agrega una cabecera de respuesta CORS a
-las solicitudes del cliente.
+El formulario conserva las validaciones de nombres, RUT, correo, teléfono y
+nacimiento. Comprueba el RUT duplicado en SQLite antes de enviar una escritura.
+Durante la consulta o el guardado bloquea los controles. Un fallo de conexión
+mantiene los últimos datos locales y muestra un aviso; un guardado fallido
+conserva el borrador y no muestra éxito. Si el servidor guarda y falla la copia
+local, se informa el resultado parcial y se permite sincronizar al reabrir.
+
+La pantalla adicional de usuarios de demostración fue retirada. Su antiguo
+enlace `/usuarios-api` redirige a Mi perfil y no permite consultar listados.
+
+### Servicio y permisos
+
+[Api](src/app/api/api.ts) implementa GET, POST, PUT y DELETE con HttpClient,
+HttpHeaders, Observable, retry y catchError. HttpClientModule se importa en
+AppModule. Cada operación comprueba la sesión persistida: un paciente puede
+consultar, crear y actualizar únicamente su perfil. Listar o eliminar perfiles,
+y operar sobre perfiles ajenos, requiere el rol local Gestión. Estas operaciones
+administrativas se conservan en el servicio, sin añadir una nueva pantalla.
+
+[PerfilApiService](src/app/api/perfil-api.service.ts) coordina la API y SQLite,
+comprueba la identidad de la respuesta y conserva el rol local. El cuerpo HTTP
+incluye únicamente datos personales; descarta roles, contraseñas y campos de
+sesión. Las lecturas reintentan hasta dos veces ante fallos de conexión o 5xx.
+Las escrituras no se reintentan automáticamente.
+
+Estas comprobaciones pertenecen a la aplicación. JSON Server simula el backend
+y no implementa autenticación ni autorización del servidor; no debe usarse como
+servidor de perfiles reales. CORS se configura en el servidor.
 
 ### Conexión desde navegador y Android
 
-- En desarrollo web se utiliza `http://localhost:3000`, configurado en
+- Desarrollo web: `http://localhost:3000`, en
   [environment.ts](src/environments/environment.ts).
-- La compilación de producción utiliza `http://10.0.2.2:3000`, configurado en
-  [environment.prod.ts](src/environments/environment.prod.ts), para acceder
-  al equipo anfitrión desde el emulador estándar de Android Studio.
-- En un teléfono físico, cambia `apiUrl` por la IP LAN del equipo que ejecuta
-  el servidor y conecta ambos dispositivos a la misma red. La IP del ejemplo
-  de la guía no es una configuración universal. Autoriza el puerto 3000 en el
-  firewall de la red de pruebas si es necesario.
+- Emulador estándar de Android Studio: `http://10.0.2.2:3000`, en
+  [environment.prod.ts](src/environments/environment.prod.ts).
+- Teléfono físico: reemplaza `apiUrl` por la IP LAN del equipo servidor y
+  conecta ambos dispositivos a la misma red. Si es necesario, autoriza el
+  puerto 3000 en el firewall de la red de pruebas.
 
-El manifest de depuración permite HTTP para esta API local; la versión release
-no incorpora esa excepción. Después de cambiar `apiUrl`, recompila y sincroniza
-Android mediante `npm.cmd run build` y `npx.cmd cap sync android`.
+El manifest de depuración permite HTTP para la API local. Tras cambiar la
+dirección, recompila con `npm.cmd run build` y sincroniza con
+`npx.cmd cap sync android`.
 
 ### Verificación del servicio
 
@@ -475,11 +490,10 @@ npm.cmd run api:verificar
 npm.cmd test -- --watch=false
 ```
 
-La verificación HTTP inicia un servidor temporal en loopback con una copia de
-la base. Comprueba listado, consulta por ID, creación, modificación, eliminación,
-respuesta 404, CORS y escritura en JSON, sin alterar la base de demostración.
-Las pruebas Angular comprueban solicitudes HTTP, errores, reintentos,
-validaciones, estados de carga y confirmación de eliminación.
+La prueba HTTP utiliza una copia temporal de la base y verifica el CRUD, 404,
+CORS y escritura en JSON. Las pruebas Angular verifican el perfil activo,
+la compatibilidad de cuentas anteriores, permisos, validaciones, copia SQLite,
+conservación del rol y fallos de conexión.
 
 Documentación de referencia: [JSON Server 0.17.4](https://github.com/typicode/json-server/tree/v0.17.4)
 y [configuración HTTP de Angular](https://angular.dev/guide/http/setup).
