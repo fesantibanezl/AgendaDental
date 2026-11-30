@@ -1,4 +1,5 @@
 import { registerLocaleData } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
 import localeEsCl from '@angular/common/locales/es-CL';
 import { LOCALE_ID, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
@@ -17,7 +18,7 @@ registerLocaleData(localeEsCl);
 
 @NgModule({
   declarations: [AppComponent],
-  imports: [BrowserModule, IonicModule.forRoot(), IonicStorageModule.forRoot({ name: 'agendadental', driverOrder: [Drivers.IndexedDB, Drivers.LocalStorage] }), AppRoutingModule],
+  imports: [BrowserModule, HttpClientModule, IonicModule.forRoot(), IonicStorageModule.forRoot({ name: 'agendadental', driverOrder: [Drivers.IndexedDB, Drivers.LocalStorage] }), AppRoutingModule],
   providers: [
     SQLite,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },

@@ -3,7 +3,7 @@
 App de reservas de una clínica dental para Programación de
 Aplicaciones Móviles. La Semana 5 continúa la versión de Semana 4 en la rama
 `semana-5`. La aplicación incorpora Inicio, fichas de Profesionales y cinco componentes
-reutilizables, con cinco páginas clínicas además de Login y Registro. Usa la misma base de dependencias que
+reutilizables y gestión de usuarios de demostración mediante una API local. Usa la misma base de dependencias que
 SkeletonAPP: Angular 21.2, Ionic Angular 9 y Angular Material 21.2.
 
 ## Ejecutar
@@ -33,11 +33,12 @@ http://127.0.0.1:8201/.
 | `/mis-citas` | Lista de citas del paciente; detalle y cancelación en un modal. |
 | `/reservar-cita` | Selección de prestación, profesional, fecha y hora, y guardado de la cita. |
 | `/perfil` | Edición de los datos personales y de contacto de la cuenta activa. |
+| `/usuarios-api` | Gestión de usuarios ficticios mediante la API local: listado, consulta, creación, edición y eliminación. |
 | `/no-encontrada` | Página 404 pública con regreso a Inicio. |
 
 Las páginas usan NgModules, `standalone: false` y se cargan mediante `loadChildren`. El
 enrutador redirige la raíz a Login y mantiene `PreloadAllModules`.
-Las cinco páginas clínicas requieren sesión. Al ingresar se abre Inicio.
+Las páginas clínicas y la gestión de usuarios de demostración requieren sesión. Al ingresar se abre Inicio.
 Registro crea la cuenta, inicia sesión y abre Inicio. Si la cuenta se creó
 pero no puede activarse la sesión, ofrece continuar por Login sin duplicarla.
 
@@ -50,6 +51,7 @@ Login -> Inicio
   |        |-> Profesionales y certificaciones -> ficha y antecedentes del dentista
   |        |                                  -> Reservar cita con selección previa
   |        |-> Mi perfil -> Inicio
+  |        |-> Usuarios de demostración -> consulta y gestión de registros ficticios
   |        -> Cerrar sesión -> Login
   -> Registro -> sesión activa -> Inicio
 ```
@@ -412,6 +414,75 @@ chips usan `mat.chips-overrides`, sin modificar estilos internos del paquete.
 Se mantienen los cinco componentes propios, NgModules y `standalone:false`.
 Ionic conserva navegación, tarjetas, modales y confirmaciones.
 La aplicación utiliza la dependencia Angular Material 21.2.14 ya instalada.
+
+## API local y gestión de usuarios
+
+La API utiliza `json-server` 0.17.4, fijado como dependencia de desarrollo del
+proyecto. Su instalación local permite reproducir el entorno mediante `npm ci`.
+Se mantiene Node.js 24, compatible con las dependencias actuales del proyecto.
+
+Desde la raíz de AgendaDental, inicia el servidor en una terminal independiente:
+
+```powershell
+npm.cmd run api
+```
+
+El servidor escucha en el puerto 3000 y utiliza [api/db.json](api/db.json).
+La base contiene dos usuarios ficticios, con los campos `id`, `nombre`,
+`apellido` y `correo`, y una colección `posts` vacía. Estos usuarios son
+independientes de las cuentas y perfiles almacenados en SQLite. La demostración
+no envía contraseñas ni los datos de Mi perfil al servidor.
+
+El recurso `/users` admite GET y POST; `/users/:id` admite GET, PUT y DELETE.
+Las escrituras se guardan en el archivo JSON. `/posts` queda disponible como
+colección local, independiente del servicio externo JSONPlaceholder.
+
+Inicia también la aplicación con `npm.cmd start` y, tras ingresar, abre
+**Usuarios de demostración** desde Inicio. Puedes listar usuarios, consultar
+uno para editarlo, crear registros y eliminarlos con confirmación. Los nombres
+y el correo son obligatorios; el formulario comprueba su formato y rechaza
+correos repetidos en la lista cargada. La API simulada no implementa reglas
+de unicidad ni autenticación del servidor y se utiliza en una red de pruebas.
+
+El servicio [Api](src/app/api/api.ts) utiliza HttpClient, HttpHeaders,
+Observable, retry y catchError. `HttpClientModule` se importa en AppModule.
+Las lecturas reintentan hasta dos veces ante fallos de conexión o errores 5xx;
+las escrituras no se reintentan automáticamente. La interfaz muestra carga,
+éxito y error, conserva el borrador ante errores y bloquea envíos simultáneos.
+CORS lo configura el servidor; no se agrega una cabecera de respuesta CORS a
+las solicitudes del cliente.
+
+### Conexión desde navegador y Android
+
+- En desarrollo web se utiliza `http://localhost:3000`, configurado en
+  [environment.ts](src/environments/environment.ts).
+- La compilación de producción utiliza `http://10.0.2.2:3000`, configurado en
+  [environment.prod.ts](src/environments/environment.prod.ts), para acceder
+  al equipo anfitrión desde el emulador estándar de Android Studio.
+- En un teléfono físico, cambia `apiUrl` por la IP LAN del equipo que ejecuta
+  el servidor y conecta ambos dispositivos a la misma red. La IP del ejemplo
+  de la guía no es una configuración universal. Autoriza el puerto 3000 en el
+  firewall de la red de pruebas si es necesario.
+
+El manifest de depuración permite HTTP para esta API local; la versión release
+no incorpora esa excepción. Después de cambiar `apiUrl`, recompila y sincroniza
+Android mediante `npm.cmd run build` y `npx.cmd cap sync android`.
+
+### Verificación del servicio
+
+```powershell
+npm.cmd run api:verificar
+npm.cmd test -- --watch=false
+```
+
+La verificación HTTP inicia un servidor temporal en loopback con una copia de
+la base. Comprueba listado, consulta por ID, creación, modificación, eliminación,
+respuesta 404, CORS y escritura en JSON, sin alterar la base de demostración.
+Las pruebas Angular comprueban solicitudes HTTP, errores, reintentos,
+validaciones, estados de carga y confirmación de eliminación.
+
+Documentación de referencia: [JSON Server 0.17.4](https://github.com/typicode/json-server/tree/v0.17.4)
+y [configuración HTTP de Angular](https://angular.dev/guide/http/setup).
 
 ## Evidencias
 

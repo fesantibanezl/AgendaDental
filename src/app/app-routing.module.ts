@@ -42,6 +42,11 @@ const routes: Routes = [
     loadChildren: () => import('./perfil/perfil.module').then(m => m.PerfilPageModule),
   },
   {
+    path: 'usuarios-api',
+    canActivate: [requiereSesion],
+    loadChildren: () => import('./usuarios-api/usuarios-api.module').then(m => m.UsuariosApiPageModule),
+  },
+  {
     path: 'no-encontrada',
     loadChildren: () => import('./no-encontrada/no-encontrada.module').then(m => m.NoEncontradaPageModule),
   },

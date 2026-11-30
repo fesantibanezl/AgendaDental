@@ -39,7 +39,7 @@ describe('navegación clínica', () => {
 
   afterEach(() => localStorage.removeItem('agendadental.citas.v1'));
 
-  it.each(['/home', '/perfil', '/profesionales', '/home/mis-datos', '/home/experiencia-laboral', '/home/certificaciones'])('envía al login el acceso sin sesión a %s', async ruta => {
+  it.each(['/home', '/perfil', '/usuarios-api', '/profesionales', '/home/mis-datos', '/home/experiencia-laboral', '/home/certificaciones'])('envía al login el acceso sin sesión a %s', async ruta => {
     await harness.navigateByUrl(ruta);
     expect(TestBed.inject(Router).url).toBe('/login');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Agenda Dental');

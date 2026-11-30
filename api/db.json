@@ -1,0 +1,17 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nombre": "Ana",
+      "apellido": "Demostración",
+      "correo": "ana@example.com"
+    },
+    {
+      "id": 2,
+      "nombre": "Luis",
+      "apellido": "Ejemplo",
+      "correo": "luis@example.com"
+    }
+  ],
+  "posts": []
+}
