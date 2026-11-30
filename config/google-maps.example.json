@@ -1,4 +1,6 @@
 {
+  "mode": "demo",
+  "demoApiKey": "",
   "webApiKey": "",
   "androidApiKey": ""
 }

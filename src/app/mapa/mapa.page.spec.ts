@@ -23,7 +23,7 @@ describe('mapa y ciclo de vida de la ubicación', () => {
     vi.mocked(geo.watchPosition).mockResolvedValue('observador');
     vi.mocked(geo.clearWatch).mockResolvedValue(undefined);
     await TestBed.configureTestingModule({ imports: [MapaPageModule, RouterModule.forRoot([])], providers: [{ provide: PLUGINS_MAPA, useValue: {ubicacion: geo, crearMapa} },
-      { provide: ConfiguracionMapaService, useValue: { clave: async () => clave } },
+      { provide: ConfiguracionMapaService, useValue: { cargar: async () => ({clave, modo: 'demo'}) } },
     ] }).compileComponents();
     const fixture = TestBed.createComponent(MapaPage); pagina = fixture.componentInstance; fixture.detectChanges();
   });

@@ -524,29 +524,30 @@ mantener independientes las suites de ambos proyectos.
 
 ## Mapa y ubicación
 
-Mi ubicación se abre desde Inicio y requiere sesión. Utiliza los plugins
-oficiales `@capacitor/google-maps` y `@capacitor/geolocation`, compatibles con
-Capacitor 8. Consulta la posición actual, crea el mapa centrado en ella y añade
-un marcador. Debajo muestra latitud, longitud, precisión y hora de actualización.
-No se asigna una dirección ni una posición ficticia a la clínica.
+Mi ubicación se abre desde Inicio y requiere sesión. El modo seleccionado es
+`demo`: usa Maps JavaScript API, con el cargador oficial de Google y marcadores
+avanzados, dentro de la vista de la aplicación. La posición se obtiene con
+`@capacitor/geolocation`. La Demo Key no se utiliza como clave del SDK nativo.
+El plugin nativo de Google Maps permanece disponible en el modo `nativo`, que
+requiere una clave estándar distinta.
 
-El seguimiento se inicia al entrar y se elimina con clearWatch al salir o
-destruir la página. Se descartan callbacks tardíos, se evita duplicar el
-observador y se destruye el mapa nativo. Android solicita permisos de ubicación
-precisa o aproximada; no se solicita ubicación en segundo plano. Las capas del
-WebView se vuelven transparentes solo durante la visualización del mapa nativo.
+La página muestra un marcador y, debajo, latitud, longitud, precisión y hora de
+actualización. No se asignan coordenadas ficticias a la clínica. Al salir se
+elimina el observador, se retiran los marcadores y se libera la vista del mapa.
+Se descartan actualizaciones tardías y se evita duplicar el seguimiento.
 
-La visualización de Google Maps está pendiente de claves válidas. La aplicación
-informa cuando el mapa no está disponible y permite consultar las coordenadas.
-La [guía de configuración](config/CONFIGURAR_GOOGLE_MAPS.txt) explica la creación
-de claves Android y web, sus restricciones y cómo aplicarlas. No se incluye
-ninguna clave real en Git.
+La Demo Key se obtiene con una cuenta personal en el formulario oficial de
+Google, sin tarjeta ni facturación. Está limitada a funciones de prototipado y
+cuotas diarias. La visualización real sigue pendiente de emitir y configurar
+esa clave. La modalidad JavaScript dentro de WebView Android requiere prueba
+real; no se presenta como validación del SDK nativo.
 
-Copia `config/google-maps.example.json` a `config/google-maps.local.json` y
-completa las claves. `npm.cmd run mapas:configurar` genera la configuración
-local; los comandos build y start también ejecutan ese script. Android obtiene
-su clave mediante un placeholder del manifest y android/local.properties.
-Este proyecto Capacitor no utiliza el config.xml de Cordova.
+La [guía de configuración](config/CONFIGURAR_GOOGLE_MAPS.txt) explica el proceso.
+En `config/google-maps.local.json`, usa `mode: "demo"` y completa `demoApiKey`.
+El archivo local y la configuración generada están excluidos de Git.
+`npm.cmd run mapas:configurar` aplica los datos; build y start también lo ejecutan.
+
+Referencia: [Maps Demo Key](https://developers.google.com/maps/demo-key).
 
 ## Cámara y foto de perfil
 
@@ -571,7 +572,7 @@ Fuentes: [Google Maps](https://capacitorjs.com/docs/apis/google-maps),
 [Geolocation](https://capacitorjs.com/docs/apis/geolocation) y
 [Camera](https://capacitorjs.com/docs/apis/camera).
 
-Las 153 pruebas automatizadas y la compilación web están aprobadas; Capacitor
+Las pruebas del mapa verifican el modo demo, los marcadores y su ciclo de vida. Capacitor
 sincroniza los cuatro plugins nativos. La generación actual del APK está
 pendiente: Java y Gradle terminaron por falta de memoria durante la compilación
 Android. El APK que pudiera existir de una versión anterior no valida estos

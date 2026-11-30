@@ -1,116 +1,87 @@
-CONFIGURACIÓN DE GOOGLE MAPS PARA AGENDA DENTAL
+MAPS DEMO KEY PARA AGENDA DENTAL
 
-Finalidad
-La aplicación ya incluye el mapa, la geolocalización y el marcador de posición.
-Para que Google autorice la visualización del mapa faltan tus claves de API.
-Sin ellas se pueden consultar las coordenadas, pero no se puede verificar
-la visualización real de Google Maps. No se ha creado una cuenta ni activado
-facturación en tu nombre.
+Opción elegida
+La aplicación está preparada para usar Maps Demo Key mediante Maps JavaScript
+API, sin registrar facturación ni hacer un prepago. La clave debe emitirla
+Google para tu cuenta; el proyecto no incluye una clave ficticia ni compartida.
 
-Crear el proyecto de Google Cloud
-Abre https://console.cloud.google.com/ con tu cuenta de Google.
-Crea o selecciona un proyecto, por ejemplo AgendaDental.
-Para Maps SDK for Android, Google exige un proyecto con facturación habilitada.
-Revisa los requisitos y los precios antes de vincular una cuenta de facturación.
-No se garantiza gratuidad por tratarse de una actividad académica.
-Si DUOC dispone de un proyecto o credenciales institucionales, consulta su uso
-antes de crear una cuenta de facturación personal.
+Obtener la clave
+Abre este enlace oficial:
+https://console.cloud.google.com/google/maps-hosted/tos?ref=https%3A%2F%2Fdevelopers.google.com%2Fmaps%2F
 
-Habilitar las APIs
-En APIs y servicios > Biblioteca, busca y habilita:
-- Maps SDK for Android, para la aplicación instalada.
-- Maps JavaScript API, únicamente si también probarás el mapa en navegador.
+También puedes entrar desde:
+https://developers.google.com/maps/demo-key
+y pulsar Get a Demo Key.
 
-Crear la clave de Android
-En APIs y servicios > Credenciales > Crear credenciales > Clave de API.
-Edita la clave:
-- Restricciones de aplicación: aplicaciones Android.
-- Nombre del paquete: io.ionic.starter
-- Huella SHA-1 del certificado de depuración de este equipo:
-  E3:EE:ED:39:9D:2A:5E:03:A4:96:71:CD:9F:61:2D:0F:0C:C1:8E:D6
-- Restricciones de API: restringir a Maps SDK for Android.
-Guarda los cambios.
+Usa una cuenta personal de Google, por ejemplo Gmail.
+Según Google, las cuentas de Google Workspace no son aptas. Si aparece la
+cuenta institucional de DUOC, utiliza Cambiar de cuenta para elegir tu cuenta
+personal.
 
-La huella corresponde al certificado de depuración de este equipo, consultado
-el 30 de noviembre de 2026. Otro equipo o certificado puede producir una huella
-diferente. No compartas ni reemplaces tu certificado para configurar el mapa:
-agrega la huella correspondiente a la configuración de Google Cloud.
-Para consultar de nuevo la huella en este equipo, desde PowerShell:
+Selecciona Chile, lee las condiciones de Maps Demo Project y decide si las
+aceptas. La suscripción a correos comerciales es opcional y no es necesaria.
+Después de aceptar las condiciones, Google muestra la clave.
+Este proceso de Demo Key no solicita una tarjeta ni un prepago.
+Si llegas a la pantalla de facturación de Google Cloud, vuelve al enlace de
+Demo Key: esa pantalla corresponde al flujo de clave estándar.
 
-& "$env:USERPROFILE\.jdks\jbr-21.0.11\bin\keytool.exe" -list -v -keystore "$env:USERPROFILE\.android\debug.keystore" -alias androiddebugkey -storepass android
-
-Crear la clave del navegador
-Crea otra clave si necesitas ejecutar el mapa en el navegador.
-- Restricciones de aplicación: sitios web.
-- Referencias HTTP permitidas para las direcciones locales de prueba:
-  http://localhost:8101/*
-  http://127.0.0.1:8101/*
-  http://localhost:4200/*
-  http://127.0.0.1:4200/*
-- Restricciones de API: Maps JavaScript API.
-Si usas otra dirección o puerto, agrega esa referencia concreta.
-Las claves para navegador y Android se configuran por separado porque utilizan
-restricciones de aplicación diferentes. Para Android no necesitas rellenar
-la clave web.
-
-Introducir las claves en el proyecto
+Guardar la clave localmente
 La carpeta del proyecto es:
 C:\Users\slfel\Documents\ChatGPT\desarrollo de aplicaciones\AgendaDental
 
-Abre PowerShell en esa carpeta y ejecuta:
+El archivo local preparado es:
+config\google-maps.local.json
 
-Copy-Item .\config\google-maps.example.json .\config\google-maps.local.json
-
-Abre config\google-maps.local.json con un editor y completa su contenido:
+Ábrelo con un editor e introduce la clave únicamente en demoApiKey:
 
 {
-  "webApiKey": "TU_CLAVE_RESTRINGIDA_PARA_NAVEGADOR",
-  "androidApiKey": "TU_CLAVE_RESTRINGIDA_PARA_ANDROID"
+  "mode": "demo",
+  "demoApiKey": "PEGA_AQUI_LA_CLAVE_EMITIDA_POR_GOOGLE",
+  "webApiKey": "",
+  "androidApiKey": ""
 }
 
-Conserva vacía la propiedad webApiKey si solo probarás Android.
-No cambies el archivo de ejemplo ni pegues las claves directamente en el código.
-google-maps.local.json está excluido de Git. La configuración generada y
-android/local.properties también son locales.
-Las claves de Maps quedan incorporadas al cliente al compilar; sus restricciones
-en Google Cloud son necesarias aunque no se publiquen en Git.
+No incluyas la clave en el archivo de ejemplo ni en el README.
+google-maps.local.json está excluido de Git. El script genera la configuración
+sin imprimir la clave en la consola.
 
 Aplicar la configuración
-Desde la carpeta AgendaDental:
+Desde PowerShell, en la carpeta AgendaDental:
 
 npm.cmd run mapas:configurar
 npm.cmd run build
 npx.cmd cap sync android
+
+Para probar en navegador:
+npm.cmd start
+Abre http://localhost:4200/, inicia sesión y entra a Mi ubicación.
+Autoriza la ubicación si el navegador lo solicita.
+
+Para Android, después de compilar y sincronizar:
 npx.cmd cap open android
 
-El script prepara el archivo de configuración utilizado por la aplicación y
-la propiedad de Android para el manifest. No muestra las claves en la consola.
-No necesitas crear un config.xml de Cordova: este proyecto utiliza Capacitor.
+Qué utiliza esta modalidad
+El modo demo carga Google Maps JavaScript API y marcadores avanzados dentro de
+la vista de la aplicación. La ubicación sigue utilizando el plugin Geolocation
+de Capacitor y el observador se elimina al abandonar la página.
 
-Comprobar el mapa
-Ejecuta la aplicación desde Android Studio en un dispositivo con Google Play
-Services. Inicia sesión y abre Mi ubicación desde Inicio.
-Autoriza la ubicación cuando el sistema lo solicite y activa el GPS.
-Comprueba que aparezcan el mapa, el marcador y las coordenadas debajo.
-Al cambiar la ubicación deben actualizarse los datos. Al volver a Inicio debe
-detenerse el seguimiento.
-Para el navegador, usa localhost o 127.0.0.1 y concede permiso de ubicación.
+No se coloca la Demo Key en la clave del SDK nativo de Android. La documentación
+de Demo Key enumera la API JavaScript entre las funciones admitidas y no permite
+suponer que autoriza el SDK nativo. El proyecto mantiene el plugin nativo
+instalado como alternativa, pero el modo seleccionado es demo.
 
-Si el mapa no aparece
-- Comprueba que la API correspondiente esté habilitada y la facturación activa.
-- Revisa la restricción de paquete y SHA-1 de la clave Android.
-- Revisa las referencias HTTP autorizadas en la clave web.
-- Comprueba conexión, permisos de ubicación y Google Play Services.
-- Vuelve a compilar y sincronizar después de cambiar las claves.
-- Revisa los errores de autorización en Logcat o en la consola del navegador.
+Límites y comprobación
+Google limita el uso diario de Demo Key; al alcanzar la cuota se pausa el
+servicio hasta el siguiente día. Esta clave se ofrece para prototipos.
+No conviertas el proyecto a facturación de pago para realizar esta prueba.
+
+Comprueba que aparezcan el mapa, el marcador y las coordenadas debajo. Al salir
+de Mi ubicación se debe detener el seguimiento.
+La visualización real sigue pendiente hasta emitir y configurar una clave.
+La prueba dentro de WebView Android y la generación del APK también deben
+completarse: la compilación nativa anterior falló por falta de memoria.
 
 Fuentes oficiales
-https://developers.google.com/maps/documentation/android-sdk/get-api-key
-https://developers.google.com/maps/documentation/javascript/get-api-key
-https://developers.google.com/maps/api-security-best-practices
-https://developers.google.com/maps/documentation/android-sdk/usage-and-billing
-https://capacitorjs.com/docs/apis/google-maps
-
-Pendiente
-Crear y configurar las claves en tu cuenta. La visualización real del mapa
-debe comprobarse después de completar esa configuración.
+https://developers.google.com/maps/demo-key
+https://mapsplatform.google.com/maps-demo-key/
+https://developers.google.com/maps/documentation/javascript/load-maps-js-api

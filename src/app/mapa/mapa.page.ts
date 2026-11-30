@@ -1,7 +1,7 @@
 import { Component, ElementRef, OnDestroy, ViewChild, inject, signal } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { Position } from '@capacitor/geolocation';
-import { GoogleMap } from '@capacitor/google-maps';
+import { MapaActivo } from './mapa-activo';
 import { ConfiguracionMapaService } from './configuracion-mapa.service';
 import { PLUGINS_MAPA } from './plugins-mapa';
 
@@ -18,7 +18,7 @@ export class MapaPage implements OnDestroy {
   private activo = false;
   private ciclo = 0;
   private observador?: string;
-  private mapa?: GoogleMap;
+  private mapa?: MapaActivo;
   private marcador?: string;
   private cambios: Promise<void> = Promise.resolve();
   private limpieza: Promise<void> = Promise.resolve();
@@ -41,13 +41,14 @@ export class MapaPage implements OnDestroy {
       const posicion = await this.plugins.ubicacion.getCurrentPosition({ enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
       if (!this.vigente(ciclo)) return;
       this.posicion.set(posicion);
-      const clave = await this.configuracion.clave();
+      const configuracion = await this.configuracion.cargar();
+      const clave = configuracion.clave;
       if (!this.vigente(ciclo)) return;
       if (clave) {
         try {
-          if (Capacitor.getPlatform() === 'android') document.documentElement.classList.add('mapa-nativo');
+          if (configuracion.modo === 'nativo' && Capacitor.getPlatform() === 'android') document.documentElement.classList.add('mapa-nativo');
           const mapa = await this.plugins.crearMapa({ id: 'ubicacion-paciente-' + ciclo, element: this.elemento.nativeElement, apiKey: clave,
-            config: { center: this.coordenada(posicion), zoom: 16 } });
+            config: { center: this.coordenada(posicion), zoom: 16 } }, configuracion.modo);
           if (!this.vigente(ciclo)) { await mapa.destroy(); return; }
           this.mapa = mapa;
           await this.actualizarMapa(posicion, ciclo);
