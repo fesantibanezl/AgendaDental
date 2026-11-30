@@ -24,8 +24,15 @@
   "pruebaFisica": "Éxito tratado como supuesto solicitado por el estudiante, identificado en las notas de la presentación; no se atribuyen nuevas mediciones de hardware.",
   "video": "A cargo del estudiante; no incluido.",
   "limitaciones": [
-    "No se generó un nuevo APK de Semana 6.",
-    "El APK de Semana 5 no incorpora el ajuste de suscripciones de esta rama.",
+    "La comprobación física de la versión 1.0.2 queda a cargo del estudiante.",
     "JSON Server es un backend de demostración; los guards no sustituyen la autorización de servidor."
-  ]
+  ],
+  "apk": {
+    "versionName": "1.0.2",
+    "versionCode": 3,
+    "evidencia": "apk-verificacion.json",
+    "compilacion": "APROBADA",
+    "firma": "Verificada; certificado coincide con versión anterior",
+    "pruebaFisica": "A cargo del estudiante"
+  }
 }

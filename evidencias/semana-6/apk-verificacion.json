@@ -1,0 +1,16 @@
+{
+  "fecha": "2026-11-30",
+  "apk": "AgendaDental-S6-v1.0.2-debug.apk",
+  "versionName": "1.0.2",
+  "versionCode": 3,
+  "sha256": "082cabc8c49ca93512b13cdebbaf51070ba67330dd0210ae6dbfb8a7be16698a",
+  "bytes": 15460073,
+  "compilacion": "APROBADA",
+  "firma": "Verificada; mismo certificado que la versión 1.0.1",
+  "codigoSemana6Empaquetado": true,
+  "apiUrl": "http://192.168.1.87:3000",
+  "allowMixedContent": true,
+  "androidMinimo": "7.0 (API 24)",
+  "pruebaFisica": "A cargo del usuario",
+  "baseServidorPrueba": "api-pruebas-s6.json, inicialmente vacía; base habitual no expuesta"
+}

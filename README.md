@@ -26,8 +26,9 @@ mantienen el flujo de confirmación remota y posterior actualización de SQLite.
 Referencias oficiales: [peticiones HTTP de Angular](https://angular.dev/guide/http/making-requests)
 y [takeUntilDestroyed](https://angular.dev/api/core/rxjs-interop/takeUntilDestroyed).
 Las capturas web de Semana 6 no acreditan pruebas de cámara o ubicación en
-Android. El APK de Semana 5 no contiene los cambios de esta rama y deberá
-actualizarse antes de la evaluación física de la versión final.
+Android. El APK de prueba de Semana 6 usa la versión 1.0.2 (código 3), incorpora
+estos cambios y conserva el certificado de la versión anterior. Su compilación,
+firma y contenido se documentan en la [verificación del APK](evidencias/semana-6/apk-verificacion.json).
 
 La [presentación de Semana 6](entregas/semana-6/AgendaDental_Semana_6_Felipe_Santibanez.pptx)
 utiliza la plantilla DUOC y contiene doce diapositivas. Los resultados y las
