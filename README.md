@@ -538,8 +538,8 @@ Se descartan actualizaciones tardías y se evita duplicar el seguimiento.
 
 La Demo Key se obtiene con una cuenta personal en el formulario oficial de
 Google, sin tarjeta ni facturación. Está limitada a funciones de prototipado y
-cuotas diarias. La visualización real sigue pendiente de emitir y configurar
-esa clave. La modalidad JavaScript dentro de WebView Android requiere prueba
+cuotas diarias. La Demo Key ya está emitida y configurada localmente. La
+visualización real y la modalidad JavaScript dentro de WebView Android requieren prueba
 real; no se presenta como validación del SDK nativo.
 
 La [guía de configuración](config/CONFIGURAR_GOOGLE_MAPS.txt) explica el proceso.
@@ -576,7 +576,7 @@ Las pruebas del mapa verifican el modo demo, los marcadores y su ciclo de vida. 
 sincroniza los cuatro plugins nativos. La generación actual del APK está
 pendiente: Java y Gradle terminaron por falta de memoria durante la compilación
 Android. El APK que pudiera existir de una versión anterior no valida estos
-cambios. También quedan pendientes la clave de Google Maps y las pruebas físicas.
+cambios. La Demo Key ya está configurada localmente; quedan pendientes las pruebas físicas.
 
 ## Evidencias
 

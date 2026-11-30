@@ -77,7 +77,7 @@ No conviertas el proyecto a facturación de pago para realizar esta prueba.
 
 Comprueba que aparezcan el mapa, el marcador y las coordenadas debajo. Al salir
 de Mi ubicación se debe detener el seguimiento.
-La visualización real sigue pendiente hasta emitir y configurar una clave.
+La Demo Key ya fue emitida y configurada en el archivo local de este equipo. No se incluye su valor en esta guía. La visualización real sigue pendiente de comprobación.
 La prueba dentro de WebView Android y la generación del APK también deben
 completarse: la compilación nativa anterior falló por falta de memoria.
 
