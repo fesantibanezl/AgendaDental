@@ -40,4 +40,12 @@ describe('mapa JavaScript para Demo Key', () => {
     await expect(servicio.crear({...opciones(), apiKey: ''})).rejects.toThrow('Falta');
     expect(cargador.importLibrary).not.toHaveBeenCalled();
   });
+  it('permite reintentar una carga fallida sin volver a configurar el cargador', async () => {
+    cargador.importLibrary.mockRejectedValueOnce(new Error('Sin conexión'));
+    await expect(servicio.crear(opciones())).rejects.toThrow('Sin conexión');
+    const mapa = await servicio.crear(opciones());
+    expect(cargador.setOptions).toHaveBeenCalledOnce();
+    expect(cargador.importLibrary).toHaveBeenCalledTimes(4);
+    await mapa.destroy();
+  });
 });

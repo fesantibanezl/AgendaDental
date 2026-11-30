@@ -1,0 +1,85 @@
+{
+  "fechaUTC": "2026-11-30T18:23:32.146171+00:00",
+  "rama": "semana-5",
+  "estado": "Compilación y pruebas automatizadas aprobadas; validación física pendiente",
+  "pruebas": {
+    "AgendaDental": {
+      "archivos": 22,
+      "aprobadas": 161
+    },
+    "PublicacionesApi": {
+      "archivos": 2,
+      "aprobadas": 10
+    }
+  },
+  "apiLocal": {
+    "resultado": "APROBADO",
+    "evidencia": "persistencia-api.json",
+    "procesosDistintos": 4,
+    "baseOriginal": {
+      "users": [],
+      "posts": []
+    }
+  },
+  "jsonPlaceholder": {
+    "conexionHTTP": "APROBADA",
+    "metodos": [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE"
+    ],
+    "escrituras": "Simuladas; se comprobó que una nueva consulta conserva el registro original"
+  },
+  "compilacion": {
+    "AgendaDental": "Web producción, Capacitor sync y Gradle assembleDebug aprobados",
+    "PublicacionesApi": "Web producción, Capacitor sync y Gradle assembleDebug aprobados"
+  },
+  "apk": [
+    {
+      "archivo": "AgendaDental-S5-debug.apk",
+      "bytes": 15900721,
+      "sha256": "7144428c8df9feb6087b756d377da9337fc16457f976696b47fb3d66401701be",
+      "firmaAPK": "Verificada con apksigner; esquema v2"
+    },
+    {
+      "archivo": "Publicaciones-S5-debug.apk",
+      "bytes": 4601806,
+      "sha256": "be1c4df4e365c0e6b992a8595572c7b2ad2a9e5408994769f5b604893b3a4dda",
+      "firmaAPK": "Verificada con apksigner; esquema v2"
+    }
+  ],
+  "conexionTelefono": {
+    "tipo": "Wi-Fi",
+    "apiUrl": "http://192.168.1.87:3000",
+    "servidorLANIniciadoPorAgente": false,
+    "firewallModificado": false
+  },
+  "coberturaCriterios": [
+    {
+      "area": "Conexión a API",
+      "evidencia": "HttpClient, gestión de errores y pruebas HTTP reales de ambas API"
+    },
+    {
+      "area": "Consultas asíncronas y persistencia",
+      "evidencia": "Observables, operaciones HTTP y persistencia JSON entre cuatro procesos; pruebas de copia SQLite"
+    },
+    {
+      "area": "Plugins",
+      "evidencia": "Cámara, ubicación y mapas integrados; pruebas unitarias y compilación nativa aprobadas",
+      "pendiente": "Captura, permisos, coordenadas y mapa en teléfono real"
+    },
+    {
+      "area": "Rendimiento",
+      "evidencia": "Pruebas de cancelación del seguimiento y liberación del mapa al salir; prevención de solicitudes duplicadas",
+      "pendiente": "Observación del comportamiento en dispositivo real"
+    }
+  ],
+  "limitaciones": [
+    "El usuario realizará la instalación y la revisión física en su Redmi 13C 5G.",
+    "El mapa usa Google Maps JavaScript con Demo Key, no una clave autorizada para el SDK nativo.",
+    "La dirección IP de la API corresponde al computador al compilar; si cambia, hay que recompilar.",
+    "No se atribuye persistencia real a JSONPlaceholder."
+  ]
+}

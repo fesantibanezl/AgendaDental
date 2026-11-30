@@ -10,7 +10,7 @@
     "test": "ng test",
     "lint": "ng lint",
     "lab": "ionic-lab http://127.0.0.1:8101 --host=127.0.0.1 --port=8201 --project-type=angular --app-name=AgendaDental --app-version=0.0.1",
-    "api": "json-server --watch api/db.json --host 0.0.0.0 --port 3000",
+    "api": "json-server --watch api/db.json --host 127.0.0.1 --port 3000",
     "api:verificar": "node scripts/verificar-api.cjs",
     "prebuild": "node scripts/configurar-mapas.cjs",
     "prestart": "node scripts/configurar-mapas.cjs",

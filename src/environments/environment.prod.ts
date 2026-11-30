@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  // El emulador Android accede al equipo anfitrión mediante esta dirección.
-  apiUrl: 'http://10.0.2.2:3000',
+  // Prueba por Wi-Fi: teléfono y servidor deben estar en la misma red local.
+  apiUrl: 'http://192.168.1.87:3000',
 };

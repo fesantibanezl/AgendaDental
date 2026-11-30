@@ -57,7 +57,12 @@ La prueba de conexión ejecuta GET, POST, PUT, PATCH y DELETE contra el servicio
 y confirma mediante una nueva consulta que el registro original permanece.
 
 La compilación web queda en www. La configuración de Capacitor identifica la
-aplicación como cl.duoc.publicaciones. La generación y prueba del APK se realiza
-en la etapa de preparación de la entrega.
+aplicación como cl.duoc.publicaciones. La plataforma Android se incluye en el
+proyecto. Después de compilar, ejecuta `npx.cmd cap sync android` y
+`android/gradlew.bat -p android assembleDebug` con JDK 21 y Android SDK 36.
+El APK queda en android/app/build/outputs/apk/debug/app-debug.apk.
+Se generó el APK de depuración y se verificó su firma; las 10 pruebas unitarias
+y la conexión HTTP aprobaron. La instalación y la revisión visual en el teléfono
+quedan pendientes. Esta app solo necesita Internet y no utiliza la API local.
 
 Fuente: [documentación oficial de JSONPlaceholder](https://jsonplaceholder.typicode.com/).

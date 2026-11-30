@@ -14,10 +14,13 @@ export class MapaWebService {
   async crear(opciones: OpcionesMapa): Promise<MapaActivo> {
     if (!opciones.apiKey.trim()) throw new Error('Falta configurar la Maps Demo Key.');
     if (this.clave && this.clave !== opciones.apiKey) throw new Error('Reinicia la aplicación después de cambiar la clave.');
-    if (!this.bibliotecas) {
+    if (!this.clave) {
       this.clave = opciones.apiKey;
       this.cargador.setOptions({ key: opciones.apiKey, v: 'weekly', language: 'es' });
-      this.bibliotecas = Promise.all([this.cargador.importLibrary('maps'), this.cargador.importLibrary('marker')]);
+    }
+    if (!this.bibliotecas) {
+      this.bibliotecas = Promise.all([this.cargador.importLibrary('maps'), this.cargador.importLibrary('marker')])
+        .catch(error => { this.bibliotecas = undefined; throw error; });
     }
     const [maps, marker] = await this.bibliotecas;
     const contenedor = document.createElement('div');

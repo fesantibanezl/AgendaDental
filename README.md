@@ -237,9 +237,6 @@ El esquema conserva los IDs y UUID existentes, los datos personales del paciente
 y los verificadores de contraseña. Los índices impiden sesiones activas múltiples,
 RUT repetidos y reservas confirmadas que incumplan las reglas de la agenda.
 
-- [Diseño de almacenamiento](evidencias/semana-4/):
-  diccionario de datos, responsabilidades de DBTask, sesión, errores,
-  migración y diferencias entre navegador y Android.
 - [Profesionales](src/assets/db/profesionales.sql),
   [resto del esquema](src/assets/db/esquema-v1.sql) y
   [catálogo inicial](src/assets/db/semillas-v1.sql): archivos SQL que ejecuta DBTask
@@ -247,8 +244,8 @@ RUT repetidos y reservas confirmadas que incumplan las reglas de la agenda.
 - [Verificación reproducible](scripts/verificar_esquema.py): comprueba las
   restricciones con SQLite en memoria, sin modificar los datos de la app.
 
-La persistencia utiliza este esquema y sus restricciones. El diseño
-completo conserva el contexto de las decisiones iniciales.
+La persistencia utiliza este esquema y sus restricciones. DBTask coordina
+la preparación, las migraciones y las consultas en Android y navegador.
 
 ## Persistencia de datos
 
@@ -475,11 +472,16 @@ servidor de perfiles reales. CORS se configura en el servidor.
 
 - Desarrollo web: `http://localhost:3000`, en
   [environment.ts](src/environments/environment.ts).
-- Emulador estándar de Android Studio: `http://10.0.2.2:3000`, en
-  [environment.prod.ts](src/environments/environment.prod.ts).
-- Teléfono físico: reemplaza `apiUrl` por la IP LAN del equipo servidor y
-  conecta ambos dispositivos a la misma red. Si es necesario, autoriza el
-  puerto 3000 en el firewall de la red de pruebas.
+- APK de prueba en teléfono: `http://192.168.1.87:3000`, en
+  [environment.prod.ts](src/environments/environment.prod.ts). Es la dirección
+  Wi-Fi del computador al preparar esta entrega. Conecta ambos equipos a la
+  misma red e inicia el servidor con
+  `npx.cmd json-server --watch api/db.json --host 192.168.1.87 --port 3000`.
+  Por defecto, `npm.cmd run api` solo escucha en el propio computador.
+  Si la IP cambia, actualiza `apiUrl` y recompila el APK. No se necesita
+  depuración USB para instalar y probar esta versión.
+- Emulador Android Studio: cambia `apiUrl` a `http://10.0.2.2:3000`, o utiliza
+  `http://localhost:3000` junto con `adb reverse tcp:3000 tcp:3000`.
 
 El manifest de depuración permite HTTP para la API local. Tras cambiar la
 dirección, recompila con `npm.cmd run build` y sincroniza con
@@ -572,13 +574,16 @@ Fuentes: [Google Maps](https://capacitorjs.com/docs/apis/google-maps),
 [Geolocation](https://capacitorjs.com/docs/apis/geolocation) y
 [Camera](https://capacitorjs.com/docs/apis/camera).
 
-Las pruebas del mapa verifican el modo demo, los marcadores y su ciclo de vida. Capacitor
-sincroniza los cuatro plugins nativos. La generación actual del APK está
-pendiente: Java y Gradle terminaron por falta de memoria durante la compilación
-Android. El APK que pudiera existir de una versión anterior no valida estos
-cambios. La Demo Key ya está configurada localmente; quedan pendientes las pruebas físicas.
+Las pruebas del mapa verifican el modo demo, los marcadores y su ciclo de vida.
+Capacitor sincroniza los cuatro plugins nativos. Se generaron los APK de
+depuración de ambos proyectos y se verificaron sus firmas. AgendaDental cuenta
+con 161 pruebas unitarias aprobadas y PublicacionesApi con 10. La API local
+superó la prueba de persistencia entre reinicios y JSONPlaceholder respondió a
+los cinco métodos HTTP. La Demo Key está configurada; quedan pendientes las
+pruebas físicas de instalación, cámara, ubicación y visualización del mapa.
 
 ## Evidencias
 
-Las evidencias históricas se conservan en [evidencias](evidencias/) y
-en [Semana 4](evidencias/semana-4/).
+La [evidencia de persistencia](evidencias/semana-5/persistencia-api.json) registra
+la comprobación HTTP de la API local. Los resultados consolidados y las
+limitaciones se documentan en [verificación de Semana 5](evidencias/semana-5/verificacion-final.json).
