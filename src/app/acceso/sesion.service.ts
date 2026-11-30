@@ -48,9 +48,15 @@ export class SesionService {
     return true;
   }
   async actualizarPerfil(datos: DatosPersonales): Promise<boolean> {
+    const combinados = await this.prepararPerfil(datos);
+    if (!combinados) return false;
+    if (await this.db.guardarPerfil(combinados) === 'rut-duplicado') throw new RutDuplicadoError();
+    return true;
+  }
+  async prepararPerfil(datos: DatosPersonales): Promise<PerfilPaciente | null> {
     await this.inicializar();
     const anterior = this.perfil();
-    if (!anterior) return false;
+    if (!anterior) return null;
     const completo = !!(anterior.rut && anterior.telefono && anterior.fechaNacimiento);
     const combinados: PerfilPaciente = {
       ...anterior, nombre: datos.nombre, apellido: datos.apellido, correo: datos.correo,
@@ -58,9 +64,10 @@ export class SesionService {
       telefono: datos.telefono === undefined ? anterior.telefono : datos.telefono,
       fechaNacimiento: datos.fechaNacimiento === undefined ? anterior.fechaNacimiento : datos.fechaNacimiento,
     };
-    if (errorDatosPersonales(combinados, completo)) return false;
-    if (await this.db.guardarPerfil(normalizarDatosPersonales(combinados)) === 'rut-duplicado') throw new RutDuplicadoError();
-    return true;
+    if (errorDatosPersonales(combinados, completo)) return null;
+    const normalizados = normalizarDatosPersonales(combinados);
+    await this.db.validarPerfil(normalizados);
+    return normalizados;
   }
   async salir(): Promise<void> {
     const usuario = this.perfil()?.usuario ?? this.cierrePendiente;

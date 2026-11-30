@@ -2,21 +2,12 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
 import { HomePage } from './home.page';
-import { MisDatosComponent } from '../components/mis-datos/mis-datos.component';
-import { requiereSesion } from '../acceso/requiere-sesion';
 
 const routes: Routes = [
-  {
-    path: '',
-    component: HomePage,
-    canActivateChild: [requiereSesion],
-    children: [
-      { path: '', redirectTo: 'mis-datos', pathMatch: 'full' },
-      { path: 'mis-datos', component: MisDatosComponent },
-      { path: 'experiencia-laboral', redirectTo: '/profesionales', pathMatch: 'full' },
-      { path: 'certificaciones', redirectTo: '/profesionales', pathMatch: 'full' },
-    ],
-  }
+  { path: '', component: HomePage, pathMatch: 'full' },
+  { path: 'mis-datos', redirectTo: '/perfil', pathMatch: 'full' },
+  { path: 'experiencia-laboral', redirectTo: '/profesionales', pathMatch: 'full' },
+  { path: 'certificaciones', redirectTo: '/profesionales', pathMatch: 'full' },
 ];
 
 @NgModule({

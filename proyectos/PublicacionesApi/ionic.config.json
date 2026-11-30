@@ -1,0 +1,7 @@
+{
+  "name": "PublicacionesApi",
+  "type": "angular",
+  "integrations": {
+    "capacitor": {}
+  }
+}

@@ -45,7 +45,10 @@
               "src/theme/variables.scss"
             ],
             "scripts": [],
-            "allowedCommonJsDependencies": ["sql.js", "localforage"]
+            "allowedCommonJsDependencies": [
+              "sql.js",
+              "localforage"
+            ]
           },
           "configurations": {
             "production": {
@@ -113,7 +116,10 @@
             "setupFiles": [
               "src/test-setup.ts"
             ],
-            "runnerConfig": "vitest.config.ts"
+            "runnerConfig": "vitest.config.ts",
+            "include": [
+              "src/**/*.spec.ts"
+            ]
           },
           "configurations": {
             "ci": {

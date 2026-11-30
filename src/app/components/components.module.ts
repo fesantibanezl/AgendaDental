@@ -8,6 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatChipsModule } from '@angular/material/chips';
 import { MisDatosComponent } from './mis-datos/mis-datos.component';
+import { FotoPerfilComponent } from './foto-perfil/foto-perfil.component';
 import { ExperienciaLaboralComponent } from './experiencia-laboral/experiencia-laboral.component';
 import { CertificacionesComponent } from './certificaciones/certificaciones.component';
 import { TarjetaCitaComponent } from './tarjeta-cita/tarjeta-cita.component';
@@ -27,9 +28,9 @@ import { NombreValidatorDirective, RutValidatorDirective, TelefonoValidatorDirec
       switchToMonthViewLabel: 'Elegir día', switchToMultiYearViewLabel: 'Elegir año y mes',
     }) },
   ],
-  declarations: [MisDatosComponent, ExperienciaLaboralComponent, CertificacionesComponent, TarjetaCitaComponent, InsigniaEstadoComponent,
+  declarations: [MisDatosComponent, FotoPerfilComponent, ExperienciaLaboralComponent, CertificacionesComponent, TarjetaCitaComponent, InsigniaEstadoComponent,
     NombreValidatorDirective, RutValidatorDirective, TelefonoValidatorDirective],
-  exports: [MisDatosComponent, ExperienciaLaboralComponent, CertificacionesComponent, TarjetaCitaComponent, InsigniaEstadoComponent,
+  exports: [MisDatosComponent, FotoPerfilComponent, ExperienciaLaboralComponent, CertificacionesComponent, TarjetaCitaComponent, InsigniaEstadoComponent,
     NombreValidatorDirective, RutValidatorDirective, TelefonoValidatorDirective, MatDatepickerModule, MatFormFieldModule, MatInputModule],
 })
 export class ComponentsModule {}

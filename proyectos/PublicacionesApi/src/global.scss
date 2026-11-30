@@ -1,0 +1,18 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/padding.css";
+:root { --ion-color-primary: #075e57; --ion-color-primary-rgb: 7,94,87; --ion-color-primary-contrast: #fff; --ion-color-primary-shade: #06534d; --ion-color-primary-tint: #206e68; --ion-font-family: Arial, sans-serif; }
+ion-content { --background: #f3f7f6; }
+main { max-width: 58rem; margin: auto; padding: 1rem; }
+h1 { font-size: 1.8rem; margin-bottom: .5rem; }
+p { line-height: 1.5; }
+form { display: grid; gap: 1rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.error { color: #9c2020; }
+.nota { color: #425c57; }
+.publicaciones { display: grid; gap: .5rem; }
+ion-card { margin: 1rem 0; }
+.respuesta { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media(min-width: 52rem) { .publicaciones { grid-template-columns: 1fr 1fr; gap: 1rem; } }

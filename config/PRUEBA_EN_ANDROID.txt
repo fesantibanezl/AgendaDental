@@ -1,0 +1,83 @@
+PRUEBA MANUAL EN ANDROID — SEMANA 5
+
+Archivos
+AgendaDental-S5-debug.apk: aplicación de la clínica dental, versión 1.0.1.
+Esta actualización habilita el acceso a la API HTTP desde la vista de Android.
+Publicaciones-S5-debug.apk: proyecto independiente de JSONPlaceholder.
+Son APK de depuración para evaluación. No necesitan depuración USB para
+instalarse manualmente. Requieren Android 7.0 o posterior y una WebView actual.
+
+Instalación
+Copia los APK al teléfono mediante USB en modo transferencia de archivos,
+una nube personal u otro medio de tu preferencia. Abre cada APK desde el
+administrador de archivos e instala. Si Android pide autorización para instalar
+desde ese administrador, decide y concede ese permiso en el propio teléfono.
+No desinstales una versión anterior si quieres conservar los datos locales;
+intenta actualizarla. Una firma distinta puede impedir la actualización.
+
+AgendaDental y acceso
+Abre AgendaDental. Cuenta ficticia de paciente:
+Usuario: Dental07
+Contraseña: Turno2026!
+La cuenta se crea en su primer ingreso correcto. Si ya existía con otra
+contraseña en el teléfono, se conserva la contraseña registrada.
+Inicio debe mostrar el saludo, las citas y los accesos. El formulario de datos
+personales solo debe aparecer en Mi perfil.
+
+Conexión con la API por Wi-Fi
+Este APK utiliza http://192.168.1.87:3000, dirección del computador al compilar.
+Conecta el teléfono y el computador a la misma red Wi-Fi. La red debe permitir
+la comunicación entre ambos equipos. En PowerShell, desde AgendaDental:
+
+cd 'C:\Users\slfel\Documents\ChatGPT\desarrollo de aplicaciones\AgendaDental'
+npx.cmd json-server --watch api/db.json --host 192.168.1.87 --port 3000
+
+Mantén esa terminal abierta mientras pruebas la API. Este comando escucha
+únicamente en la dirección Wi-Fi indicada. No se ha iniciado automáticamente
+ese servidor ni se ha modificado el firewall. Si Windows bloquea la conexión,
+revisa el permiso de Node.js para la red privada de pruebas.
+Antes de probar la app, abre http://192.168.1.87:3000/users en el navegador del
+teléfono: debe responder JSON. Una lista vacía inicial es normal.
+Si no responde, comprueba servidor, Wi-Fi, aislamiento de clientes y firewall.
+Si el computador cambió de IP, este APK necesita recompilarse actualizando
+src/environments/environment.prod.ts. Desconectar el cable USB no afecta la API.
+El comando npm.cmd run api sin opciones solo atiende al propio computador.
+
+Mi perfil y persistencia
+Usa datos ficticios. Cambia un dato del perfil y guarda. Comprueba que la app
+informe el resultado de la API; luego sal de la página y vuelve a abrirla.
+Comprueba que el registro aparezca en la respuesta /users del servidor.
+Cierra la app completamente y vuelve a entrar para revisar los datos guardados.
+El servidor conserva los perfiles en api/db.json, incluso al reiniciarlo.
+Sin servidor accesible, la copia local permite conservar datos, pero no prueba
+la conexión HTTP ni la persistencia remota.
+
+Cámara
+En Mi perfil pulsa Tomar foto. Responde personalmente a los permisos que
+Android solicite, fotografía un objeto y confirma la captura. Revisa la
+miniatura. Cierra y vuelve a abrir la app para comprobar que siga disponible.
+La foto pertenece a la cuenta activa y no se envía al servidor de perfiles.
+
+Mapa y ubicación
+Activa la ubicación del teléfono y la conexión a Internet. Desde Inicio abre
+Mi ubicación y responde a la solicitud de permiso de Android. Comprueba que
+aparezcan mapa, marcador y coordenadas. Vuelve a Inicio y abre nuevamente la
+página para comprobar que el seguimiento pueda reiniciarse.
+El mapa usa Google Maps JavaScript y una Demo Key de prototipado. Sus cuotas
+diarias pueden limitar la visualización. La clave no autoriza el SDK nativo.
+La prueba automatizada del ciclo de vida no sustituye esta revisión física.
+
+Publicaciones
+Abre Publicaciones con Internet. Consulta la lista y una publicación por ID.
+Prueba crear, reemplazar, cambiar título y eliminar. La interfaz muestra la
+respuesta simulada de JSONPlaceholder. Las escrituras no modifican el servidor
+real y no deben interpretarse como datos persistentes. No necesita la API local
+de AgendaDental ni las cuentas de paciente.
+
+Estado de verificación
+Ambos proyectos tienen APK compilado y firma verificada. Aprobaron 161 pruebas
+unitarias de AgendaDental y 10 de Publicaciones, además de las comprobaciones
+HTTP de ambas API. El usuario confirmó la instalación y la captura de fotos
+en su Redmi 13C 5G. También confirmó que el servidor responde desde el navegador
+del teléfono. Quedan pendientes el guardado por API con la actualización 1.0.1,
+la recuperación de la foto al reabrir y las pruebas de ubicación y mapa.

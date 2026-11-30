@@ -1,0 +1,87 @@
+MAPS DEMO KEY PARA AGENDA DENTAL
+
+Opción elegida
+La aplicación está preparada para usar Maps Demo Key mediante Maps JavaScript
+API, sin registrar facturación ni hacer un prepago. La clave debe emitirla
+Google para tu cuenta; el proyecto no incluye una clave ficticia ni compartida.
+
+Obtener la clave
+Abre este enlace oficial:
+https://console.cloud.google.com/google/maps-hosted/tos?ref=https%3A%2F%2Fdevelopers.google.com%2Fmaps%2F
+
+También puedes entrar desde:
+https://developers.google.com/maps/demo-key
+y pulsar Get a Demo Key.
+
+Usa una cuenta personal de Google, por ejemplo Gmail.
+Según Google, las cuentas de Google Workspace no son aptas. Si aparece la
+cuenta institucional de DUOC, utiliza Cambiar de cuenta para elegir tu cuenta
+personal.
+
+Selecciona Chile, lee las condiciones de Maps Demo Project y decide si las
+aceptas. La suscripción a correos comerciales es opcional y no es necesaria.
+Después de aceptar las condiciones, Google muestra la clave.
+Este proceso de Demo Key no solicita una tarjeta ni un prepago.
+Si llegas a la pantalla de facturación de Google Cloud, vuelve al enlace de
+Demo Key: esa pantalla corresponde al flujo de clave estándar.
+
+Guardar la clave localmente
+La carpeta del proyecto es:
+C:\Users\slfel\Documents\ChatGPT\desarrollo de aplicaciones\AgendaDental
+
+El archivo local preparado es:
+config\google-maps.local.json
+
+Ábrelo con un editor e introduce la clave únicamente en demoApiKey:
+
+{
+  "mode": "demo",
+  "demoApiKey": "PEGA_AQUI_LA_CLAVE_EMITIDA_POR_GOOGLE",
+  "webApiKey": "",
+  "androidApiKey": ""
+}
+
+No incluyas la clave en el archivo de ejemplo ni en el README.
+google-maps.local.json está excluido de Git. El script genera la configuración
+sin imprimir la clave en la consola.
+
+Aplicar la configuración
+Desde PowerShell, en la carpeta AgendaDental:
+
+npm.cmd run mapas:configurar
+npm.cmd run build
+npx.cmd cap sync android
+
+Para probar en navegador:
+npm.cmd start
+Abre http://localhost:4200/, inicia sesión y entra a Mi ubicación.
+Autoriza la ubicación si el navegador lo solicita.
+
+Para Android, después de compilar y sincronizar:
+npx.cmd cap open android
+
+Qué utiliza esta modalidad
+El modo demo carga Google Maps JavaScript API y marcadores avanzados dentro de
+la vista de la aplicación. La ubicación sigue utilizando el plugin Geolocation
+de Capacitor y el observador se elimina al abandonar la página.
+
+No se coloca la Demo Key en la clave del SDK nativo de Android. La documentación
+de Demo Key enumera la API JavaScript entre las funciones admitidas y no permite
+suponer que autoriza el SDK nativo. El proyecto mantiene el plugin nativo
+instalado como alternativa, pero el modo seleccionado es demo.
+
+Límites y comprobación
+Google limita el uso diario de Demo Key; al alcanzar la cuota se pausa el
+servicio hasta el siguiente día. Esta clave se ofrece para prototipos.
+No conviertas el proyecto a facturación de pago para realizar esta prueba.
+
+Comprueba que aparezcan el mapa, el marcador y las coordenadas debajo. Al salir
+de Mi ubicación se debe detener el seguimiento.
+La Demo Key ya fue emitida y configurada en el archivo local de este equipo. No se incluye su valor en esta guía. La visualización real sigue pendiente de comprobación.
+El APK de Android ya se generó y su firma fue verificada. Quedan pendientes
+la visualización dentro de WebView Android y las pruebas físicas del teléfono.
+
+Fuentes oficiales
+https://developers.google.com/maps/demo-key
+https://mapsplatform.google.com/maps-demo-key/
+https://developers.google.com/maps/documentation/javascript/load-maps-js-api

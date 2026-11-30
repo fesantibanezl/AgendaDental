@@ -1,0 +1,20 @@
+<ion-header><ion-toolbar><ion-title>Mi ubicación</ion-title><ion-buttons slot="end"><ion-button routerLink="/home" routerDirection="back">Inicio</ion-button></ion-buttons></ion-toolbar></ion-header>
+<ion-content>
+  <main class="agenda-screen">
+    <section class="panel"><h1>Mi ubicación</h1><p>Consulta tu posición actual en el mapa. El seguimiento se detiene al salir de esta página.</p>
+      @if (cargando()) { <p role="status">Obteniendo tu ubicación…</p> }
+      @if (error()) { <p class="agenda-form-error" role="alert">{{ error() }}</p> }
+      @if (avisoMapa()) { <p role="status">{{ avisoMapa() }}</p> }
+    </section>
+    <capacitor-google-map #mapa aria-label="Mapa de tu ubicación actual"></capacitor-google-map>
+    <section class="panel" aria-label="Coordenadas actuales">
+      @if (posicion(); as actual) {
+        <h2>Ubicación actual</h2>
+        <p>Latitud: {{ actual.coords.latitude | number:'1.6-6' }}<br>Longitud: {{ actual.coords.longitude | number:'1.6-6' }}</p>
+        <p>Precisión aproximada: {{ actual.coords.accuracy | number:'1.0-0' }} metros.<br>Última actualización: {{ actual.timestamp | date:'HH:mm:ss' }}</p>
+        <p>{{ siguiendo() ? 'Ubicación en actualización.' : 'Seguimiento detenido.' }}</p>
+      }
+      <ion-button (click)="reintentar()" [disabled]="cargando()">Actualizar ubicación</ion-button>
+    </section>
+  </main>
+</ion-content>

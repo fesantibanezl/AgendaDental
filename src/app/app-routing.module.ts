@@ -42,8 +42,18 @@ const routes: Routes = [
     loadChildren: () => import('./perfil/perfil.module').then(m => m.PerfilPageModule),
   },
   {
+    path: 'usuarios-api',
+    redirectTo: '/perfil',
+    pathMatch: 'full',
+  },
+  {
     path: 'no-encontrada',
     loadChildren: () => import('./no-encontrada/no-encontrada.module').then(m => m.NoEncontradaPageModule),
+  },
+  {
+    path: 'mapa',
+    canActivate: [requiereSesion],
+    loadChildren: () => import('./mapa/mapa.module').then(m => m.MapaPageModule),
   },
   { path: '**', redirectTo: 'no-encontrada' },
 ];
