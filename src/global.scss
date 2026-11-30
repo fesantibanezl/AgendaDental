@@ -32,6 +32,9 @@
   @include mat.theme-overrides((primary: #08756c, on-primary: #fff, primary-container: #d3ede7, on-primary-container: #073e39));
 }
 
+html.mapa-nativo, html.mapa-nativo body, html.mapa-nativo ion-app,
+html.mapa-nativo ion-router-outlet { background: transparent !important; }
+
 ion-content {
   --background: var(--agenda-background);
 }

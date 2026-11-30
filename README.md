@@ -33,6 +33,7 @@ http://127.0.0.1:8201/.
 | `/mis-citas` | Lista de citas del paciente; detalle y cancelación en un modal. |
 | `/reservar-cita` | Selección de prestación, profesional, fecha y hora, y guardado de la cita. |
 | `/perfil` | Edición de los datos personales y de contacto de la cuenta activa. |
+| `/mapa` | Mapa con marcador de posición, coordenadas actualizadas y seguimiento solo mientras la página está abierta. |
 | `/usuarios-api` | Enlace anterior: redirige a Mi perfil. |
 | `/no-encontrada` | Página 404 pública con regreso a Inicio. |
 
@@ -51,6 +52,7 @@ Login -> Inicio
   |        |-> Profesionales y certificaciones -> ficha y antecedentes del dentista
   |        |                                  -> Reservar cita con selección previa
   |        |-> Mi perfil -> Inicio
+  |        |-> Mi ubicación -> mapa y coordenadas actuales
   |        -> Cerrar sesión -> Login
   -> Registro -> sesión activa -> Inicio
 ```
@@ -519,6 +521,61 @@ Para ejecutarlo desde su carpeta, utiliza `npm.cmd ci` y `npm.cmd start`.
 Abre http://127.0.0.1:8102/. El README del proyecto explica las pruebas y la
 compilación. La validación de AgendaDental se limita a su carpeta `src` para
 mantener independientes las suites de ambos proyectos.
+
+## Mapa y ubicación
+
+Mi ubicación se abre desde Inicio y requiere sesión. Utiliza los plugins
+oficiales `@capacitor/google-maps` y `@capacitor/geolocation`, compatibles con
+Capacitor 8. Consulta la posición actual, crea el mapa centrado en ella y añade
+un marcador. Debajo muestra latitud, longitud, precisión y hora de actualización.
+No se asigna una dirección ni una posición ficticia a la clínica.
+
+El seguimiento se inicia al entrar y se elimina con clearWatch al salir o
+destruir la página. Se descartan callbacks tardíos, se evita duplicar el
+observador y se destruye el mapa nativo. Android solicita permisos de ubicación
+precisa o aproximada; no se solicita ubicación en segundo plano. Las capas del
+WebView se vuelven transparentes solo durante la visualización del mapa nativo.
+
+La visualización de Google Maps está pendiente de claves válidas. La aplicación
+informa cuando el mapa no está disponible y permite consultar las coordenadas.
+La [guía de configuración](config/CONFIGURAR_GOOGLE_MAPS.txt) explica la creación
+de claves Android y web, sus restricciones y cómo aplicarlas. No se incluye
+ninguna clave real en Git.
+
+Copia `config/google-maps.example.json` a `config/google-maps.local.json` y
+completa las claves. `npm.cmd run mapas:configurar` genera la configuración
+local; los comandos build y start también ejecutan ese script. Android obtiene
+su clave mediante un placeholder del manifest y android/local.properties.
+Este proyecto Capacitor no utiliza el config.xml de Cordova.
+
+## Cámara y foto de perfil
+
+Mi perfil incorpora Tomar foto mediante `@capacitor/camera`. La captura nativa
+utiliza takePhoto, con calidad 75, tamaño objetivo de 640 por 640 y corrección
+de orientación. La miniatura se muestra en la página y se conserva por usuario
+en Ionic Storage; no se envía a la API ni se guarda automáticamente en galería.
+
+Se manejan cancelación, permisos denegados, datos inválidos y capturas simultáneas.
+Si cambia la cuenta durante la captura, la imagen no se asigna a la nueva cuenta.
+Al cerrar sesión se oculta la imagen en memoria. `@capacitor/app` recupera el
+resultado si Android termina la aplicación mientras la actividad de cámara
+está abierta. En navegador, el plugin puede utilizar el selector de imagen
+como alternativa; eso no sustituye la prueba de captura nativa en Android.
+
+No se añaden permisos de almacenamiento: la configuración no utiliza
+saveToGallery. El plugin delega la captura Android a la aplicación de cámara
+del sistema. La prueba física de cámara y la visualización autorizada del mapa
+deben realizarse en Android antes de la entrega.
+
+Fuentes: [Google Maps](https://capacitorjs.com/docs/apis/google-maps),
+[Geolocation](https://capacitorjs.com/docs/apis/geolocation) y
+[Camera](https://capacitorjs.com/docs/apis/camera).
+
+Las 153 pruebas automatizadas y la compilación web están aprobadas; Capacitor
+sincroniza los cuatro plugins nativos. La generación actual del APK está
+pendiente: Java y Gradle terminaron por falta de memoria durante la compilación
+Android. El APK que pudiera existir de una versión anterior no valida estos
+cambios. También quedan pendientes la clave de Google Maps y las pruebas físicas.
 
 ## Evidencias
 

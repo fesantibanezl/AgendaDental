@@ -71,3 +71,6 @@ Thumbs.db
 
 # Configuración local del CLI para desarrollo
 /.ionic-local/
+/config/google-maps.local.json
+/src/assets/config/google-maps.json
+/android/.kotlin/

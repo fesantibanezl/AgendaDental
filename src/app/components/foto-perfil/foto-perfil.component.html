@@ -1,0 +1,11 @@
+<ion-card>
+  <ion-card-header><ion-card-title>Foto de perfil</ion-card-title></ion-card-header>
+  <ion-card-content [attr.aria-busy]="fotos.ocupado()">
+    @if (fotos.foto(); as foto) { <img [src]="foto" alt="Tu foto de perfil" width="160" height="160"> }
+    @else { <p>Aún no has agregado una foto de perfil.</p> }
+    <p>Tu foto se conserva en este dispositivo.</p>
+    @if (fotos.error()) { <p class="agenda-form-error" role="alert">{{ fotos.error() }}</p> }
+    @if (fotos.mensaje()) { <p role="status">{{ fotos.mensaje() }}</p> }
+    <ion-button (click)="fotos.tomar()" [disabled]="fotos.ocupado()">{{ fotos.ocupado() ? 'Procesando foto…' : 'Tomar foto' }}</ion-button>
+  </ion-card-content>
+</ion-card>

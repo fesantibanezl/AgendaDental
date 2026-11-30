@@ -15,6 +15,7 @@ import { ProfesionalesPage } from './profesionales/profesionales.page';
 import { ReservarCitaPage } from './reservar-cita/reservar-cita.page';
 import { PerfilPage } from './perfil/perfil.page';
 import { PerfilApiService } from './api/perfil-api.service';
+import { FotoPerfilService } from './components/foto-perfil/foto-perfil.service';
 
 describe('navegación clínica', () => {
   const perfil = signal<PerfilPaciente | null>(null);
@@ -29,6 +30,7 @@ describe('navegación clínica', () => {
     await TestBed.configureTestingModule({
       imports: [AppRoutingModule, IonicModule.forRoot({ animated: false })],
       providers: [
+        {provide: FotoPerfilService, useValue: {foto: () => null, ocupado: () => false, error: () => '', mensaje: () => ''}},
         {provide: PerfilApiService, useValue: {consultar: async () => false}},
         {provide: DBTask, useValue: {}},
         {provide: CatalogoService, useValue: {profesionales: () => PROFESIONALES, prestaciones: () => PRESTACIONES}},
@@ -41,7 +43,7 @@ describe('navegación clínica', () => {
 
   afterEach(() => localStorage.removeItem('agendadental.citas.v1'));
 
-  it.each(['/home', '/perfil', '/usuarios-api', '/profesionales', '/home/mis-datos', '/home/experiencia-laboral', '/home/certificaciones'])('envía al login el acceso sin sesión a %s', async ruta => {
+  it.each(['/home', '/perfil', '/mapa', '/usuarios-api', '/profesionales', '/home/mis-datos', '/home/experiencia-laboral', '/home/certificaciones'])('envía al login el acceso sin sesión a %s', async ruta => {
     await harness.navigateByUrl(ruta);
     expect(TestBed.inject(Router).url).toBe('/login');
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Agenda Dental');
