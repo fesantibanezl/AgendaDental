@@ -6,6 +6,36 @@ Aplicaciones Móviles. La Semana 5 continúa la versión de Semana 4 en la rama
 reutilizables y consulta y actualización del perfil mediante una API local. Usa la misma base de dependencias que
 SkeletonAPP: Angular 21.2, Ionic Angular 9 y Angular Material 21.2.
 
+## Semana 6: consulta del perfil y datos locales
+
+La rama `semana-6` continúa esa base. `PerfilApiService.consultar()` expone un
+Observable que inicia la consulta al suscribirse. Mis Datos utiliza `.subscribe()`
+para actualizar el formulario y los mensajes, `finalize` para liberar el estado
+de carga y `takeUntilDestroyed` para cerrar la suscripción al destruirse el
+componente. Mientras hay una consulta pendiente se impiden cargas duplicadas.
+
+Un HTTP 404 de `/users/:id` indica que el perfil todavía no existe en la API:
+se conservan los datos locales y se invita a guardarlos para sincronizarlos.
+Un fallo de conexión muestra un aviso distinto y mantiene la última copia local.
+Una ruta inexistente de la aplicación utiliza su propia página 404.
+
+Las operaciones HTTP son asíncronas. La lectura posterior de datos ya cargados
+en memoria puede ser síncrona; no se utiliza HTTP bloqueante. Las escrituras
+mantienen el flujo de confirmación remota y posterior actualización de SQLite.
+
+Referencias oficiales: [peticiones HTTP de Angular](https://angular.dev/guide/http/making-requests)
+y [takeUntilDestroyed](https://angular.dev/api/core/rxjs-interop/takeUntilDestroyed).
+Las capturas web de Semana 6 no acreditan pruebas de cámara o ubicación en
+Android. El APK de Semana 5 no contiene los cambios de esta rama y deberá
+actualizarse antes de la evaluación física de la versión final.
+
+La [presentación de Semana 6](entregas/semana-6/AgendaDental_Semana_6_Felipe_Santibanez.pptx)
+utiliza la plantilla DUOC y contiene doce diapositivas. Los resultados y las
+capturas de navegador están en [evidencias de Semana 6](evidencias/semana-6/verificacion-final.json).
+La presentación identifica en sus notas el éxito de la prueba física como
+supuesto solicitado por el estudiante. La grabación del video queda a cargo
+del estudiante y no forma parte de esta publicación del repositorio.
+
 ## Ejecutar
 
 Desde la raíz de AgendaDental, en PowerShell:

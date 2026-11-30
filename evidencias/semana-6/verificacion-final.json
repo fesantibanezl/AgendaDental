@@ -1,0 +1,31 @@
+{
+  "fecha": "2026-11-30",
+  "rama": "semana-6",
+  "pruebas": {
+    "archivos": 22,
+    "aprobadas": 165,
+    "fallidas": 0
+  },
+  "compilacionProduccion": "APROBADA",
+  "lint": "APROBADO",
+  "navegador": {
+    "resultado": "APROBADO",
+    "evidencia": "navegador-resultados.json",
+    "capturas": "capturas/",
+    "erroresJavaScript": 0,
+    "datos": "Contexto aislado y JSON Server temporal; base original conservada"
+  },
+  "presentacion": {
+    "archivo": "entregas/semana-6/AgendaDental_Semana_6_Felipe_Santibanez.pptx",
+    "diapositivas": 12,
+    "sha256": "b6e201a0d9b904db3af86a189d43fecea38f57f20c7abccfdbd498c9047cd12a",
+    "revision": "Renderizada y revisada en Microsoft PowerPoint"
+  },
+  "pruebaFisica": "Éxito tratado como supuesto solicitado por el estudiante, identificado en las notas de la presentación; no se atribuyen nuevas mediciones de hardware.",
+  "video": "A cargo del estudiante; no incluido.",
+  "limitaciones": [
+    "No se generó un nuevo APK de Semana 6.",
+    "El APK de Semana 5 no incorpora el ajuste de suscripciones de esta rama.",
+    "JSON Server es un backend de demostración; los guards no sustituyen la autorización de servidor."
+  ]
+}

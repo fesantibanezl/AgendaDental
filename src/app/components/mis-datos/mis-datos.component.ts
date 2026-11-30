@@ -1,4 +1,6 @@
-import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild, effect, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { finalize } from 'rxjs';
 import { NgForm } from '@angular/forms';
 import { AnimationController, type Animation } from '@ionic/angular/lazy';
 import { SesionService } from '../../acceso/sesion.service';
@@ -17,6 +19,7 @@ export class MisDatosComponent implements OnInit, OnDestroy {
   @ViewChild(NgForm) private formulario?: NgForm;
   private readonly sesion = inject(SesionService);
   private readonly remoto = inject(PerfilApiService);
+  private readonly destruccion = inject(DestroyRef);
   private readonly animaciones = inject(AnimationController);
   private animacionCampos?: Animation;
   @ViewChild('campoNombre', { read: ElementRef, static: true }) private campoNombre!: ElementRef<HTMLElement>;
@@ -42,21 +45,25 @@ export class MisDatosComponent implements OnInit, OnDestroy {
   private readonly sincronizacion = effect(() => this.cargarPerfil(this.formulario));
 
   // Carga los datos guardados como borrador cada vez que se abre Perfil.
-  ngOnInit(): void { void this.recargar(); }
+  ngOnInit(): void { this.recargar(); }
 
-  async recargar(): Promise<void> {
+  recargar(): void {
     if (this.cargando() || this.guardando()) return;
     this.cargarPerfil(this.formulario);
     this.mensaje.set('');
     this.error.set('');
     if (!this.perfil()) return;
     this.cargando.set(true);
-    try {
-      await this.remoto.consultar();
-      this.cargarPerfil(this.formulario);
-    } catch {
-      this.error.set('No pudimos actualizar tu perfil desde el servidor. Se muestran los últimos datos guardados en este dispositivo.');
-    } finally { this.cargando.set(false); }
+    this.remoto.consultar().pipe(
+      takeUntilDestroyed(this.destruccion),
+      finalize(() => this.cargando.set(false)),
+    ).subscribe({
+      next: actualizado => {
+        this.cargarPerfil(this.formulario);
+        if (!actualizado) this.mensaje.set('Se muestran tus datos guardados en este dispositivo. Guarda para sincronizarlos.');
+      },
+      error: () => this.error.set('No pudimos actualizar tu perfil desde el servidor. Se muestran los últimos datos guardados en este dispositivo.'),
+    });
   }
 
   // Valida los campos y aplica los cambios del borrador al perfil.

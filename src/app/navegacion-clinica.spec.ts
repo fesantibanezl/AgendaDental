@@ -16,6 +16,7 @@ import { ReservarCitaPage } from './reservar-cita/reservar-cita.page';
 import { PerfilPage } from './perfil/perfil.page';
 import { PerfilApiService } from './api/perfil-api.service';
 import { FotoPerfilService } from './components/foto-perfil/foto-perfil.service';
+import { of } from 'rxjs';
 
 describe('navegación clínica', () => {
   const perfil = signal<PerfilPaciente | null>(null);
@@ -31,7 +32,7 @@ describe('navegación clínica', () => {
       imports: [AppRoutingModule, IonicModule.forRoot({ animated: false })],
       providers: [
         {provide: FotoPerfilService, useValue: {foto: () => null, ocupado: () => false, error: () => '', mensaje: () => ''}},
-        {provide: PerfilApiService, useValue: {consultar: async () => false}},
+        {provide: PerfilApiService, useValue: {consultar: () => of(false)}},
         {provide: DBTask, useValue: {}},
         {provide: CatalogoService, useValue: {profesionales: () => PROFESIONALES, prestaciones: () => PRESTACIONES}},
         {provide: CitasService, useValue: {misCitas: () => [], sincronizar: async () => undefined}},
