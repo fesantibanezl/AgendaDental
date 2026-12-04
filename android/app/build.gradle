@@ -5,14 +5,14 @@ def archivoLocal = rootProject.file('local.properties')
 if (archivoLocal.exists()) archivoLocal.withInputStream { clavesLocales.load(it) }
 
 android {
-    namespace = "io.ionic.starter"
+    namespace = "cl.duoc.agendadental"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "io.ionic.starter"
+        applicationId "cl.duoc.agendadental"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
-        versionName "1.0.2"
+        versionCode 4
+        versionName "1.0.3"
         manifestPlaceholders = [GOOGLE_MAPS_API_KEY: clavesLocales.getProperty('GOOGLE_MAPS_ANDROID_KEY', '')]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

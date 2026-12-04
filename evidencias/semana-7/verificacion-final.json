@@ -1,0 +1,101 @@
+{
+  "fechaUTC": "2026-12-04T01:59:01.2381894Z",
+  "rama": "semana-7",
+  "appId": "cl.duoc.agendadental",
+  "version": "1.0.3",
+  "versionCode": 4,
+  "pasosCompletados": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "unitarias": {
+    "fallidas": 0,
+    "aprobadas": 177,
+    "pruebas": 177
+  },
+  "endToEnd": {
+    "finUTC": "2026-12-04T00:53:26.953Z",
+    "fallidas": 0,
+    "aprobadas": 8,
+    "pruebas": 8
+  },
+  "apk": {
+    "tipo": "release",
+    "depurable": false,
+    "firma": "VERIFICADA",
+    "esquemas": [
+      "v2",
+      "v3"
+    ]
+  },
+  "appBundle": {
+    "firma": "jarsigner -strict: APROBADA",
+    "compilacion": "BUILD SUCCESSFUL",
+    "archivosWebIgualesAlApk": 1505,
+    "mismoCertificadoQueApk": true,
+    "bundletool": "validate: APROBADO"
+  },
+  "ficha": {
+    "recursosPNG": 6,
+    "publicadaEnGooglePlay": false,
+    "revisionVisual": "APROBADO",
+    "paginas": 4
+  },
+  "lint": "APROBADO",
+  "pruebaFisica": "Pendiente: no habia dispositivo o emulador conectado",
+  "pendiente": "Paso 9: ZIP final",
+  "clavePrivada": "Excluida del repositorio",
+  "artefactos": [
+    {
+      "archivo": "entregas/semana-7/AgendaDental-S7-v1.0.3-release.aab",
+      "bytes": 10667878,
+      "sha256": "6DCCD01F3335C79CD7642C0B94BE4F8BCF9E7EC8E6FD67EFD96BEC86BFA4B2BF"
+    },
+    {
+      "archivo": "entregas/semana-7/AgendaDental-S7-v1.0.3-release.apk",
+      "bytes": 13697932,
+      "sha256": "F69004BE7AE033B6075B9CF4513A1F9BE5AFFE849E08D7E57C9E5490B725FC4A"
+    },
+    {
+      "archivo": "entregas/semana-7/Ficha_Play_Store_AgendaDental_S7.docx",
+      "bytes": 173525,
+      "sha256": "1117E9A7C299202CF4ED0870AD2B5415704BC9984206FA4F46ECA4ABD2FEC5D7"
+    },
+    {
+      "archivo": "entregas/semana-7/Recursos_Play_Store_AgendaDental_S7/01-inicio.png",
+      "bytes": 34077,
+      "sha256": "18AFEB4A85312B1DED88A8C176FB8B5EE1E13BEA03157AB71FF6A15EBDCB736F"
+    },
+    {
+      "archivo": "entregas/semana-7/Recursos_Play_Store_AgendaDental_S7/02-reservar-cita.png",
+      "bytes": 26555,
+      "sha256": "6B55799E2F87839CF91C6BF14DDD0B25FE7418A284755C13CC850E71CB1CB173"
+    },
+    {
+      "archivo": "entregas/semana-7/Recursos_Play_Store_AgendaDental_S7/03-mis-citas.png",
+      "bytes": 28021,
+      "sha256": "370235D13245BFD832673A60A9886D13EBB57E1E41AD0ADEA971BDCA0D522A11"
+    },
+    {
+      "archivo": "entregas/semana-7/Recursos_Play_Store_AgendaDental_S7/04-mi-perfil.png",
+      "bytes": 38478,
+      "sha256": "80A3A307A8C75391620A7D73A61BD3F70C1C5FD8258EDAB8F3F41CDEFABFC4B7"
+    },
+    {
+      "archivo": "entregas/semana-7/Recursos_Play_Store_AgendaDental_S7/grafico-destacado-1024x500.png",
+      "bytes": 12825,
+      "sha256": "1F873C3BC714CFBCAC1F1D55A5D869727B404BC71576E425C7CDB7F64059354D"
+    },
+    {
+      "archivo": "entregas/semana-7/Recursos_Play_Store_AgendaDental_S7/icono-512.png",
+      "bytes": 6277,
+      "sha256": "53ED0CAA63BF38DEC875C9830B209D3AAC7B56880FD8D129DBB1BCE8B5ACCA54"
+    }
+  ]
+}

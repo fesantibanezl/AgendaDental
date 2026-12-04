@@ -1,0 +1,12 @@
+{
+  "name": "agendadental-e2e-semana7",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas académicas Protractor aisladas de Angular y Vitest",
+  "devDependencies": {
+    "@types/jasmine": "3.10.18",
+    "protractor": "7.0.0",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3"
+  }
+}

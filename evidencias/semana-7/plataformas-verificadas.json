@@ -1,0 +1,39 @@
+{
+  "fechaUTC": "2026-12-03T22:36:42.122Z",
+  "configuraciones": {
+    "ios": {
+      "animated": true,
+      "backButtonText": "Volver",
+      "swipeBackEnabled": true,
+      "mode": "ios"
+    },
+    "android": {
+      "animated": true,
+      "backButtonText": "Volver",
+      "swipeBackEnabled": false,
+      "mode": "md"
+    },
+    "mobileweb": {
+      "animated": true,
+      "backButtonText": "Volver",
+      "swipeBackEnabled": false,
+      "mode": "md"
+    },
+    "web": {
+      "animated": true,
+      "backButtonText": "Volver",
+      "swipeBackEnabled": false,
+      "mode": "md"
+    },
+    "desconocida": {
+      "animated": true,
+      "backButtonText": "Volver",
+      "swipeBackEnabled": false
+    }
+  },
+  "predeterminada": {
+    "animated": true,
+    "backButtonText": "Volver",
+    "swipeBackEnabled": false
+  }
+}

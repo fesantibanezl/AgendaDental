@@ -1,0 +1,51 @@
+{
+  "inicio": "2026-12-04T00:52:17.164Z",
+  "fin": "2026-12-04T00:53:26.953Z",
+  "pruebas": 8,
+  "aprobadas": 8,
+  "fallidas": 0,
+  "omitidas": 0,
+  "erroresGlobales": [],
+  "casos": [
+    {
+      "nombre": "Semana 7: recorridos reales de AgendaDental con Protractor E2E-01 protege una ruta clínica cuando no hay sesión",
+      "estado": "passed",
+      "errores": []
+    },
+    {
+      "nombre": "Semana 7: recorridos reales de AgendaDental con Protractor E2E-02 rechaza una contraseña incorrecta y permite corregirla, ingresar y cerrar sesión",
+      "estado": "passed",
+      "errores": []
+    },
+    {
+      "nombre": "Semana 7: recorridos reales de AgendaDental con Protractor E2E-03 permite consultar y filtrar profesionales y conserva la selección al reservar",
+      "estado": "passed",
+      "errores": []
+    },
+    {
+      "nombre": "Semana 7: recorridos reales de AgendaDental con Protractor E2E-04 reserva una cita y conserva su estado al recargar la aplicación",
+      "estado": "passed",
+      "errores": []
+    },
+    {
+      "nombre": "Semana 7: recorridos reales de AgendaDental con Protractor E2E-05 impide duplicar una cita y permite cancelarla mediante confirmación",
+      "estado": "passed",
+      "errores": []
+    },
+    {
+      "nombre": "Semana 7: recorridos reales de AgendaDental con Protractor E2E-06 guarda el perfil mediante HTTP y recupera los datos después de recargar",
+      "estado": "passed",
+      "errores": []
+    },
+    {
+      "nombre": "Semana 7: recorridos reales de AgendaDental con Protractor E2E-07 registra una cuenta nueva con datos válidos e inicia su sesión",
+      "estado": "passed",
+      "errores": []
+    },
+    {
+      "nombre": "Semana 7: recorridos reales de AgendaDental con Protractor E2E-08 muestra la página 404 y permite regresar a Inicio",
+      "estado": "passed",
+      "errores": []
+    }
+  ]
+}

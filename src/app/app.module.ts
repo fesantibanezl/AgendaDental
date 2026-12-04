@@ -12,13 +12,14 @@ import { IonicModule, IonicRouteStrategy } from '@ionic/angular/lazy';
 
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
+import { configuracionPorPlataforma } from './configuracion/plataformas';
 
 // Usa el formato chileno en las fechas y el calendario.
 registerLocaleData(localeEsCl);
 
 @NgModule({
   declarations: [AppComponent],
-  imports: [BrowserModule, HttpClientModule, IonicModule.forRoot(), IonicStorageModule.forRoot({ name: 'agendadental', driverOrder: [Drivers.IndexedDB, Drivers.LocalStorage] }), AppRoutingModule],
+  imports: [BrowserModule, HttpClientModule, IonicModule.forRoot(configuracionPorPlataforma()), IonicStorageModule.forRoot({ name: 'agendadental', driverOrder: [Drivers.IndexedDB, Drivers.LocalStorage] }), AppRoutingModule],
   providers: [
     SQLite,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },

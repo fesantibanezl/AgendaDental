@@ -78,6 +78,14 @@
               "sourceMap": true,
               "namedChunks": true
             },
+            "e2e": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.e2e.ts"
+                }
+              ]
+            },
             "ci": {
               "progress": false
             }
@@ -87,6 +95,9 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
+            "e2e": {
+              "buildTarget": "app:build:development,e2e"
+            },
             "production": {
               "buildTarget": "app:build:production"
             },

@@ -6,6 +6,121 @@ Aplicaciones Móviles. La Semana 5 continúa la versión de Semana 4 en la rama
 reutilizables y consulta y actualización del perfil mediante una API local. Usa la misma base de dependencias que
 SkeletonAPP: Angular 21.2, Ionic Angular 9 y Angular Material 21.2.
 
+## Semana 7: entorno y pruebas
+
+La rama `semana-7` continúa `main`. Para habilitar el JDK y el SDK existentes
+en la sesión de PowerShell, ejecuta `. ./scripts/entorno-semana7.ps1`.
+El script admite `-JdkPath` y `-SdkPath` y utiliza el wrapper de Gradle del proyecto.
+
+```powershell
+npm.cmd run test:s7
+npm.cmd run e2e:instalar
+npm.cmd run e2e
+```
+
+`test:s7` ejecuta la suite de Vitest sin modo observación y guarda un informe
+JSON y el registro de consola. Incluye pruebas de CitasService aisladas mediante
+dobles de DBTask y SesionService, además de la regresión e integración existentes.
+
+Los ocho recorridos E2E están en `e2e/src` y utilizan Protractor 7 con Jasmine,
+TypeScript y Chrome headless. Sus dependencias y su lockfile están aislados en
+`e2e` para evitar interferencias con Angular 21 y Vitest. Protractor está retirado;
+se mantiene aquí por la exigencia explícita de la rúbrica académica.
+Referencia: [repositorio oficial de Protractor](https://github.com/angular/protractor).
+La sincronización automática de Angular se desactiva porque la app no utiliza
+Zone.js; las pruebas esperan rutas y elementos visibles mediante WebDriver.
+
+El ejecutor inicia Angular en `127.0.0.1:8177` y una API de prueba en
+`127.0.0.1:3177`, utiliza cuentas ficticias y un perfil de navegador nuevo por caso,
+y cierra los servicios al terminar. No modifica `api/db.json`. Si esos puertos
+están ocupados, termina sin detener los servicios que los utilizan.
+Requiere Chrome y un ChromeDriver compatible. Detecta el driver de la caché
+local de Selenium; también admite `CHROME_BIN` y `CHROMEDRIVER_PATH`.
+
+Los registros se guardan por defecto fuera del repositorio, en
+`../tmp/semana-7/complementarios`. Puedes establecer `S7_OUTPUT_DIR` para dirigirlos
+a la carpeta `semana 7/complementarios` elegida para la actividad.
+Las capturas y los resultados de navegador acreditan pruebas web; no reemplazan
+pruebas físicas de cámara, ubicación o SQLite nativo en Android.
+
+### Configuración y APK release de Semana 7
+
+La entrega académica de Semana 7 utiliza `cl.duoc.agendadental`, versión `1.0.3`
+(código Android 4), nombre AgendaDental e icono dental propio. El identificador
+es distinto del prototipo anterior `io.ionic.starter`: se instala como otra app
+y conserva separada la información de las versiones debug anteriores.
+
+`src/app/configuracion/plataformas.ts` define una configuración predeterminada
+y ajustes para iOS, Android y mobileweb; `AppModule` la aplica al iniciar Ionic.
+`capacitor.config.ts` configura también el contenedor Android y las opciones de iOS.
+La configuración de iOS no equivale a una compilación o firma para esa plataforma.
+
+```powershell
+npm.cmd run android:release
+npm.cmd run android:firmar
+```
+
+El primer comando compila Angular en producción, sincroniza Capacitor y ejecuta
+`assembleRelease`. El segundo genera o reutiliza la clave local, alinea el APK,
+lo firma con `apksigner` y verifica firma y alineación. Los registros quedan en
+`../tmp/semana-7/complementarios` y el APK firmado en `../tmp/semana-7/entregables`.
+Los scripts aceptan `-Salida` y, para la firma, `-Entregables`.
+
+La clave PKCS12 queda en `.firma`, excluida de Git. Su contraseña aleatoria está
+protegida con DPAPI para la cuenta Windows actual. Para respaldarla conserva
+juntos el almacén y el archivo `.credenciales.dpapi`; no los adjuntes al ZIP de
+entrega ni los subas al repositorio. Una futura actualización de esta identidad
+release debe conservar esa clave.
+
+Se mantiene la API académica `http://192.168.1.87:3000`. La configuración de red
+Android permite HTTP solo hacia ese host. Para consultar o guardar el perfil,
+el servidor debe estar encendido y accesible desde la misma red. No se requiere
+ni se publica una URL HTTPS como parte de esta evaluación.
+
+La compilación nativa continúa con Capacitor, ya utilizado por el proyecto;
+no se migra a Cordova a partir de los ejemplos antiguos del material.
+Referencias: [configuración de Capacitor 8](https://capacitorjs.com/docs/v8/config),
+[firma con apksigner](https://developer.android.com/tools/apksigner) y
+[alineación del APK](https://developer.android.com/tools/zipalign).
+
+### App Bundle y ficha de Play Store
+
+`npm.cmd run android:bundle` ejecuta `:app:bundleRelease` y firma el `.aab` con
+`jarsigner`, reutilizando la clave release del APK. El script comprueba la firma
+en modo estricto y la igualdad de certificados. Utiliza los recursos de
+producción ya sincronizados por `android:release`; vuelve a generar y sincronizar
+la aplicación primero si cambias su código.
+
+El bundle de Semana 7 conserva la versión `1.0.3` (código 4). La verificación
+con bundletool comprueba su estructura y manifiesto; una comparación adicional
+comprueba que sus recursos web coincidan con los del APK firmado.
+
+La ficha académica de Play Store incluye nombre, descripción breve y completa,
+icono de 512 × 512, gráfico destacado de 1024 × 500 y cuatro capturas reales.
+Las capturas se obtienen de la app web con datos ficticios y se identifican
+como tales en el documento. Correo de soporte, nombre público del desarrollador,
+política de privacidad y clasificación quedan por definir si se decide publicar.
+La actividad no requiere una publicación real en Play Console.
+
+Los scripts `generar-recursos-playstore-s7.ps1`, `crear-ficha-playstore-s7.py` y
+`renderizar-ficha-s7.ps1` permiten reproducir los recursos, el documento y su
+revisión visual. La creación del Word usa python-docx del runtime de documentos;
+en Windows se renderiza con Word oculto y Poppler cuando no hay LibreOffice.
+Los archivos de trabajo y las verificaciones se conservan en `complementarios`.
+
+### Entregables de Semana 7 en el repositorio
+
+La carpeta [entregas/semana-7](entregas/semana-7) contiene el
+[APK release firmado](entregas/semana-7/AgendaDental-S7-v1.0.3-release.apk), el
+[App Bundle firmado](entregas/semana-7/AgendaDental-S7-v1.0.3-release.aab), la
+[ficha de Play Store](entregas/semana-7/Ficha_Play_Store_AgendaDental_S7.docx) y sus
+[seis recursos gráficos](entregas/semana-7/Recursos_Play_Store_AgendaDental_S7).
+Las huellas de los archivos y los resultados públicos están en
+[evidencias/semana-7](evidencias/semana-7). El código E2E completo se conserva
+en GitHub, independientemente de la exclusión de `e2e` indicada para el ZIP académico.
+Las claves privadas y sus contraseñas protegidas permanecen fuera del repositorio.
+La preparación del ZIP final corresponde al paso 9 y sigue pendiente.
+
 ## Semana 6: consulta del perfil y datos locales
 
 La rama `semana-6` continúa esa base. `PerfilApiService.consultar()` expone un
