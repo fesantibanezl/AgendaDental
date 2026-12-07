@@ -1,4 +1,4 @@
-PRUEBA DEL APK FINAL EN TU CELULAR — SEMANA 7
+﻿PRUEBA DEL APK FINAL EN TU CELULAR — SEMANA 7
 
 Archivo: AgendaDental-S7-v1.0.3-release.apk
 Aplicación: AgendaDental. Paquete: cl.duoc.agendadental. Versión: 1.0.3 (4).
@@ -44,6 +44,7 @@ SHA-256: 749A6C4AEFBCC3F2B66ED73025D02433C631E19C431C211D49B42BC846C31C50
 
 ESTADO
 La compilación, firma, inspección del paquete y pruebas web están aprobadas.
-La prueba de este APK final en teléfono queda a cargo del usuario, según su
-indicación. Los registros preliminares de emulador corresponden a una revisión
-anterior al ajuste visual y no se presentan como validación de este APK final.
+El 7 de diciembre de 2026 el usuario confirmó que probó este APK final en su
+celular y todo funcionó correctamente. Es una confirmación manual del usuario,
+sin nuevas pruebas automáticas ni emulación. Los registros preliminares del
+emulador conservan su alcance histórico y no se atribuyen a esta prueba manual.

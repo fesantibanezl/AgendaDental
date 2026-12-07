@@ -1,4 +1,4 @@
-# AgendaDental
+﻿# AgendaDental
 
 App de reservas de una clínica dental para Programación de
 Aplicaciones Móviles. Esta revisión corresponde al cierre de Semana 7 en la rama
@@ -9,8 +9,10 @@ SkeletonAPP: Angular 21.2, Ionic Angular 9 y Angular Material 21.2.
 ## Semana 7: entorno y pruebas
 
 Estado del APK final: compilado, firmado e inspeccionado. Las pruebas Angular
-registraron 178 aprobadas y los recorridos Protractor, 8 aprobados. La prueba
-final en teléfono la realizará el usuario. Los registros Android preliminares
+registraron 178 aprobadas y los recorridos Protractor, 8 aprobados. El usuario
+confirmó el 7 de diciembre de 2026 que probó el APK final en su celular y todo
+funcionó correctamente. Esta confirmación manual se registra en
+[evidencias/semana-7/android/confirmacion-usuario.json](evidencias/semana-7/android/confirmacion-usuario.json). Los registros Android preliminares
 se identifican por la huella de la revisión que se probó y no se presentan
 como validación del APK final después del ajuste visual. El emulador API 36
 mostró problemas de System UI y el alternativo API 30 tenía WebView 83.
@@ -159,7 +161,8 @@ Las huellas de los archivos y los resultados públicos están en
 [evidencias/semana-7](evidencias/semana-7). El código E2E completo se conserva
 en GitHub, independientemente de la exclusión de `e2e` indicada para el ZIP académico.
 Las claves privadas y sus contraseñas protegidas permanecen fuera del repositorio.
-La preparación del ZIP final corresponde al paso 9 y sigue pendiente.
+El ZIP académico del paso 9 está preparado y se actualiza desde el commit
+de entrega con `python scripts/preparar-entrega-s7.py`.
 
 ## Semana 6: consulta del perfil y datos locales
 
@@ -763,6 +766,8 @@ autorizada del mapa en ese teléfono.
 Fuentes: [Google Maps](https://capacitorjs.com/docs/apis/google-maps),
 [Geolocation](https://capacitorjs.com/docs/apis/geolocation) y
 [Camera](https://capacitorjs.com/docs/apis/camera).
+
+Registro histórico de Semana 5 (conservado como antecedente):
 
 Las pruebas del mapa verifican el modo demo, los marcadores y su ciclo de vida.
 Capacitor sincroniza los cuatro plugins nativos. Se generaron los APK de

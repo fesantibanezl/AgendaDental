@@ -1,4 +1,4 @@
-MAPS DEMO KEY PARA AGENDA DENTAL
+﻿MAPS DEMO KEY PARA AGENDA DENTAL
 
 Opción elegida
 La aplicación está preparada para usar Maps Demo Key mediante Maps JavaScript
@@ -77,9 +77,12 @@ No conviertas el proyecto a facturación de pago para realizar esta prueba.
 
 Comprueba que aparezcan el mapa, el marcador y las coordenadas debajo. Al salir
 de Mi ubicación se debe detener el seguimiento.
-La Demo Key ya fue emitida y configurada en el archivo local de este equipo. No se incluye su valor en esta guía. La visualización real sigue pendiente de comprobación.
-El APK de Android ya se generó y su firma fue verificada. Quedan pendientes
-la visualización dentro de WebView Android y las pruebas físicas del teléfono.
+La Demo Key fue emitida y configurada en el archivo local de este equipo.
+No se incluye su valor en esta guía. El APK final se generó y su firma se
+verificó. En el cierre de S7, el usuario confirmó que lo probó en su celular
+y todo funcionó correctamente. La confirmación general está registrada en
+evidencias/semana-7/android/confirmacion-usuario.json; no aporta mediciones
+individuales por función ni cambia el alcance de los registros anteriores.
 
 Fuentes oficiales
 https://developers.google.com/maps/demo-key
