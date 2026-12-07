@@ -1,0 +1,17 @@
+{
+  "inicioUTC": "2026-12-07T15:44:15.0682247Z",
+  "finUTC": "2026-12-07T15:45:52.0174087Z",
+  "serial": "emulator-5560",
+  "avd": "Medium_Phone_API_36.1",
+  "apkSha256": "290380EAE1479455629878966D1029834E78BE05088558F5D036CFF1D6814C69",
+  "tipo": "release firmado, depurable=false",
+  "fases": [
+    "preparar",
+    "persistencia",
+    "ubicacion"
+  ],
+  "datos": "Paciente ficticio, cámara emulada y GPS sintético.",
+  "resultado": "APROBADO",
+  "limite": "Mediciones de una ejecuciÃ³n en emulador; no representan todos los telÃ©fonos ni un benchmark general",
+  "alcance": "Ejecución preliminar anterior al ajuste visual; no valida el APK final."
+}

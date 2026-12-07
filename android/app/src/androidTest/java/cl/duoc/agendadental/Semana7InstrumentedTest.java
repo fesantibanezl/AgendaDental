@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.KeyEvent;
+import android.view.InputDevice;
 import android.view.WindowInsets;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.webkit.WebView;
@@ -233,9 +234,7 @@ public class Semana7InstrumentedTest {
         for (String label : labels) if ((id.contains(label) || text.equals(label) || desc.equals(label)) && node.isVisibleToUser()) {
             if (node.performAction(AccessibilityNodeInfo.ACTION_CLICK)) return true;
             Rect r = new Rect(); node.getBoundsInScreen(r);
-            long t = SystemClock.uptimeMillis();
-            inst.getUiAutomation().injectInputEvent(MotionEvent.obtain(t,t,MotionEvent.ACTION_DOWN,r.centerX(),r.centerY(),0),true);
-            inst.getUiAutomation().injectInputEvent(MotionEvent.obtain(t,t+80,MotionEvent.ACTION_UP,r.centerX(),r.centerY(),0),true);
+            tapNative(r.centerX(),r.centerY());
             return true;
         }
         for (int i=0;i<node.getChildCount();i++) if (findAndClick(node.getChild(i), labels)) return true;
@@ -281,18 +280,14 @@ public class Semana7InstrumentedTest {
             clickNative("android:id/aerr_wait");
             SystemClock.sleep(1000);
         }
-        JSONArray box = (JSONArray) js("(()=>{const r=document.querySelector('app-login ion-input[name=usuario] input').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,devicePixelRatio];})()");
-        int[] origin = new int[2]; inst.runOnMainSync(() -> web.getLocationOnScreen(origin));
-        float x=origin[0]+(float)(box.getDouble(0)*box.getDouble(2));
-        float y=origin[1]+(float)(box.getDouble(1)*box.getDouble(2));
-        long t=SystemClock.uptimeMillis();
-        inst.getUiAutomation().injectInputEvent(MotionEvent.obtain(t,t,MotionEvent.ACTION_DOWN,x,y,0),true);
-        inst.getUiAutomation().injectInputEvent(MotionEvent.obtain(t,t+80,MotionEvent.ACTION_UP,x,y,0),true);
         boolean shown=false;
         for(int i=0;i<150;i++) {
             AtomicReference<Boolean> value=new AtomicReference<>(false);
             inst.runOnMainSync(() -> {WindowInsets insets=web.getRootWindowInsets();value.set(insets!=null && insets.isVisible(WindowInsets.Type.ime()));});
-            if(value.get()){shown=true;break;} SystemClock.sleep(200);
+            if(value.get()){shown=true;break;}
+            // La jerarquía Android entrega coordenadas reales incluso con wm size/density.
+            if(i%5==0) focusNativeInput(inst.getUiAutomation().getRootInActiveWindow());
+            SystemClock.sleep(200);
         }
         assertTrue("El teclado Android debe abrirse al tocar el usuario",shown);
         screenshot("01b-teclado-android"); report.put("tecladoNativoVerificado",true);
@@ -321,6 +316,29 @@ public class Semana7InstrumentedTest {
         if(String.valueOf(node.getText()).contains(text))return true;
         for(int i=0;i<node.getChildCount();i++)if(nativeContains(node.getChild(i),text))return true;
         return false;
+    }
+    private boolean focusNativeInput(AccessibilityNodeInfo node) {
+        if(node==null)return false;
+        if(node.isVisibleToUser() && !node.isPassword() &&
+           (node.isEditable() || "android.widget.EditText".contentEquals(String.valueOf(node.getClassName())))) {
+            Rect r=new Rect();node.getBoundsInScreen(r);
+            node.performAction(AccessibilityNodeInfo.ACTION_FOCUS);
+            node.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+            tapNative(r.centerX(),r.centerY());
+            return true;
+        }
+        for(int i=0;i<node.getChildCount();i++)if(focusNativeInput(node.getChild(i)))return true;
+        return false;
+    }
+    private void tapNative(float x,float y) {
+        long t=SystemClock.uptimeMillis();
+        MotionEvent down=MotionEvent.obtain(t,t,MotionEvent.ACTION_DOWN,x,y,0);
+        MotionEvent up=MotionEvent.obtain(t,t+80,MotionEvent.ACTION_UP,x,y,0);
+        down.setSource(InputDevice.SOURCE_TOUCHSCREEN);up.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+        try {
+            assertTrue("Android rechazó el toque inicial",inst.getUiAutomation().injectInputEvent(down,true));
+            assertTrue("Android rechazó el fin del toque",inst.getUiAutomation().injectInputEvent(up,true));
+        } finally {down.recycle();up.recycle();}
     }
     private void write(String name,String text) throws Exception { try(FileOutputStream stream=new FileOutputStream(new File(output,name))){stream.write(text.getBytes(StandardCharsets.UTF_8));} }
 }

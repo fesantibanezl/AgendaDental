@@ -15,9 +15,12 @@ rows = [m for p in phases for m in p['metricas']]
 queries = phases[1]['sqlite']['consultasMs']
 requests = json.loads((FOLDER / 'api-peticiones.json').read_text(encoding='utf-8'))
 summary.update({
+    'apkPruebasSha256': hashlib.sha256((FOLDER / 'AgendaDental-S7-pruebas-release.apk').read_bytes()).hexdigest().upper(),
+    'codigoInstrumentacionSha256': hashlib.sha256((ROOT / 'android/app/src/androidTest/java/cl/duoc/agendadental/Semana7InstrumentedTest.java').read_bytes()).hexdigest().upper(),
     'fechaResumenUTC': datetime.now(timezone.utc).isoformat(),
     'tecladoAndroid': phases[0]['tecladoNativoVerificado'],
     'sinDesbordeHorizontal': phases[0]['sinDesbordeHorizontal'],
+    'barrasConContrasteTrasCamara': phases[0]['barrasConContrasteTrasCamara'],
     'sqliteNativo': phases[1]['sqlite']['integridad'],
     'citaPersistente': phases[1]['sqlite']['citasConfirmadas'] == 1,
     'fotoNativa': phases[0]['fotoCapturadaPorCamaraNativa'],
@@ -41,6 +44,7 @@ text = ['CIERRE SEMANA 7: ANDROID, SEGURIDAD Y RENDIMIENTO', '',
         'COMPROBACIONES',
         '- Cuenta creada desde el formulario; el acceso ya no crea cuentas predeterminadas.',
         '- Teclado Android y ausencia de desbordamiento horizontal comprobados.',
+        '- Contraste de barras del sistema conservado al volver de la cámara.',
         '- Reserva guardada en el archivo SQLite nativo y recuperada tras force-stop.',
         '- Integridad SQLite: ok; sin referencias foráneas inválidas.',
         '- Cámara nativa abierta y captura confirmada; foto recuperada tras force-stop.',
@@ -55,6 +59,7 @@ text.extend(['', f"20 consultas SQLite: mínimo {q['minMs']:.3f}; mediana {q['me
              '', 'ALCANCE DE LAS MEDICIONES',
              'Una ejecución instrumentada en emulador; son observaciones de este entorno.',
              'Las esperas de interfaz se sondean cada 150 ms e incluyen animaciones y automatización.',
+             'Los tiempos de interfaz terminan en la condición DOM comprobada; la captura espera después el dibujo estable.',
              'Los tiempos de cámara y ubicación incluyen permisos y pasos de la prueba.',
              'No equivalen a un benchmark general ni a una prueba en todos los teléfonos.',
              'memoria.txt y graficos.txt conservan los registros dumpsys de esta ejecución.',

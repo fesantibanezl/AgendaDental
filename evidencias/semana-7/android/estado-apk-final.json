@@ -1,0 +1,11 @@
+{
+  "estado": "PREPARADO_PARA_PRUEBA_EN_CELULAR",
+  "apkSha256": "749A6C4AEFBCC3F2B66ED73025D02433C631E19C431C211D49B42BC846C31C50",
+  "pruebaFinalEnTelefono": "A cargo del usuario, según su indicación del 7 de diciembre de 2026.",
+  "emuladorFinal": "No finalizado: inestabilidad de System UI en API 36 y WebView 83 en API 30.",
+  "ejecucionPreliminar": {
+    "apkSha256": "290380EAE1479455629878966D1029834E78BE05088558F5D036CFF1D6814C69",
+    "resultado": "APROBADO",
+    "alcance": "Revisión anterior al ajuste visual de contraste. No valida el APK final."
+  }
+}

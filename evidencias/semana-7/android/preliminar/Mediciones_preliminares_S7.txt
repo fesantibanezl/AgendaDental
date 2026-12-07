@@ -1,0 +1,30 @@
+MEDICIONES PRELIMINARES — NO CORRESPONDEN AL APK FINAL
+
+Fuente: ejecución instrumentada registrada el 7 de diciembre de 2026,
+15:44:15–15:45:52 UTC, emulador Medium Phone API 36.
+APK probado en esa ejecución:
+290380EAE1479455629878966D1029834E78BE05088558F5D036CFF1D6814C69
+
+Esa revisión ya retiraba las cuentas de acceso automáticas. Después se ajustó
+el contraste de las barras al volver de cámara y la espera de las capturas.
+El APK final tiene otra huella y su prueba en teléfono la realizará el usuario.
+
+Tiempos observados en la ejecución preliminar, en milisegundos:
+- Apertura hasta la condición de interfaz comprobada: 11586.
+- Registro con PBKDF2 y SQLite: 1185.
+- Reserva SQLite hasta confirmación: 923.
+- Guardado del perfil mediante HTTP y copia SQLite: 557.
+- Captura nativa hasta disponer de la imagen: 7908.
+- Abrir las citas conservadas tras cerrar el proceso: 3069.
+- Ingreso de una cuenta registrada: 886.
+- Geolocalización nativa hasta coordenadas: 10019.
+
+En esa ejecución se verificaron SQLite nativo e integridad de tablas, una cita
+conservada después de force-stop, fotografía conservada, guardado de perfil,
+ubicación y reinicio del seguimiento. Se conservan los resultados de las fases
+de persistencia y ubicación y algunas capturas de esa revisión preliminar.
+
+Son observaciones instrumentadas de un emulador, con cámara y GPS sintéticos.
+Incluyen esperas de automatización y no son un benchmark de teléfonos. No se
+atribuye una medición de memoria a los registros que devolvieron 'No process
+found'. Falta comprobar el comportamiento del APK final en el celular.

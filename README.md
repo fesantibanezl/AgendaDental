@@ -8,6 +8,13 @@ SkeletonAPP: Angular 21.2, Ionic Angular 9 y Angular Material 21.2.
 
 ## Semana 7: entorno y pruebas
 
+Estado del APK final: compilado, firmado e inspeccionado. Las pruebas Angular
+registraron 178 aprobadas y los recorridos Protractor, 8 aprobados. La prueba
+final en teléfono la realizará el usuario. Los registros Android preliminares
+se identifican por la huella de la revisión que se probó y no se presentan
+como validación del APK final después del ajuste visual. El emulador API 36
+mostró problemas de System UI y el alternativo API 30 tenía WebView 83.
+
 La revisión de cierre elimina el alta automática de cuentas y sus contraseñas
 predefinidas del código de ejecución. En una instalación nueva, utiliza
 **Crear cuenta** y elige tus propias credenciales. Las cuentas previamente
@@ -30,7 +37,7 @@ AVD existente `Medium_Phone_API_36.1` con un directorio de datos aislado, puerto
 5560, cámara emulada y ubicación GPS sintética. No borra datos del teléfono ni
 del AVD habitual. El APK de pruebas es complementario y no es el entregable.
 
-Comprueba registro, teclado Android, reserva, SQLite nativo, integridad de
+La suite está preparada para comprobar registro, teclado Android, reserva, SQLite nativo, integridad de
 tablas, cámara, persistencia después de `force-stop` y seguimiento de ubicación.
 La actividad Android restaura iconos oscuros en las barras del sistema al
 recuperar el foco, para conservar contraste sobre la interfaz clara al volver

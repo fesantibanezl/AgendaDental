@@ -1,0 +1,49 @@
+PRUEBA DEL APK FINAL EN TU CELULAR — SEMANA 7
+
+Archivo: AgendaDental-S7-v1.0.3-release.apk
+Aplicación: AgendaDental. Paquete: cl.duoc.agendadental. Versión: 1.0.3 (4).
+Firma release verificada; depuración deshabilitada.
+SHA-256: 749A6C4AEFBCC3F2B66ED73025D02433C631E19C431C211D49B42BC846C31C50
+
+1. Copia el APK desde entregables al teléfono y ábrelo para instalarlo.
+   Si ya tienes esta misma aplicación, intenta actualizarla para conservar
+   tus datos. La firma utilizada es la misma de la entrega anterior.
+
+2. En una instalación nueva pulsa Crear cuenta. Usa datos ficticios válidos
+   y elige tu propio usuario y contraseña. Ya no se crean cuentas al ingresar
+   con claves compartidas. Si ya tenías una cuenta guardada, usa la tuya.
+
+3. Consulta profesionales y reserva una cita futura. Revisa Mis citas.
+   Comprueba el teclado, los botones, el desplazamiento y el botón Atrás.
+
+4. Abre Mi perfil y toma una foto de un objeto. Confirma la captura y revisa
+   que aparezca la miniatura. Comprueba que los iconos de la barra superior
+   se lean al regresar de la cámara.
+
+5. Cierra la aplicación completamente y vuelve a abrirla. Comprueba que
+   continúen la cita, los datos de la cuenta y la fotografía.
+
+6. Activa la ubicación del teléfono, abre Mi ubicación y concede el permiso.
+   Revisa coordenadas, marcador y mapa. Vuelve a Inicio y entra otra vez.
+
+7. Para probar Guardar perfil mediante la API, el computador y el teléfono
+   deben estar en la misma Wi-Fi. El APK utiliza http://192.168.1.87:3000.
+   Desde PowerShell, dentro de la carpeta AgendaDental, inicia:
+
+   npx.cmd json-server --watch api/db.json --host 192.168.1.87 --port 3000
+
+   Mantén esa terminal abierta. Desde el navegador del teléfono comprueba
+   que http://192.168.1.87:3000/users responda. Después guarda un cambio del
+   perfil desde la app y revisa que se conserve al cerrar y abrir.
+   La reserva y el almacenamiento local no necesitan ese servidor; el
+   guardado remoto del perfil sí. El mapa necesita Internet y su servicio.
+
+8. Si encuentras un problema, indica la pantalla, qué pulsaste y qué mensaje
+   apareció. Si hay demoras, anota aproximadamente cuánto tardó y si estaba
+   disponible la conexión de red.
+
+ESTADO
+La compilación, firma, inspección del paquete y pruebas web están aprobadas.
+La prueba de este APK final en teléfono queda a cargo del usuario, según su
+indicación. Los registros preliminares de emulador corresponden a una revisión
+anterior al ajuste visual y no se presentan como validación de este APK final.

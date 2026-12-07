@@ -47,7 +47,7 @@ try {
     & $adb start-server
     $dispositivos = & $adb devices
     if (($dispositivos -join "`n") -notmatch [regex]::Escape($serial)) {
-        $datosAvd = Join-Path $baseTrabajo 'android-avd-clonado-s7'
+        $datosAvd = Join-Path $baseTrabajo "android-avd-$Avd-s7"
         New-Item -ItemType Directory -Path $datosAvd -Force | Out-Null
         # Copia los discos de un AVD ya preparado; el original se abre solo para lectura.
         $iniAvd = Join-Path $env:USERPROFILE ".android/avd/$Avd.ini"
@@ -72,6 +72,18 @@ try {
         } finally { $ErrorActionPreference = 'Stop' }
         if ([DateTime]::UtcNow -gt $limite) { throw 'El emulador no terminó de arrancar. Revisa emulador-error.log.' }
     } until (($listo -join '').Trim() -eq '1')
+    $rutaTrabajoPropia = [IO.Path]::GetFullPath($baseTrabajo).Replace('/','\').ToLowerInvariant()
+    $instanciasPropias = @(Get-CimInstance Win32_Process | Where-Object {
+        $_.Name -match '^(emulator|qemu-system-x86_64(-headless)?)\.exe$' -and
+        $_.CommandLine -and $_.CommandLine.Replace('/','\').ToLowerInvariant().Contains($rutaTrabajoPropia) -and
+        $_.CommandLine -match "-port\s+$Puerto\b"
+    })
+    if (-not $instanciasPropias.Count) { throw 'El puerto no corresponde a un emulador aislado de esta tarea. No se modificarán sus datos.' }
+    $webview = & $adb -s $serial shell dumpsys webviewupdate
+    $webview | Set-Content -LiteralPath (Join-Path $salida 'webview-version.txt') -Encoding utf8
+    if (($webview -join "`n") -match 'Current WebView package.*?,\s*(\d+)\.') {
+        if ([int]$Matches[1] -le 83) { throw 'El WebView del emulador está obsoleto. Actualízalo antes de ejecutar las pruebas de esta app.' }
+    }
     & $adb -s $serial shell input keyevent 82
     & $adb -s $serial shell settings put secure show_ime_with_hard_keyboard 1
     & $adb -s $serial install -r $apk

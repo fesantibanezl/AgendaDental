@@ -1,6 +1,7 @@
 {
-  "fechaUTC": "2026-12-04T01:59:01.2381894Z",
+  "fechaUTC": "2026-12-07T17:20:23.540056+00:00",
   "rama": "semana-7",
+  "commitFuente": "479f81f1a861b723c2c496f1f5ecb4d131534d40",
   "appId": "cl.duoc.agendadental",
   "version": "1.0.3",
   "versionCode": 4,
@@ -12,55 +13,118 @@
     5,
     6,
     7,
-    8
+    8,
+    9
   ],
+  "seguridad": {
+    "cuentasAutomaticas": false,
+    "credencialesUniversales": false,
+    "rolesConservados": true,
+    "registroPublico": "solo pacientes",
+    "NgModules": true,
+    "standalone": false
+  },
   "unitarias": {
+    "pruebas": 178,
+    "aprobadas": 178,
     "fallidas": 0,
-    "aprobadas": 177,
-    "pruebas": 177
+    "finUTC": "2026-12-07T14:29:03.787Z"
   },
   "endToEnd": {
-    "finUTC": "2026-12-04T00:53:26.953Z",
-    "fallidas": 0,
+    "pruebas": 8,
     "aprobadas": 8,
-    "pruebas": 8
+    "fallidas": 0,
+    "finUTC": "2026-12-07T15:25:12.037Z"
   },
   "apk": {
+    "fechaUTC": "2026-12-07T15:59:58.0830898Z",
+    "apk": "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\tmp\\semana-7\\entregables\\AgendaDental-S7-v1.0.3-release.apk",
+    "appId": "cl.duoc.agendadental",
+    "nombre": "AgendaDental",
+    "version": "1.0.3",
+    "versionCode": 4,
     "tipo": "release",
     "depurable": false,
-    "firma": "VERIFICADA",
-    "esquemas": [
+    "apiLocalEmpaquetada": true,
+    "servidorDesarrollo": false,
+    "apiE2E": false,
+    "archivosPrivadosOPruebas": 0,
+    "iconoWebPropio": true,
+    "webViewDebugging": false,
+    "sha256": "749A6C4AEFBCC3F2B66ED73025D02433C631E19C431C211D49B42BC846C31C50",
+    "ejecucionAndroid": "Se verifica por separado con scripts/pruebas-android-s7.ps1",
+    "resultado": "APROBADO"
+  },
+  "firma": {
+    "fechaUTC": "2026-12-07T15:59:46.4219415Z",
+    "apk": "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\tmp\\semana-7\\entregables\\AgendaDental-S7-v1.0.3-release.apk",
+    "bytes": 13697932,
+    "sha256": "749A6C4AEFBCC3F2B66ED73025D02433C631E19C431C211D49B42BC846C31C50",
+    "alias": "agendadental-release",
+    "algoritmo": "RSA 3072 / SHA256withRSA",
+    "validezDias": 10000,
+    "esquemasVerificados": [
       "v2",
       "v3"
-    ]
+    ],
+    "alineacion": "16 KiB para bibliotecas nativas, 4 bytes para otros datos",
+    "firma": "VERIFICADA",
+    "clavePrivada": "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\.firma\\agendadental-release.p12",
+    "credenciales": "Protegidas por DPAPI; solo la cuenta Windows que las creó puede descifrarlas",
+    "certificadoPublico": "certificado-publico.pem"
   },
   "appBundle": {
-    "firma": "jarsigner -strict: APROBADA",
-    "compilacion": "BUILD SUCCESSFUL",
-    "archivosWebIgualesAlApk": 1505,
-    "mismoCertificadoQueApk": true,
-    "bundletool": "validate: APROBADO"
+    "fechaUTC": "2026-12-07T16:00:24.066965+00:00",
+    "appId": "cl.duoc.agendadental",
+    "version": "1.0.3",
+    "versionCode": 4,
+    "depurable": false,
+    "estructuraAppBundle": "APROBADA",
+    "archivosWebIgualesAlApkFirmado": 1505,
+    "archivosWebDiferentes": 0,
+    "clavesPrivadasEmpaquetadas": false,
+    "bundletool": "1.18.3: validate aprobado",
+    "sha256": "957ec06f0b16b29de509caf932f0dd05dab2ae9ace118be9530517f4bbba91e5",
+    "bytes": 10660550,
+    "resultado": "APROBADO"
+  },
+  "android": {
+    "estado": "PREPARADO_PARA_PRUEBA_EN_CELULAR",
+    "apkSha256": "749A6C4AEFBCC3F2B66ED73025D02433C631E19C431C211D49B42BC846C31C50",
+    "pruebaFinalEnTelefono": "A cargo del usuario, según su indicación del 7 de diciembre de 2026.",
+    "emuladorFinal": "No finalizado: inestabilidad de System UI en API 36 y WebView 83 en API 30.",
+    "ejecucionPreliminar": {
+      "apkSha256": "290380EAE1479455629878966D1029834E78BE05088558F5D036CFF1D6814C69",
+      "resultado": "APROBADO",
+      "alcance": "Revisión anterior al ajuste visual de contraste. No valida el APK final."
+    }
+  },
+  "interfazMovil": {
+    "componentes": "Ionic; NgModules conservados",
+    "cambio": "Contraste de barras del sistema al volver de cámara",
+    "pruebaFinal": "Pendiente en el celular del usuario"
   },
   "ficha": {
-    "recursosPNG": 6,
+    "documento": "Ficha_Play_Store_AgendaDental_S7.docx",
     "publicadaEnGooglePlay": false,
-    "revisionVisual": "APROBADO",
-    "paginas": 4
+    "recursosPNG": 6
   },
   "lint": "APROBADO",
-  "pruebaFisica": "Pendiente: no habia dispositivo o emulador conectado",
-  "pendiente": "Paso 9: ZIP final",
-  "clavePrivada": "Excluida del repositorio",
+  "pendientes": [
+    "Prueba final en celular a cargo del usuario"
+  ],
+  "alcance": "APK final compilado, firmado e inspeccionado. Pruebas Angular y E2E aprobadas. La prueba del APK final en teléfono queda a cargo del usuario.",
+  "clavePrivada": "Excluida del repositorio y del ZIP",
   "artefactos": [
     {
       "archivo": "entregas/semana-7/AgendaDental-S7-v1.0.3-release.aab",
-      "bytes": 10667878,
-      "sha256": "6DCCD01F3335C79CD7642C0B94BE4F8BCF9E7EC8E6FD67EFD96BEC86BFA4B2BF"
+      "bytes": 10660550,
+      "sha256": "957EC06F0B16B29DE509CAF932F0DD05DAB2AE9ACE118BE9530517F4BBBA91E5"
     },
     {
       "archivo": "entregas/semana-7/AgendaDental-S7-v1.0.3-release.apk",
       "bytes": 13697932,
-      "sha256": "F69004BE7AE033B6075B9CF4513A1F9BE5AFFE849E08D7E57C9E5490B725FC4A"
+      "sha256": "749A6C4AEFBCC3F2B66ED73025D02433C631E19C431C211D49B42BC846C31C50"
     },
     {
       "archivo": "entregas/semana-7/Ficha_Play_Store_AgendaDental_S7.docx",
