@@ -1,4 +1,4 @@
-﻿param([string]$Salida, [string]$Entregables)
+﻿param([string]$Salida, [string]$Entregables, [switch]$OmitirCompilacion)
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
 $baseTrabajo = Join-Path (Split-Path -Parent $raiz) 'tmp/semana-7'
@@ -21,7 +21,9 @@ $registro = Join-Path $carpeta 'bundle-release.log'
 Push-Location $raiz
 try {
     # Se reutilizan los recursos de produccion ya verificados del paso 5.
+    if (-not $OmitirCompilacion) {
     Invoke-HerramientaS7 (Join-Path $raiz 'android/gradlew.bat') @('-p','android',':app:bundleRelease','--no-daemon','--max-workers=2','--console=plain') $registro
+    }
     $sinFirmar = Join-Path $raiz 'android/app/build/outputs/bundle/release/app-release.aab'
     if (-not (Test-Path -LiteralPath $sinFirmar)) { throw 'No se genero el App Bundle.' }
     $protegidos = [Convert]::FromBase64String([IO.File]::ReadAllText($credenciales).Trim())

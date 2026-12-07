@@ -38,6 +38,7 @@ try {
         $texto = Leer-Entrada $script.FullName
         if ($texto.Contains('http://192.168.1.87:3000')) { $contieneApi = $true }
         if ($texto.Contains('http://127.0.0.1:3177')) { throw 'Se empaquetó la API de las pruebas E2E.' }
+        if ($texto.Contains('Turno2026!') -or $texto.Contains('Clinica2026!') -or $texto.Contains('ClaveUnit2026!') -or $texto.Contains('GestionUnit2026!')) { throw 'Se empaquetó una contraseña de demostración o de pruebas.' }
     }
     if (-not $contieneApi) { throw 'No se encontró la API configurada para la evaluación.' }
     $prohibidos = @($zip.Entries | Where-Object { $_.FullName -match '\.(p12|jks|keystore|dpapi|spec\.ts|map)$' })
@@ -50,7 +51,7 @@ try {
         iconoWebPropio=$index.Contains('assets/icon/agendadental.svg');
         webViewDebugging=$cap.android.webContentsDebuggingEnabled;
         sha256=(Get-Sha256S7 (Resolve-Path -LiteralPath $Apk).Path);
-        pruebaFisica='Pendiente: no hay un dispositivo o emulador conectado';
+        ejecucionAndroid='Se verifica por separado con scripts/pruebas-android-s7.ps1';
         resultado='APROBADO'
     }
     $resultado | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $Salida 'apk-verificacion.json') -Encoding utf8

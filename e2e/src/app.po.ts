@@ -1,6 +1,8 @@
 import { browser, by, element, ElementFinder, protractor } from 'protractor';
 
 export class AgendaPage {
+  readonly usuario = 's7qa';
+  readonly clave = process.env['S7_E2E_PASSWORD'] || '';
   private readonly espera = protractor.ExpectedConditions;
   pagina(nombre: string): string { return `app-${nombre}:not(.ion-page-hidden)`; }
   async clic(objetivo: ElementFinder): Promise<void> {
@@ -59,10 +61,24 @@ export class AgendaPage {
     await browser.wait(async () => new URL(await browser.getCurrentUrl()).pathname === ruta, 20000, `Ruta esperada: ${ruta}`);
     await this.visible(`${this.pagina(ruta.slice(1))} h1`);
   }
-  async ingresar(usuario = 'Dental07', clave = 'Turno2026!'): Promise<void> {
+  async ingresar(usuario = this.usuario, clave = this.clave): Promise<void> {
     await this.escribir('login', 'usuario', usuario);
     await this.escribir('login', 'clave', clave);
     await this.boton('login', 'Ingresar');
+  }
+  async crearCuentaPrueba(): Promise<void> {
+    if (!this.clave) throw new Error('Falta la contraseña temporal del ejecutor E2E.');
+    await this.boton('login', 'Crear cuenta');
+    await this.ruta('/registro');
+    for (const [nombre, valor] of Object.entries({ nombre: 'Paciente', apellido: 'Pruebas', rut: '12.345.678-5',
+      correo: 'paciente.s7@example.com', telefono: '912345678', usuario: this.usuario, clave: this.clave, confirmacion: this.clave })) {
+      await this.escribir('registro', nombre, valor);
+    }
+    await this.nacimiento();
+    await this.boton('registro', 'Crear cuenta');
+    await this.ruta('/home');
+    await this.boton('home', 'Cerrar sesión');
+    await this.ruta('/login');
   }
   async texto(selector: string, esperado: string): Promise<void> {
     const { objetivo } = await this.visible(selector);

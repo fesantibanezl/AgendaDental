@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { SesionService } from '../acceso/sesion.service';
 import { DBTask } from './dbtask.service';
-import { prepararPersistencia, StoragePrueba } from './pruebas.helper';
+import { crearCuentaPrueba, prepararPersistencia, StoragePrueba } from './pruebas.helper';
 import { CLAVE_BASE_WEB, CLAVE_SESION } from './storage.service';
 import { verificarClave } from './credenciales';
 import { MigracionError } from './errores';
@@ -74,10 +74,11 @@ describe('DBTask, sesiones y migración real sobre SQLite', () => {
 
   it('no publica sesión cuando falla la confirmación de Ionic Storage', async () => {
     const {storage, motor} = await prepararPersistencia();
+    await crearCuentaPrueba();
     const sesion = TestBed.inject(SesionService);
     await sesion.inicializar();
     storage.falla = (clave, valor) => clave === CLAVE_SESION && (valor as {active:boolean}).active;
-    await expect(sesion.ingresar('Dental07','Turno2026!')).rejects.toThrow();
+    await expect(sesion.ingresar('Dental07','ClaveUnit2026!')).rejects.toThrow();
     expect(sesion.perfil()).toBeNull();
     expect(await motor.consultar('SELECT user_name FROM sesion_data WHERE active=1')).toEqual([]);
     expect(await storage.obtener(CLAVE_SESION)).toMatchObject({active:false});
@@ -85,8 +86,9 @@ describe('DBTask, sesiones y migración real sobre SQLite', () => {
 
   it('rechaza una referencia de sesión que no coincide con la base', async () => {
     const {storage, motor} = await prepararPersistencia();
+    await crearCuentaPrueba();
     const sesion = TestBed.inject(SesionService);
-    await sesion.ingresar('Dental07','Turno2026!');
+    await sesion.ingresar('Dental07','ClaveUnit2026!');
     await storage.guardar(CLAVE_SESION,{version:2,userName:'otro01',active:true});
     expect(await TestBed.inject(DBTask).consultarSesionActiva()).toBeNull();
     expect(await motor.consultar('SELECT * FROM sesion_data WHERE active=1')).toEqual([]);
@@ -94,8 +96,9 @@ describe('DBTask, sesiones y migración real sobre SQLite', () => {
 
   it('retira la autorización en memoria si falla consultar la sesión persistida', async () => {
     const {storage} = await prepararPersistencia();
+    await crearCuentaPrueba();
     const sesion = TestBed.inject(SesionService);
-    await sesion.ingresar('Dental07','Turno2026!');
+    await sesion.ingresar('Dental07','ClaveUnit2026!');
     vi.spyOn(storage,'obtener').mockRejectedValueOnce(new Error('Lectura no disponible'));
     await expect(sesion.verificarSesion()).rejects.toThrow();
     expect(sesion.perfil()).toBeNull();
@@ -103,8 +106,9 @@ describe('DBTask, sesiones y migración real sobre SQLite', () => {
 
   it('restaura SQLite y no publica cambios si falla guardar el archivo web', async () => {
     const {storage, motor} = await prepararPersistencia();
+    await crearCuentaPrueba();
     const sesion = TestBed.inject(SesionService);
-    await sesion.ingresar('Dental07','Turno2026!');
+    await sesion.ingresar('Dental07','ClaveUnit2026!');
     const bytes = await storage.obtener(CLAVE_BASE_WEB);
     storage.falla = clave => clave === CLAVE_BASE_WEB;
     await expect(sesion.actualizarPerfil({nombre:'Cambio',apellido:'Demo',correo:'dental07@example.com'})).rejects.toThrow();
@@ -115,8 +119,9 @@ describe('DBTask, sesiones y migración real sobre SQLite', () => {
 
   it('conserva el cierre pendiente para reintentar aunque la autorización ya esté bloqueada', async () => {
     const {storage} = await prepararPersistencia();
+    await crearCuentaPrueba();
     const sesion = TestBed.inject(SesionService);
-    await sesion.ingresar('Dental07','Turno2026!');
+    await sesion.ingresar('Dental07','ClaveUnit2026!');
     storage.falla = () => true;
     await expect(sesion.salir()).rejects.toThrow();
     expect(sesion.perfil()).toBeNull();
@@ -145,8 +150,9 @@ describe('DBTask, sesiones y migración real sobre SQLite', () => {
 
   it('un guardado en curso no vuelve a autorizar después de solicitar el cierre', async () => {
     const {motor} = await prepararPersistencia();
+    await crearCuentaPrueba();
     const sesion = TestBed.inject(SesionService);
-    await sesion.ingresar('Dental07','Turno2026!');
+    await sesion.ingresar('Dental07','ClaveUnit2026!');
     let avisar!: () => void;
     let liberar!: () => void;
     const iniciado = new Promise<void>(resolve => {avisar=resolve;});

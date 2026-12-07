@@ -1,14 +1,14 @@
-PRUEBA MANUAL EN ANDROID — SEMANA 5
+PRUEBA MANUAL EN ANDROID — CIERRE SEMANA 7
 
 Archivos
-AgendaDental-S5-debug.apk: aplicación de la clínica dental, versión 1.0.1.
-Esta actualización habilita el acceso a la API HTTP desde la vista de Android.
-Publicaciones-S5-debug.apk: proyecto independiente de JSONPlaceholder.
-Son APK de depuración para evaluación. No necesitan depuración USB para
-instalarse manualmente. Requieren Android 7.0 o posterior y una WebView actual.
+AgendaDental-S7-v1.0.3-release.apk: aplicación de la clínica dental, firmada
+con la identidad release del proyecto. Requiere Android 7.0 o posterior y una
+WebView actual. Las comprobaciones del emulador y sus tiempos están en las
+evidencias Android de Semana 7. El APK adicional de instrumentación solo sirve
+para automatizar pruebas y no forma parte de los entregables.
 
 Instalación
-Copia los APK al teléfono mediante USB en modo transferencia de archivos,
+Copia el APK al teléfono mediante USB en modo transferencia de archivos,
 una nube personal u otro medio de tu preferencia. Abre cada APK desde el
 administrador de archivos e instala. Si Android pide autorización para instalar
 desde ese administrador, decide y concede ese permiso en el propio teléfono.
@@ -16,11 +16,10 @@ No desinstales una versión anterior si quieres conservar los datos locales;
 intenta actualizarla. Una firma distinta puede impedir la actualización.
 
 AgendaDental y acceso
-Abre AgendaDental. Cuenta ficticia de paciente:
-Usuario: Dental07
-Contraseña: Turno2026!
-La cuenta se crea en su primer ingreso correcto. Si ya existía con otra
-contraseña en el teléfono, se conserva la contraseña registrada.
+Abre AgendaDental y pulsa Crear cuenta. Usa datos ficticios válidos y elige
+tu propio usuario y contraseña. El inicio de sesión no crea cuentas y ya no
+hay una contraseña compartida de demostración. Las cuentas guardadas de una
+versión anterior conservan sus datos y su contraseña registrada.
 Inicio debe mostrar el saludo, las citas y los accesos. El formulario de datos
 personales solo debe aparecer en Mi perfil.
 
@@ -75,9 +74,8 @@ real y no deben interpretarse como datos persistentes. No necesita la API local
 de AgendaDental ni las cuentas de paciente.
 
 Estado de verificación
-Ambos proyectos tienen APK compilado y firma verificada. Aprobaron 161 pruebas
-unitarias de AgendaDental y 10 de Publicaciones, además de las comprobaciones
-HTTP de ambas API. El usuario confirmó la instalación y la captura de fotos
-en su Redmi 13C 5G. También confirmó que el servidor responde desde el navegador
-del teléfono. Quedan pendientes el guardado por API con la actualización 1.0.1,
-la recuperación de la foto al reabrir y las pruebas de ubicación y mapa.
+Consulta evidencias/semana-7 y los registros complementarios de la ejecución
+actual. Las pruebas automatizadas de Android utilizan el APK release, una
+cuenta creada en la interfaz, SQLite nativo, cámara emulada y coordenadas
+sintéticas. Los reportes distinguen las funciones comprobadas del alcance
+particular del emulador; no sustituyen una medición en todos los teléfonos.

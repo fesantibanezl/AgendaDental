@@ -7,6 +7,8 @@ if (archivoLocal.exists()) archivoLocal.withInputStream { clavesLocales.load(it)
 android {
     namespace = "cl.duoc.agendadental"
     compileSdk = rootProject.ext.compileSdkVersion
+    // Permite probar el APK release firmado sin habilitar depuración en él.
+    testBuildType = project.findProperty('s7TestBuildType') ?: 'debug'
     defaultConfig {
         applicationId "cl.duoc.agendadental"
         minSdkVersion rootProject.ext.minSdkVersion

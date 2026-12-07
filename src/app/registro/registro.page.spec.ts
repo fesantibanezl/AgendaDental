@@ -28,7 +28,7 @@ describe('registro con inicio de sesión', () => {
     }).compileComponents();
     const fixture = TestBed.createComponent(RegistroPage);
     pagina = fixture.componentInstance;
-    Object.assign(pagina, { usuario: '  Ana01  ', nombre: 'Ana', apellido: 'Prueba', correo: 'ana@example.com', rut: '12.345.678-5', telefono: '9 1234 5678', fechaNacimiento: new Date(2000, 1, 29), clave: 'Turno2026!', confirmacion: 'Turno2026!' });
+    Object.assign(pagina, { usuario: '  Ana01  ', nombre: 'Ana', apellido: 'Prueba', correo: 'ana@example.com', rut: '12.345.678-5', telefono: '9 1234 5678', fechaNacimiento: new Date(2000, 1, 29), clave: 'ClaveUnit2026!', confirmacion: 'ClaveUnit2026!' });
     fixture.detectChanges();
     await fixture.whenStable();
     formulario = fixture.debugElement.query(By.directive(NgForm)).injector.get(NgForm);
@@ -36,8 +36,8 @@ describe('registro con inicio de sesión', () => {
 
   it('normaliza el usuario, activa la sesión y abre Inicio después de crear la cuenta', async () => {
     await pagina.registrar(formulario);
-    expect(registrar).toHaveBeenCalledWith({ usuario: 'ana01', nombre: 'Ana', apellido: 'Prueba', correo: 'ana@example.com', rut: '12.345.678-5', telefono: '9 1234 5678', fechaNacimiento: '2000-02-29' }, 'Turno2026!');
-    expect(ingresar).toHaveBeenCalledWith('ana01', 'Turno2026!');
+    expect(registrar).toHaveBeenCalledWith({ usuario: 'ana01', nombre: 'Ana', apellido: 'Prueba', correo: 'ana@example.com', rut: '12.345.678-5', telefono: '9 1234 5678', fechaNacimiento: '2000-02-29' }, 'ClaveUnit2026!');
+    expect(ingresar).toHaveBeenCalledWith('ana01', 'ClaveUnit2026!');
     expect(navigateRoot).toHaveBeenCalledWith(['/home'], { replaceUrl: true });
     expect(formulario.pristine).toBe(true);
   });

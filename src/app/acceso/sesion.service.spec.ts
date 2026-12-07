@@ -1,9 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
-import { prepararPersistencia } from '../persistencia/pruebas.helper';
+import { crearCuentaPrueba, prepararPersistencia } from '../persistencia/pruebas.helper';
+import { DBTask } from '../persistencia/dbtask.service';
 import { AlmacenamientoSesionError, RutDuplicadoError, SesionService } from './sesion.service';
 
-describe('acceso con la cuenta de demostración', () => {
+describe('acceso exclusivamente con cuentas registradas', () => {
   let sesion: SesionService;
   const personales = { rut: '12.345.678-5', telefono: '9 1234 5678', fechaNacimiento: '2000-02-29' };
 
@@ -32,13 +33,14 @@ describe('acceso con la cuenta de demostración', () => {
 
   it('informa el almacenamiento dañado sin sobrescribir las cuentas guardadas', async () => {
     localStorage.setItem('agendadental.cuentas.v1', 'contenido dañado');
-    await expect(sesion.ingresar('Dental07', 'Turno2026!')).rejects.toBeInstanceOf(AlmacenamientoSesionError);
+    await expect(sesion.ingresar('Dental07', 'ClaveUnit2026!')).rejects.toBeInstanceOf(AlmacenamientoSesionError);
     expect(localStorage.getItem('agendadental.cuentas.v1')).toBe('contenido dañado');
     expect(sesion.perfil()).toBeNull();
   });
 
-  it('habilita la gestión de demostración y conserva su rol al editar el perfil', async () => {
-    expect(await sesion.ingresar('Gestion1', 'Clinica2026!')).toBe(true);
+  it('conserva el rol de una cuenta de gestión previamente autorizada al editar el perfil', async () => {
+    await crearCuentaPrueba({usuario:'gestion1',nombre:'Gestión',apellido:'Clínica',correo:'gestion@example.com',rol:'gestion'}, 'GestionUnit2026!');
+    expect(await sesion.ingresar('Gestion1', 'GestionUnit2026!')).toBe(true);
     expect(sesion.esGestion()).toBe(true);
     expect(await sesion.actualizarPerfil({ nombre: 'Gestión', apellido: 'Prueba', correo: 'gestion@example.com' })).toBe(true);
     expect(sesion.esGestion()).toBe(true);
@@ -53,14 +55,23 @@ describe('acceso con la cuenta de demostración', () => {
     expect(sesion.esGestion()).toBe(false);
   });
 
-  it('permite entrar sin registro previo y conserva las ediciones del perfil', async () => {
-    expect(await sesion.ingresar('Dental07', 'Turno2026!')).toBe(true);
+  it('rechaza cuentas inexistentes sin crearlas al intentar ingresar', async () => {
+    for (const [usuario, clave] of [['Dental07','ClaveUnit2026!'], ['Gestion1','GestionUnit2026!']]) {
+      expect(await sesion.ingresar(usuario, clave)).toBe(false);
+      expect(await TestBed.inject(DBTask).existeUsuario(usuario.toLowerCase())).toBe(false);
+    }
+    expect(sesion.perfil()).toBeNull();
+  });
+
+  it('conserva las ediciones de una cuenta registrada al volver a ingresar', async () => {
+    await crearCuentaPrueba();
+    expect(await sesion.ingresar('Dental07', 'ClaveUnit2026!')).toBe(true);
     expect(sesion.perfil()?.usuario).toBe('dental07');
     expect(await sesion.actualizarPerfil({ nombre: 'Ana', apellido: 'Demo', correo: 'ana@example.com' })).toBe(true);
 
     await sesion.salir();
 
-    expect(await sesion.ingresar('Dental07', 'Turno2026!')).toBe(true);
+    expect(await sesion.ingresar('Dental07', 'ClaveUnit2026!')).toBe(true);
     expect(sesion.perfil()?.nombre).toBe('Ana');
   });
 
@@ -70,7 +81,7 @@ describe('acceso con la cuenta de demostración', () => {
       ...personales, usuario: 'Dental07', nombre: 'Ana', apellido: 'Prueba', correo: 'ana@example.com',
     }, 'Otra2026!')).toBe('creada');
 
-    expect(await sesion.ingresar('Dental07', 'Turno2026!')).toBe(false);
+    expect(await sesion.ingresar('Dental07', 'ClaveUnit2026!')).toBe(false);
     expect(await sesion.ingresar('Dental07', 'Otra2026!')).toBe(true);
     expect(sesion.perfil()?.nombre).toBe('Ana');
   });

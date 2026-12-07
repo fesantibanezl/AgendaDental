@@ -4,7 +4,7 @@ import { vi } from 'vitest';
 import { Api, ErrorApi } from './api';
 import { PerfilApiService } from './perfil-api.service';
 import { SesionService } from '../acceso/sesion.service';
-import { prepararPersistencia, StoragePrueba } from '../persistencia/pruebas.helper';
+import { crearCuentaPrueba, prepararPersistencia, StoragePrueba } from '../persistencia/pruebas.helper';
 
 describe('Mi perfil con API y copia SQLite', () => {
   let servicio: PerfilApiService;
@@ -19,7 +19,8 @@ describe('Mi perfil con API y copia SQLite', () => {
       modificar: vi.fn(() => of({ ...datos, id: 'dental07' })) };
     TestBed.configureTestingModule({ providers: [{ provide: Api, useValue: api }] });
     sesion = TestBed.inject(SesionService);
-    await sesion.ingresar('Dental07', 'Turno2026!');
+    await crearCuentaPrueba();
+    await sesion.ingresar('Dental07', 'ClaveUnit2026!');
     servicio = TestBed.inject(PerfilApiService);
   });
   afterEach(() => vi.unstubAllGlobals());

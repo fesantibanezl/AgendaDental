@@ -1,12 +1,45 @@
 # AgendaDental
 
 App de reservas de una clínica dental para Programación de
-Aplicaciones Móviles. La Semana 5 continúa la versión de Semana 4 en la rama
-`semana-5`. La aplicación incorpora Inicio, fichas de Profesionales y cinco componentes
+Aplicaciones Móviles. Esta revisión corresponde al cierre de Semana 7 en la rama
+`semana-7`. La aplicación incorpora Inicio, fichas de Profesionales y componentes
 reutilizables y consulta y actualización del perfil mediante una API local. Usa la misma base de dependencias que
 SkeletonAPP: Angular 21.2, Ionic Angular 9 y Angular Material 21.2.
 
 ## Semana 7: entorno y pruebas
+
+La revisión de cierre elimina el alta automática de cuentas y sus contraseñas
+predefinidas del código de ejecución. En una instalación nueva, utiliza
+**Crear cuenta** y elige tus propias credenciales. Las cuentas previamente
+guardadas conservan sus datos y su rol; el registro público sigue creando
+únicamente pacientes y no concede permisos de gestión.
+
+Las pruebas crean sus propios datos: las unitarias preparan cuentas en SQLite
+de prueba y las E2E registran un paciente desde la interfaz con una contraseña
+aleatoria que genera el ejecutor. Esos datos no se incluyen en el APK.
+
+Para verificar Android, después de compilar y firmar el release:
+
+```powershell
+powershell -NoProfile -File scripts/pruebas-android-s7.ps1
+```
+
+El script compila un APK de instrumentación independiente y lo firma con la
+misma identidad para probar el release sin habilitar depuración en él. Usa el
+AVD existente `Medium_Phone_API_36.1` con un directorio de datos aislado, puerto
+5560, cámara emulada y ubicación GPS sintética. No borra datos del teléfono ni
+del AVD habitual. El APK de pruebas es complementario y no es el entregable.
+
+Comprueba registro, teclado Android, reserva, SQLite nativo, integridad de
+tablas, cámara, persistencia después de `force-stop` y seguimiento de ubicación.
+La actividad Android restaura iconos oscuros en las barras del sistema al
+recuperar el foco, para conservar contraste sobre la interfaz clara al volver
+de la cámara. La prueba comprueba también esa condición. Las capturas esperan
+al dibujo de WebView para registrar una pantalla estable.
+Guarda capturas, resultados y tiempos en `../tmp/semana-7/complementarios/android`.
+Las mediciones incluyen la sobrecarga de instrumentación y del emulador; no
+constituyen un benchmark general de teléfonos. El mapa depende además del
+servicio y de la clave de Google Maps configurada localmente.
 
 La rama `semana-7` continúa `main`. Para habilitar el JDK y el SDK existentes
 en la sesión de PowerShell, ejecuta `. ./scripts/entorno-semana7.ps1`.
@@ -221,10 +254,9 @@ y comprueba la sesión en SQLite e Ionic Storage antes de autorizar.
 Las direcciones inválidas abren 404. Las cinco páginas clínicas son Inicio,
 Mis citas, Reservar cita, Mi perfil y Profesionales y certificaciones.
 
-Para probar el acceso, ingresa con el usuario `Dental07` y la contraseña
-`Turno2026!`. La app crea esa cuenta ficticia en el primer ingreso, sin pasar por
-**Crear cuenta**. Si ya registraste `Dental07` en ese navegador, ingresa con la
-contraseña que elegiste al registrarlo.
+Para probar el acceso en una instalación nueva, abre **Crear cuenta**, completa
+los datos de prueba y elige usuario y contraseña. Después ingresa con esa cuenta.
+El intento de acceso nunca crea cuentas ni acepta credenciales universales.
 
 Las cuentas se guardan en SQLite con un verificador PBKDF2. En Android se utiliza
 el plugin nativo; en el navegador, SQL.js conserva la base mediante Ionic Storage.
@@ -244,9 +276,10 @@ declaran y exportan desde `ComponentsModule`:
 | Tarjeta de cita | En Inicio y Mis citas; recibe la cita y emite su ID al pulsar la acción. |
 | Insignia de estado | Chip Material en las tarjetas y el detalle de la cita; conserva su entrada estado. |
 
-Para gestionar los antecedentes ficticios, ingresa con `Gestion1` y
-`Clinica2026!`. La cuenta se crea en su primer ingreso correcto. El registro
-público siempre crea pacientes y reserva ese nombre para la demostración.
+Para gestionar antecedentes se necesita una cuenta previamente autorizada con
+rol de gestión. La revisión de Semana 7 eliminó la creación automática y la
+contraseña compartida de esa cuenta. El registro público siempre crea pacientes
+y mantiene reservado el identificador de gestión de las versiones anteriores.
 Las cuentas antiguas sin rol se tratan como pacientes. La edición del perfil
 conserva el rol y el cierre de sesión elimina el acceso de gestión.
 

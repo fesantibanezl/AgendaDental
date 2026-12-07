@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { prepararPersistencia } from '../persistencia/pruebas.helper';
+import { crearCuentaPrueba, prepararPersistencia } from '../persistencia/pruebas.helper';
 import { TestBed } from '@angular/core/testing';
 import { SesionService } from '../acceso/sesion.service';
 import { AntecedentesService } from './antecedentes.service';
@@ -19,7 +19,9 @@ describe('antecedentes de los profesionales', () => {
     localStorage.clear(); sessionStorage.clear();
     await prepararPersistencia();
     sesion = TestBed.inject(SesionService);
-    await sesion.ingresar('Dental07','Turno2026!');
+    await crearCuentaPrueba();
+    await crearCuentaPrueba({usuario:'gestion1',nombre:'Gestión',apellido:'Prueba',correo:'gestion@example.com',rol:'gestion'}, 'GestionUnit2026!');
+    await sesion.ingresar('Dental07','ClaveUnit2026!');
     servicio = TestBed.inject(AntecedentesService);
   });
   afterEach(() => { localStorage.clear(); sessionStorage.clear(); vi.unstubAllGlobals(); });
@@ -31,7 +33,7 @@ describe('antecedentes de los profesionales', () => {
   });
 
   it('asocia registros al profesional y descarta las fechas que ya no corresponden a la opción elegida', async () => {
-    await sesion.ingresar('Gestion1','Clinica2026!');
+    await sesion.ingresar('Gestion1','GestionUnit2026!');
     await servicio.agregarExperiencia('camila', experiencia);
     await servicio.agregarCertificacion('camila', certificado);
     expect(servicio.experienciasDe('camila')[0].termino).toBeNull();
@@ -40,13 +42,13 @@ describe('antecedentes de los profesionales', () => {
     const recuperado = TestBed.runInInjectionContext(() => new AntecedentesService());
     expect(recuperado.experienciasDe('camila')).toHaveLength(1);
     expect(recuperado.certificacionesDe('camila')).toHaveLength(1);
-    await sesion.ingresar('Dental07','Turno2026!');
+    await sesion.ingresar('Dental07','ClaveUnit2026!');
     expect(recuperado.certificacionesDe('camila')[0].nombre).toBe(certificado.nombre);
     await expect(recuperado.agregarExperiencia('camila', experiencia)).rejects.toThrow(/gestión/);
   });
 
   it('rechaza profesionales inexistentes y fechas incoherentes sin guardar registros', async () => {
-    await sesion.ingresar('Gestion1','Clinica2026!');
+    await sesion.ingresar('Gestion1','GestionUnit2026!');
     await expect(servicio.agregarExperiencia('inexistente', experiencia)).rejects.toThrow(/profesional/);
     await expect(servicio.agregarExperiencia('camila', { ...experiencia, actual: false, termino: 2019 })).rejects.toThrow(/término/);
     await expect(servicio.agregarCertificacion('camila', { ...certificado, vence: true, vencimiento: '2023-01-01' })).rejects.toThrow(/vencimiento/);
@@ -61,11 +63,11 @@ describe('antecedentes de los profesionales', () => {
   });
 
   it('actualiza experiencias sin cambiar su ID o profesional y conserva la consulta de pacientes', async () => {
-    await sesion.ingresar('Gestion1','Clinica2026!');
+    await sesion.ingresar('Gestion1','GestionUnit2026!');
     const original = await servicio.agregarExperiencia('camila',experiencia);
     const actualizado = await servicio.actualizarExperiencia('camila',original.id,{...experiencia,empresa:'Nueva clínica',actual:false,termino:2024});
     expect(actualizado).toMatchObject({id:original.id,profesionalId:'camila',empresa:'Nueva clínica',termino:2024});
-    await sesion.ingresar('Dental07','Turno2026!');
+    await sesion.ingresar('Dental07','ClaveUnit2026!');
     expect(servicio.experienciasDe('camila')[0]).toMatchObject(actualizado);
     await expect(servicio.actualizarExperiencia('camila',original.id,experiencia)).rejects.toThrow(/gestión/);
     await expect(servicio.eliminarExperiencia('camila',original.id)).rejects.toThrow(/gestión/);
@@ -73,17 +75,17 @@ describe('antecedentes de los profesionales', () => {
   });
 
   it('actualiza certificaciones y limpia el vencimiento cuando deja de corresponder', async () => {
-    await sesion.ingresar('Gestion1','Clinica2026!');
+    await sesion.ingresar('Gestion1','GestionUnit2026!');
     const original = await servicio.agregarCertificacion('camila',{...certificado,vence:true,vencimiento:'2030-01-01'});
     await servicio.actualizarCertificacion('camila',original.id,{...certificado,nombre:'Certificación actualizada',vence:false});
     expect(servicio.certificacionesDe('camila')[0]).toMatchObject({id:original.id,nombre:'Certificación actualizada',vence:false,vencimiento:null});
-    await sesion.ingresar('Dental07','Turno2026!');
+    await sesion.ingresar('Dental07','ClaveUnit2026!');
     await expect(servicio.actualizarCertificacion('camila',original.id,certificado)).rejects.toThrow(/gestión/);
     await expect(servicio.eliminarCertificacion('camila',original.id)).rejects.toThrow(/gestión/);
   });
 
   it('elimina solo el antecedente identificado y rechaza volver a editarlo', async () => {
-    await sesion.ingresar('Gestion1','Clinica2026!');
+    await sesion.ingresar('Gestion1','GestionUnit2026!');
     const e = await servicio.agregarExperiencia('camila',experiencia);
     const c = await servicio.agregarCertificacion('camila',certificado);
     await servicio.agregarExperiencia('diego',experiencia);
@@ -97,7 +99,7 @@ describe('antecedentes de los profesionales', () => {
   });
 
   it('rechaza cambiar el profesional o guardar una edición inválida sin alterar el original', async () => {
-    await sesion.ingresar('Gestion1','Clinica2026!');
+    await sesion.ingresar('Gestion1','GestionUnit2026!');
     const e = await servicio.agregarExperiencia('camila',experiencia);
     const c = await servicio.agregarCertificacion('camila',certificado);
     await expect(servicio.actualizarExperiencia('diego',e.id,experiencia)).rejects.toThrow(/no está disponible/);

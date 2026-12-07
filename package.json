@@ -12,6 +12,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:s7": "node scripts/pruebas-unitarias-s7.cjs",
+    "test:android:s7": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pruebas-android-s7.ps1",
     "e2e:instalar": "npm ci --prefix e2e --ignore-scripts --no-audit --no-fund",
     "e2e": "node scripts/ejecutar-e2e.cjs",
     "lint": "ng lint",

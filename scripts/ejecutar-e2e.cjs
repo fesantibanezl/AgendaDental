@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const net = require('node:net');
 const { spawn, spawnSync } = require('node:child_process');
+const { randomBytes } = require('node:crypto');
 const raiz = path.resolve(__dirname, '..');
 const salida = path.resolve(process.env.S7_OUTPUT_DIR || path.join(raiz, '../tmp/semana-7/complementarios'));
 const carpeta = path.join(salida, 'end-to-end');
@@ -71,7 +72,7 @@ async function main() {
     codigo = await new Promise((resolve, reject) => {
       const prueba = spawn(process.execPath, [protractor, 'e2e/protractor.conf.cjs'], {
         cwd: raiz, windowsHide: true, env: { ...process.env, CHROMEDRIVER_PATH: driver,
-          CHROME_BIN: chrome, S7_E2E_OUTPUT: carpeta, FORCE_COLOR: '0' },
+          CHROME_BIN: chrome, S7_E2E_OUTPUT: carpeta, S7_E2E_PASSWORD: `Qa1!${randomBytes(18).toString('hex').slice(0, 12)}`, FORCE_COLOR: '0' },
       });
       for (const canal of ['stdout', 'stderr']) prueba[canal].on('data', datos => { process[canal].write(datos); log.write(datos); });
       prueba.once('error', reject);

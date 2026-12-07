@@ -12,6 +12,7 @@ describe('Semana 7: recorridos reales de AgendaDental con Protractor', () => {
     await browser.waitForAngularEnabled(false);
     await browser.get('/login');
     await app.ruta('/login');
+    await app.crearCuentaPrueba();
   });
   afterEach(async () => {
     // La captura debe corresponder a la pantalla estable, sin la pagina anterior
@@ -33,7 +34,7 @@ describe('Semana 7: recorridos reales de AgendaDental con Protractor', () => {
     expect(await element(by.css('app-reservar-cita')).isPresent()).toBe(false);
   });
   it('E2E-02 rechaza una contraseña incorrecta y permite corregirla, ingresar y cerrar sesión', async () => {
-    await app.ingresar('Dental07', 'Otra2026!');
+    await app.ingresar(app.usuario, 'NoEsLaClave2026!');
     await app.texto(`${app.pagina('login')} p.agenda-form-error`, 'no coinciden');
     expect(new URL(await browser.getCurrentUrl()).pathname).toBe('/login');
     await app.ingresar();

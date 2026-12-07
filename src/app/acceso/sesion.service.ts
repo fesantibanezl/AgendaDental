@@ -11,8 +11,7 @@ export interface PerfilPaciente extends DatosPersonales {
   usuario: string;
   rol?: 'paciente' | 'gestion';
 }
-const PERFIL_DEMO: PerfilPaciente = { usuario: 'dental07', nombre: 'Paciente', apellido: 'Demo', correo: 'dental07@example.com' };
-const PERFIL_GESTION: PerfilPaciente = { usuario: 'gestion1', nombre: 'Gestión', apellido: 'Clínica', correo: 'gestion@example.com', rol: 'gestion' };
+const USUARIO_GESTION_RESERVADO = 'gestion1';
 
 @Injectable({ providedIn: 'root' })
 export class SesionService {
@@ -26,7 +25,7 @@ export class SesionService {
   verificarSesion(): Promise<PerfilPaciente | null> { return this.db.consultarSesionActiva(); }
 
   async registrar(perfil: PerfilPaciente, clave: string): Promise<ResultadoRegistro> {
-    if (normalizarUsuario(perfil.usuario) === PERFIL_GESTION.usuario) return 'duplicada';
+    if (normalizarUsuario(perfil.usuario) === USUARIO_GESTION_RESERVADO) return 'duplicada';
     if (errorUsuario(perfil.usuario) || !validPassword(clave) || errorDatosPersonales(perfil, true)) return 'invalida';
     return this.crearCuenta(normalizarDatosPersonales({ ...perfil, usuario: normalizarUsuario(perfil.usuario), rol: 'paciente' }), clave);
   }
@@ -39,10 +38,6 @@ export class SesionService {
     if (errorUsuario(usuario) || !validPassword(clave)) return false;
     await this.inicializar();
     const normalizado = normalizarUsuario(usuario);
-    if (!await this.db.existeUsuario(normalizado)) {
-      if (normalizado === PERFIL_DEMO.usuario && clave === 'Turno2026!') await this.crearCuenta(PERFIL_DEMO, clave);
-      if (normalizado === PERFIL_GESTION.usuario && clave === 'Clinica2026!') await this.crearCuenta(PERFIL_GESTION, clave);
-    }
     if (!await this.db.validarUsuario(normalizado, clave)) return false;
     await this.db.registrarSesion(normalizado);
     return true;
