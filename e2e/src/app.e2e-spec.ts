@@ -3,7 +3,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { AgendaPage } from './app.po';
 
-describe('Semana 7: recorridos reales de AgendaDental con Protractor', () => {
+describe('Semana 8: recorridos reales de AgendaDental con Protractor', () => {
   const app = new AgendaPage();
   let numero = 0;
   beforeEach(async () => {
@@ -22,7 +22,7 @@ describe('Semana 7: recorridos reales de AgendaDental con Protractor', () => {
     ), 15000, 'La interfaz no termino su animacion antes de la captura.');
     await browser.executeAsyncScript('const done = arguments[arguments.length - 1]; requestAnimationFrame(() => requestAnimationFrame(done));');
     numero++;
-    const carpeta = process.env['S7_E2E_OUTPUT']!;
+    const carpeta = (process.env['S8_E2E_OUTPUT'] || process.env['S7_E2E_OUTPUT'])!;
     fs.writeFileSync(path.join(carpeta, `caso-${String(numero).padStart(2, '0')}.png`), await browser.takeScreenshot(), 'base64');
     fs.writeFileSync(path.join(carpeta, `caso-${String(numero).padStart(2, '0')}-pantalla.txt`),
       `${await browser.getCurrentUrl()}\n\n${await element(by.css('body')).getText()}`);
@@ -97,19 +97,19 @@ describe('Semana 7: recorridos reales de AgendaDental con Protractor', () => {
     await app.pulsar(`${app.pagina('home')} a[href="/perfil"]`);
     await app.ruta('/perfil');
     await app.escribir('perfil', 'nombre', 'Paciente Pruebas');
-    await app.escribir('perfil', 'correo', 'pruebas.s7@example.com');
+    await app.escribir('perfil', 'correo', 'pruebas.s8@example.com');
     await app.boton('perfil', 'Guardar');
     await app.texto(`${app.pagina('perfil')} .perfil-estado`, 'Perfil actualizado.');
     await browser.refresh();
     await app.ruta('/perfil');
     await browser.wait(async () => await element(by.css(`${app.pagina('perfil')} ion-input[name="nombre"] input`)).getAttribute('value') === 'Paciente Pruebas', 15000);
-    expect(await element(by.css(`${app.pagina('perfil')} ion-input[name="correo"] input`)).getAttribute('value')).toBe('pruebas.s7@example.com');
+    expect(await element(by.css(`${app.pagina('perfil')} ion-input[name="correo"] input`)).getAttribute('value')).toBe('pruebas.s8@example.com');
   });
   it('E2E-07 registra una cuenta nueva con datos válidos e inicia su sesión', async () => {
     await app.boton('login', 'Crear cuenta');
     await app.ruta('/registro');
     for (const [nombre, valor] of Object.entries({ nombre: 'Ana', apellido: 'Pruebas', rut: '11.111.111-1',
-      correo: 'ana.s7@example.com', telefono: '912345678', usuario: 's7ana', clave: 'Prueba2026!', confirmacion: 'Prueba2026!' })) {
+      correo: 'ana.s8@example.com', telefono: '912345678', usuario: 's8ana', clave: 'Prueba2026!', confirmacion: 'Prueba2026!' })) {
       await app.escribir('registro', nombre, valor);
     }
     await app.nacimiento();
@@ -118,13 +118,13 @@ describe('Semana 7: recorridos reales de AgendaDental con Protractor', () => {
     await app.texto(`${app.pagina('home')} .bienvenida`, 'Ana');
     await app.boton('home', 'Cerrar sesión');
     await app.ruta('/login');
-    await app.ingresar('s7ana', 'Prueba2026!');
+    await app.ingresar('s8ana', 'Prueba2026!');
     await app.ruta('/home');
   });
   it('E2E-08 muestra la página 404 y permite regresar a Inicio', async () => {
     await app.ingresar();
     await app.ruta('/home');
-    await browser.get('/direccion-inexistente-s7');
+    await browser.get('/direccion-inexistente-s8');
     await app.texto(`${app.pagina('no-encontrada')} h1`, 'Página no encontrada');
     await app.boton('no-encontrada', 'Volver a Inicio');
     await app.ruta('/home');

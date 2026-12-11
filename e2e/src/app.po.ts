@@ -1,8 +1,8 @@
 import { browser, by, element, ElementFinder, protractor } from 'protractor';
 
 export class AgendaPage {
-  readonly usuario = 's7qa';
-  readonly clave = process.env['S7_E2E_PASSWORD'] || '';
+  readonly usuario = 's8qa';
+  readonly clave = process.env['S8_E2E_PASSWORD'] || process.env['S7_E2E_PASSWORD'] || '';
   private readonly espera = protractor.ExpectedConditions;
   pagina(nombre: string): string { return `app-${nombre}:not(.ion-page-hidden)`; }
   async clic(objetivo: ElementFinder): Promise<void> {
@@ -71,7 +71,7 @@ export class AgendaPage {
     await this.boton('login', 'Crear cuenta');
     await this.ruta('/registro');
     for (const [nombre, valor] of Object.entries({ nombre: 'Paciente', apellido: 'Pruebas', rut: '12.345.678-5',
-      correo: 'paciente.s7@example.com', telefono: '912345678', usuario: this.usuario, clave: this.clave, confirmacion: this.clave })) {
+      correo: 'paciente.s8@example.com', telefono: '912345678', usuario: this.usuario, clave: this.clave, confirmacion: this.clave })) {
       await this.escribir('registro', nombre, valor);
     }
     await this.nacimiento();
@@ -113,13 +113,33 @@ export class AgendaPage {
   }
   async nacimiento(): Promise<void> {
     await this.pulsar(`${this.pagina('registro')} mat-datepicker-toggle button`);
+    const estable = async () => {
+      await browser.wait(async () => browser.executeScript<boolean>(
+        'return !document.getAnimations().some(a => a.playState === "running" && Number.isFinite(a.effect.getComputedTiming().iterations));'
+      ), 15000, 'El calendario no terminó su transición.');
+    };
+    await this.visible('mat-multi-year-view');
+    let seleccionado = false;
     for (let intento = 0; intento < 10; intento++) {
-      const anio = element(by.cssContainingText('.mat-calendar-body-cell-content', '2000'));
-      if (await anio.isPresent()) { await this.clic(anio); break; }
+      await estable();
+      const anio = element(by.cssContainingText('mat-multi-year-view button.mat-calendar-body-cell', '2000'));
+      if (await anio.isPresent()) {
+        await this.clic(anio);
+        await this.visible('mat-year-view');
+        seleccionado = true;
+        break;
+      }
+      const periodo = element(by.css('.mat-calendar-period-button'));
+      const anterior = await periodo.getText();
       await this.pulsar('.mat-calendar-previous-button');
+      await browser.wait(async () => await periodo.getText() !== anterior, 15000, 'El calendario no cambió de período.');
     }
-    await this.pulsar('button.mat-calendar-body-cell'); // enero
-    await this.pulsar('button.mat-calendar-body-cell'); // día 1
+    if (!seleccionado) throw new Error('No se encontró el año 2000 en el calendario.');
+    await estable();
+    await this.pulsar('mat-year-view button.mat-calendar-body-cell'); // enero
+    await this.visible('mat-month-view');
+    await estable();
+    await this.pulsar('mat-month-view button.mat-calendar-body-cell'); // día 1
     await browser.wait(this.espera.invisibilityOf(element(by.css('mat-calendar'))), 15000);
   }
 }

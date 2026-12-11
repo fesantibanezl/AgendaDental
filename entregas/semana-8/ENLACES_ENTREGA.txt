@@ -1,0 +1,28 @@
+AGENDA DENTAL — SEMANA 8 — ENLACES PARA LA REVISIÓN DOCENTE
+
+Repositorio GitHub:
+https://github.com/fesantibanezl/AgendaDental
+
+Rama de esta entrega:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8
+
+Pruebas End-To-End completas (carpeta excluida del ZIP por instrucción del encargo):
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src
+
+Configuración solicitada en la rúbrica:
+https://github.com/fesantibanezl/AgendaDental/blob/semana-8/config.xml
+
+Entregables APK, AAB, ficha y presentación:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/entregas/semana-8
+
+Descarga directa del APK firmado:
+https://github.com/fesantibanezl/AgendaDental/raw/refs/heads/semana-8/entregas/semana-8/AgendaDental-S8-v1.0.4-release.apk
+
+Evidencias de pruebas y firma:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/evidencias/semana-8
+
+Información de privacidad del prototipo:
+https://github.com/fesantibanezl/AgendaDental/blob/semana-8/docs/PRIVACIDAD.md
+
+La rama incluye e2e/src completo. El ZIP académico lo excluye junto a node_modules.
+La PPT contiene también los enlaces de repositorio, rama y código E2E.

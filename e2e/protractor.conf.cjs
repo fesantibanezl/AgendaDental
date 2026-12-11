@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const salida = process.env.S7_E2E_OUTPUT;
+const salida = process.env.S8_E2E_OUTPUT || process.env.S7_E2E_OUTPUT;
 if (!salida) throw new Error('Ejecuta estas pruebas con npm run e2e.');
 exports.config = {
   directConnect: true,
@@ -14,7 +14,8 @@ exports.config = {
   getPageTimeout: 30000,
   capabilities: { browserName: 'chrome', 'goog:chromeOptions': {
     binary: process.env.CHROME_BIN,
-    args: ['--headless=new', '--window-size=430,932', '--lang=es-CL', '--disable-dev-shm-usage'],
+    args: ['--headless=new', '--window-size=430,932', '--lang=es-CL', '--disable-dev-shm-usage',
+      ...(process.env.E2E_CHROME_NO_SANDBOX === '1' ? ['--no-sandbox'] : [])],
     prefs: { 'credentials_enable_service': false, 'profile.password_manager_enabled': false },
   } },
   jasmineNodeOpts: { defaultTimeoutInterval: 90000, random: false, showColors: false },
@@ -51,6 +52,7 @@ exports.config = {
       plataforma: capacidades.get('platformName'), protractor: require('protractor/package.json').version,
       angular: require('../node_modules/@angular/core/package.json').version,
       viewportSolicitado: '430x932', sincronizacionAngular: false,
+      chromeSinSandbox: process.env.E2E_CHROME_NO_SANDBOX === '1',
     }, null, 2));
   },
 };

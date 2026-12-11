@@ -1,0 +1,79 @@
+{
+  "fechaUTC": "2026-12-11T06:14:33.164487+00:00",
+  "documento": "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\entregas\\semana-8\\Ficha_Play_Store_AgendaDental_S8.docx",
+  "caracteres": {
+    "nombre": 12,
+    "descripcionBreve": 65,
+    "descripcionCompleta": 984
+  },
+  "recursos": [
+    {
+      "archivo": "01-inicio.png",
+      "ancho": 500,
+      "alto": 781,
+      "modo": "RGB",
+      "bytes": 34077
+    },
+    {
+      "archivo": "02-reservar-cita.png",
+      "ancho": 500,
+      "alto": 781,
+      "modo": "RGB",
+      "bytes": 26555
+    },
+    {
+      "archivo": "03-mis-citas.png",
+      "ancho": 500,
+      "alto": 781,
+      "modo": "RGB",
+      "bytes": 28021
+    },
+    {
+      "archivo": "04-mi-perfil.png",
+      "ancho": 500,
+      "alto": 781,
+      "modo": "RGB",
+      "bytes": 37822
+    },
+    {
+      "archivo": "grafico-destacado-1024x500.png",
+      "ancho": 1024,
+      "alto": 500,
+      "modo": "RGB",
+      "bytes": 12825
+    },
+    {
+      "archivo": "icono-512.png",
+      "ancho": 512,
+      "alto": 512,
+      "modo": "RGBA",
+      "bytes": 6277
+    }
+  ],
+  "capturas": [
+    {
+      "archivo": "01-inicio.png",
+      "origen": "caso-08.png",
+      "textoAlternativo": "Inicio con próxima visita y accesos a Mis citas y Reservar cita."
+    },
+    {
+      "archivo": "02-reservar-cita.png",
+      "origen": "caso-03.png",
+      "textoAlternativo": "Formulario con prestación y profesional seleccionados para reservar una cita."
+    },
+    {
+      "archivo": "03-mis-citas.png",
+      "origen": "caso-04.png",
+      "textoAlternativo": "Lista de citas con una evaluación dental confirmada y acceso a su detalle."
+    },
+    {
+      "archivo": "04-mi-perfil.png",
+      "origen": "caso-06.png",
+      "textoAlternativo": "Perfil del paciente con datos de contacto de demostración."
+    }
+  ],
+  "publicadaEnPlayStore": false,
+  "camposNoInventados": [
+    "clasificación oficial IARC y aprobación de Google Play"
+  ]
+}

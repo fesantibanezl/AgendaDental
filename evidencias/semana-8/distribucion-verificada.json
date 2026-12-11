@@ -1,0 +1,22 @@
+﻿{
+    "fechaUTC":  "2026-12-11T05:56:56.4943296Z",
+    "resultado":  "APROBADO",
+    "appId":  "cl.duoc.agendadental",
+    "nombre":  "AgendaDental",
+    "version":  "1.0.4",
+    "versionCode":  5,
+    "autor":  "Felipe Santibáñez",
+    "correo":  "fe.santibanezl@duocuc.cl",
+    "minSdkVersion":  24,
+    "targetSdkVersion":  36,
+    "compileSdkVersion":  36,
+    "configXmlConsumidoPorGradle":  true,
+    "configuracionIonic":  [
+                               "ios",
+                               "android",
+                               "mobileweb"
+                           ],
+    "moduloPrincipalConfigurado":  true,
+    "compilacionIOS":  false,
+    "alcance":  "Distribución académica Android. iOS y mobileweb: configuración, sin binario iOS. API de evaluación en red local."
+}

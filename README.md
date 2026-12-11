@@ -1,10 +1,86 @@
 ﻿# AgendaDental
 
 App de reservas de una clínica dental para Programación de
-Aplicaciones Móviles. Esta revisión corresponde al cierre de Semana 7 en la rama
-`semana-7`. La aplicación incorpora Inicio, fichas de Profesionales y componentes
+Aplicaciones Móviles. Esta revisión prepara la Semana 8 en la rama
+`semana-8`. La aplicación incorpora Inicio, fichas de Profesionales y componentes
 reutilizables y consulta y actualización del perfil mediante una API local. Usa la misma base de dependencias que
 SkeletonAPP: Angular 21.2, Ionic Angular 9 y Angular Material 21.2.
+
+## Semana 8: versión 2 del producto y preparación de distribución
+
+Repositorio de la entrega: [AgendaDental en GitHub](https://github.com/fesantibanezl/AgendaDental).
+Revisión de esta semana: [rama semana-8](https://github.com/fesantibanezl/AgendaDental/tree/semana-8).
+Pruebas completas: [e2e/src](https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src).
+Los mismos enlaces se incluyen en `ENLACES_ENTREGA.txt`, la ficha y la PPT.
+
+AgendaDental 1.0.4 (código Android 5) conserva el identificador
+`cl.duoc.agendadental` y la identidad de firma anterior. La versión 2 del producto
+reúne registro e inicio de sesión, consulta de profesionales, reserva y cancelación
+de citas, persistencia SQLite, perfil con API, fotografía y ubicación. Es una
+demostración académica; no reserva atenciones en una clínica real.
+
+La entrega de los pasos 1 a 6 se documenta en
+[entregas/semana-8/README.md](entregas/semana-8/README.md).
+Los productos se organizan en `../SEMANA 8/AgendaDental_Semana_8` y los registros
+reproducibles en `../SEMANA 8/ARCHIVOS COMPLEMENTARIOS`.
+Los pasos 1 a 6 están completados: 178 pruebas unitarias y 8 E2E aprobadas,
+compilación release exitosa, APK sin firmar conservado y APK firmado verificado.
+El [reporte de esta revisión](evidencias/semana-8/verificacion-pasos1-6.json)
+registra fechas, huellas y alcance. Los 1.502 recursos web se compararon también
+contra el contenido del APK final sin diferencias.
+
+`config.xml` contiene nombre, ID, versión, código Android, autor, correo y SDK.
+Gradle lee de ese XML el ID, la versión y los SDK mínimo y objetivo. La
+verificación previa a cada build comprueba también el nombre nativo, Capacitor,
+package.json, lockfile y la configuración Ionic de Android, iOS y mobileweb.
+El XML generado en `android/app/src/main/res/xml` pertenece a los plugins y no
+debe confundirse con el archivo raíz. No se migra el proyecto a Cordova.
+Angular y Capacitor utilizan `www/semana-8` como salida web de esta revisión,
+separada de los archivos compilados anteriores.
+El ejecutor release copia el código nativo a `android-s8-build-*`, sincroniza allí
+Capacitor y compara los recursos web antes de compilar. Esto evita modificar los
+recursos generados anteriores que están bloqueados por otro proceso. Gradle usa
+la misma configuración raíz. La firma utiliza el APK sin firmar conservado en
+`entregas/semana-8`. Los directorios de compilación limpios están excluidos de Git.
+
+```powershell
+npm.cmd run distribucion:verificar
+npm.cmd run test:s8
+npm.cmd run e2e:instalar
+npm.cmd run e2e
+npm.cmd run android:release
+npm.cmd run android:firmar
+npm.cmd run android:verificar
+```
+
+Los E2E siguen usando Protractor con dependencias aisladas por continuidad de la
+implementación académica. `S8_OUTPUT_DIR` permite cambiar el destino de los
+resultados de pruebas. El ejecutor usa su propia API en el puerto 3177 y su propia
+app en el 8177; no modifica los perfiles de `api/db.json`.
+En entornos de ejecución restringidos donde Chrome no inicia su sandbox, la
+opción explícita `E2E_CHROME_NO_SANDBOX=1` permite ejecutar únicamente estas
+pruebas locales con el navegador aislado de datos personales. No cambia el APK.
+
+La conexión de evaluación del APK sigue siendo `http://192.168.1.87:3000`.
+El teléfono y el servidor deben estar en esa red y la IP debe corresponder al
+computador que ejecuta la API. Esta dependencia local se conserva para la
+evaluación, sin presentarla como backend público de producción. Cámara,
+ubicación y funcionamiento físico de este nuevo APK requieren la prueba del
+paso 7. La configuración iOS no acredita compilación ni firma de un binario iOS.
+
+El AAB firmado, la ficha con sus recursos y formulario, los enlaces de distribución
+y la PPT de 14 diapositivas se conservan en `entregas/semana-8`. La distribución
+académica usa GitHub como host de descarga. La ficha no acredita una publicación
+aprobada en Google Play. El video y el ZIP final corresponden a los pasos 11 y 12.
+
+Android: la instalación y el inicio de la actividad release se ejecutaron en un
+emulador API 36 con WebView 134. La prueba de recorridos no se aprobó: System UI
+dejó de responder. La evidencia identifica ese fallo del entorno. El usuario
+informó que probará la versión 1.0.4 en su teléfono y su confirmación sigue
+pendiente. No se reutiliza la confirmación de la versión anterior.
+
+Los scripts y productos históricos de semana 7 se conservan como antecedentes
+y sus resultados no se atribuyen a esta nueva versión.
 
 ## Semana 7: entorno y pruebas
 

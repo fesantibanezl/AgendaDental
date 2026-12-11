@@ -1,0 +1,151 @@
+{
+  "fechaUTC": "2026-12-11T14:53:25.485Z",
+  "rama": "semana-8",
+  "commitBase": "9c876a6df074f9154785cd9028e15ddb80fbca43",
+  "fuente": "Directorio de trabajo de semana-8; cambios de esta tarea todavía sin commit ni push.",
+  "version": "1.0.4",
+  "versionCode": 5,
+  "pasosCompletados": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "unitarias": {
+    "inicio": "2026-12-11T05:38:06.537Z",
+    "fin": "2026-12-11T05:38:53.747Z",
+    "comando": "npm run test:s8",
+    "codigo": 0,
+    "pruebas": 178,
+    "aprobadas": 178,
+    "fallidas": 0,
+    "omitidas": 0,
+    "aprobado": true
+  },
+  "e2e": {
+    "pruebas": 8,
+    "aprobadas": 8,
+    "fallidas": 0,
+    "inicio": "2026-12-11T05:47:23.707Z",
+    "fin": "2026-12-11T05:49:05.562Z"
+  },
+  "configuracion": {
+    "fechaUTC": "2026-12-11T05:56:56.4943296Z",
+    "resultado": "APROBADO",
+    "appId": "cl.duoc.agendadental",
+    "nombre": "AgendaDental",
+    "version": "1.0.4",
+    "versionCode": 5,
+    "autor": "Felipe Santibáñez",
+    "correo": "fe.santibanezl@duocuc.cl",
+    "minSdkVersion": 24,
+    "targetSdkVersion": 36,
+    "compileSdkVersion": 36,
+    "configXmlConsumidoPorGradle": true,
+    "configuracionIonic": [
+      "ios",
+      "android",
+      "mobileweb"
+    ],
+    "moduloPrincipalConfigurado": true,
+    "compilacionIOS": false,
+    "alcance": "Distribución académica Android. iOS y mobileweb: configuración, sin binario iOS. API de evaluación en red local."
+  },
+  "compilacion": {
+    "fechaUTC": "2026-12-11T05:56:45.0271915Z",
+    "tipo": "release",
+    "configuracionWeb": "production",
+    "proyectoNativo": "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\android-s8-build-1796968488666",
+    "recursosVerificados": true,
+    "apkSinFirmar": "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\entregas\\semana-8\\AgendaDental-S8-v1.0.4-unsigned.apk",
+    "version": "1.0.4",
+    "versionCode": 5,
+    "bytes": 13489053,
+    "sha256": "9ECC901532201D85E12F575E450A061CEA74CAC1643087A4B5B1296E0395CDA9",
+    "resultado": "BUILD SUCCESSFUL"
+  },
+  "firma": {
+    "fechaUTC": "2026-12-11T05:57:10.6332247Z",
+    "apk": "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\entregas\\semana-8\\AgendaDental-S8-v1.0.4-release.apk",
+    "bytes": 13697932,
+    "sha256": "33B5A303D6964FC6BDD5CFE4C9C8631BB1FC3D485C70BEDE513D27358FC69935",
+    "version": "1.0.4",
+    "versionCode": 5,
+    "mismaIdentidadQueSemana7": true,
+    "claveExistenteReutilizada": true,
+    "alias": "agendadental-release",
+    "algoritmo": "RSA 3072 / SHA256withRSA",
+    "validezDias": 10000,
+    "esquemasVerificados": [
+      "v2",
+      "v3"
+    ],
+    "alineacion": "16 KiB para bibliotecas nativas, 4 bytes para otros datos",
+    "firma": "VERIFICADA",
+    "clavePrivada": "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\.firma\\agendadental-release.p12",
+    "credenciales": "Protegidas por DPAPI; solo la cuenta Windows que las creó puede descifrarlas",
+    "certificadoPublico": "certificado-publico.pem"
+  },
+  "apk": {
+    "fechaUTC": "2026-12-11T05:57:24.4220694Z",
+    "apk": "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\entregas\\semana-8\\AgendaDental-S8-v1.0.4-release.apk",
+    "appId": "cl.duoc.agendadental",
+    "nombre": "AgendaDental",
+    "version": "1.0.4",
+    "versionCode": 5,
+    "tipo": "release",
+    "minSdkVersion": 24,
+    "targetSdkVersion": 36,
+    "depurable": false,
+    "apiLocalEmpaquetada": true,
+    "apkSinFirmarConservado": true,
+    "apkSinFirmarSha256": "9ECC901532201D85E12F575E450A061CEA74CAC1643087A4B5B1296E0395CDA9",
+    "ausenciaFirmaIntermedioVerificada": true,
+    "archivosWebComparados": 1502,
+    "archivosWebDiferentes": 0,
+    "servidorDesarrollo": false,
+    "apiE2E": false,
+    "archivosPrivadosOPruebas": 0,
+    "iconoWebPropio": true,
+    "webViewDebugging": false,
+    "sha256": "33B5A303D6964FC6BDD5CFE4C9C8631BB1FC3D485C70BEDE513D27358FC69935",
+    "ejecucionAndroid": "No ejecutada en los pasos 1 a 6; corresponde al paso 7.",
+    "resultado": "APROBADO"
+  },
+  "lint": {
+    "fechaUTC": "2026-12-11T05:45:20.1483373Z",
+    "comando": "npm run lint",
+    "codigo": 0,
+    "aprobado": true
+  },
+  "artefactos": [
+    {
+      "archivo": "Aplicacion/AgendaDental-S8-v1.0.4-unsigned.apk",
+      "bytes": 13489053,
+      "sha256": "9ECC901532201D85E12F575E450A061CEA74CAC1643087A4B5B1296E0395CDA9"
+    },
+    {
+      "archivo": "Aplicacion/AgendaDental-S8-v1.0.4-release.apk",
+      "bytes": 13697932,
+      "sha256": "33B5A303D6964FC6BDD5CFE4C9C8631BB1FC3D485C70BEDE513D27358FC69935"
+    }
+  ],
+  "codigo": {
+    "archivos": 329,
+    "manifiestoSha256": "4CF10E7FBEFECEE0EC74632C327E37B9817C5513CE200999E8229462A4B81D73",
+    "datosApiDeLaCopia": "users vacío; base personal del usuario conservada en su ubicación original",
+    "carpetaE2EEnProyectoExportado": false,
+    "codigoE2ECompleto": "ARCHIVOS COMPLEMENTARIOS/codigo-pruebas/e2e"
+  },
+  "pendientes": [
+    "Paso 7: App Bundle y prueba Android de este APK",
+    "Paso 8: ficha y distribución/publicación",
+    "Paso 9: publicación de semana-8 en GitHub",
+    "Paso 10: PPT",
+    "Paso 11: video",
+    "Paso 12: ZIP y envío al AVA"
+  ],
+  "resultado": "PASOS 1 A 6 COMPLETADOS"
+}

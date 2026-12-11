@@ -1,14 +1,14 @@
 {
   "name": "agendadental",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "AgendaDental — proyecto Ionic Angular de Programación de Aplicaciones Móviles",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "android:release": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/compilar-release-s7.ps1",
-    "android:firmar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/firmar-release-s7.ps1",
-    "android:bundle": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generar-bundle-s7.ps1",
+    "android:release": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/compilar-release-s8.ps1",
+    "android:firmar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/firmar-release-s8.ps1",
+    "android:bundle": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generar-bundle-s8.ps1",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:s7": "node scripts/pruebas-unitarias-s7.cjs",
@@ -16,12 +16,16 @@
     "e2e:instalar": "npm ci --prefix e2e --ignore-scripts --no-audit --no-fund",
     "e2e": "node scripts/ejecutar-e2e.cjs",
     "lint": "ng lint",
-    "lab": "ionic-lab http://127.0.0.1:8101 --host=127.0.0.1 --port=8201 --project-type=angular --app-name=AgendaDental --app-version=1.0.3",
+    "lab": "ionic-lab http://127.0.0.1:8101 --host=127.0.0.1 --port=8201 --project-type=angular --app-name=AgendaDental --app-version=1.0.4",
     "api": "json-server --watch api/db.json --host 127.0.0.1 --port 3000",
     "api:verificar": "node scripts/verificar-api.cjs",
-    "prebuild": "node scripts/configurar-mapas.cjs",
+    "prebuild": "npm run distribucion:verificar && node scripts/configurar-mapas.cjs",
     "prestart": "node scripts/configurar-mapas.cjs",
-    "mapas:configurar": "node scripts/configurar-mapas.cjs"
+    "mapas:configurar": "node scripts/configurar-mapas.cjs",
+    "android:verificar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verificar-apk-s8.ps1",
+    "test:s8": "node scripts/pruebas-unitarias-s8.cjs",
+    "distribucion:verificar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verificar-distribucion-s8.ps1",
+    "android:bundle:s7": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generar-bundle-s7.ps1"
   },
   "private": true,
   "dependencies": {

@@ -1,0 +1,99 @@
+{
+  "aplicacion": "AgendaDental",
+  "version": "1.0.4",
+  "versionCode": 5,
+  "appId": "cl.duoc.agendadental",
+  "idioma": "es-CL",
+  "desarrollador": "Felipe Santibáñez",
+  "correoSoporte": "fe.santibanezl@duocuc.cl",
+  "tipo": "Aplicación",
+  "categoriaPropuesta": "Medicina",
+  "precio": "Gratuita",
+  "anuncios": false,
+  "comprasIntegradas": false,
+  "distribucionActual": "Académica: descarga del APK firmado desde GitHub. Sin envío ni aprobación de Google Play.",
+  "repositorio": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8",
+  "privacidad": "https://github.com/fesantibanezl/AgendaDental/blob/semana-8/docs/PRIVACIDAD.md",
+  "validaciones": [
+    {
+      "campo": "Nombre",
+      "regla": "Hasta 30 caracteres",
+      "valor": "AgendaDental",
+      "estado": "VERIFICADO"
+    },
+    {
+      "campo": "Descripción breve",
+      "regla": "Hasta 80 caracteres",
+      "fuente": "Ficha_Play_Store_AgendaDental_S8.docx",
+      "estado": "VERIFICADO_POR_GENERADOR"
+    },
+    {
+      "campo": "Descripción completa",
+      "regla": "Hasta 4000 caracteres",
+      "fuente": "Ficha_Play_Store_AgendaDental_S8.docx",
+      "estado": "VERIFICADO_POR_GENERADOR"
+    },
+    {
+      "campo": "Icono",
+      "regla": "PNG 512 x 512",
+      "archivo": "icono-512.png",
+      "estado": "VERIFICADO_POR_GENERADOR"
+    },
+    {
+      "campo": "Gráfico destacado",
+      "regla": "1024 x 500, sin canal alfa",
+      "archivo": "grafico-destacado-1024x500.png",
+      "estado": "VERIFICADO_POR_GENERADOR"
+    },
+    {
+      "campo": "Capturas",
+      "regla": "Cuatro vistas reales y datos ficticios",
+      "origen": "Chrome, E2E de semana 8; no son capturas de un teléfono Android",
+      "estado": "VERIFICADO_POR_GENERADOR"
+    },
+    {
+      "campo": "Paquete y versión",
+      "regla": "Coinciden en XML, APK y AAB",
+      "estado": "VERIFICADO"
+    },
+    {
+      "campo": "Firma",
+      "regla": "APK y AAB con el mismo certificado release",
+      "estado": "VERIFICADO"
+    },
+    {
+      "campo": "Acceso a la app",
+      "regla": "Requiere registro e ingreso. La evaluación debe crear una cuenta ficticia y disponer de la API para sincronizar el perfil.",
+      "estado": "DESCRITO"
+    },
+    {
+      "campo": "Seguridad de datos",
+      "regla": "Declarar datos personales enviados a la API local y uso de servicios Google Maps. Foto y citas permanecen locales. HTTP de evaluación sin cifrado de transporte.",
+      "estado": "RESPUESTA_TECNICA_PROPUESTA"
+    },
+    {
+      "campo": "Permisos",
+      "regla": "Ubicación aproximada y precisa, Internet y captura de cámara delegada al sistema. Sin guardado automático en galería.",
+      "estado": "DESCRITO"
+    },
+    {
+      "campo": "Eliminación de cuentas",
+      "regla": "El prototipo no ofrece eliminación completa desde la app. Se debe resolver antes de publicar para usuarios reales.",
+      "estado": "REQUISITO_DE_PUBLICACION_REAL_PENDIENTE"
+    },
+    {
+      "campo": "Clasificación IARC y público objetivo",
+      "regla": "Completar los cuestionarios en la cuenta Play Console del titular. No se atribuye una clasificación oficial.",
+      "estado": "PENDIENTE_PLAY_CONSOLE"
+    },
+    {
+      "campo": "Publicación Google Play",
+      "regla": "Cuenta del titular, declaraciones y revisión de Google. Este paquete entrega la ficha académica y distribución en host.",
+      "estado": "NO_ENVIADA"
+    }
+  ],
+  "fuentes": [
+    "https://support.google.com/googleplay/android-developer/answer/9859152?hl=es",
+    "https://support.google.com/googleplay/android-developer/answer/9866151?hl=es"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "fechaUTC": "2026-12-11T14:53:26.285Z",
+  "rama": "semana-8",
+  "appId": "cl.duoc.agendadental",
+  "version": "1.0.4",
+  "versionCode": 5,
+  "paso7": {
+    "bundle": "GENERADO_FIRMADO_Y_VALIDADO",
+    "android": {
+      "fechaUTC": "2026-12-11T14:53:20.031Z",
+      "apk": "AgendaDental-S8-v1.0.4-release.apk",
+      "apkSha256": "33B5A303D6964FC6BDD5CFE4C9C8631BB1FC3D485C70BEDE513D27358FC69935",
+      "androidApi": 36,
+      "webview": "134.0.6998.135",
+      "instalacion": "SUCCESS",
+      "inicioActividad": "am start -W: Status ok",
+      "recorridos": "NO_APROBADOS_POR_INESTABILIDAD_DEL_EMULADOR",
+      "evidenciaFallo": "Captura de Process system isn’t responding y resultado-preparar.json",
+      "telefonoFisico": "PENDIENTE_CONFIRMACION_USUARIO",
+      "respuestaUsuario": "Lo probaré y te confirmo",
+      "camaraUbicacionNoVerificadasEnEstaRevision": true
+    }
+  },
+  "paso8": {
+    "ficha": "COMPLETA_PARA_EVALUACION_ACADEMICA",
+    "distribucion": "GitHub como host; rama pendiente de verificación remota",
+    "playStore": "NO_ENVIADA"
+  },
+  "paso9": {
+    "repositorio": "https://github.com/fesantibanezl/AgendaDental",
+    "rama": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8",
+    "e2e": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src",
+    "verificacionRemota": "PENDIENTE"
+  },
+  "paso10": {
+    "diapositivas": 14,
+    "plantilla": "DUOC S8",
+    "enlaceGitHubVisible": true,
+    "enlaceGitHubClicable": true
+  },
+  "artefactos": [
+    {
+      "archivo": "Aplicacion/AgendaDental-S8-v1.0.4-unsigned.apk",
+      "sha256": "9ECC901532201D85E12F575E450A061CEA74CAC1643087A4B5B1296E0395CDA9",
+      "bytes": 13489053
+    },
+    {
+      "archivo": "Aplicacion/AgendaDental-S8-v1.0.4-release.apk",
+      "sha256": "33B5A303D6964FC6BDD5CFE4C9C8631BB1FC3D485C70BEDE513D27358FC69935",
+      "bytes": 13697932
+    },
+    {
+      "archivo": "Aplicacion/AgendaDental-S8-v1.0.4-release.aab",
+      "sha256": "D2FD5BB966EF948E9BC8C6EB010C7BECA11A0174975A14668715C0951B8D6922",
+      "bytes": 10668095
+    },
+    {
+      "archivo": "Presentacion/AgendaDental_Semana_8_Felipe_Santibanez.pptx",
+      "sha256": "4CB84D3AA4526E84FA81B002E8E9D9F54188AE82C63FBCE811840111CB0A910E",
+      "bytes": 2286605
+    },
+    {
+      "archivo": "Ficha_Play_Store/Ficha_Play_Store_AgendaDental_S8.docx",
+      "sha256": "463652257D137E4D96A590FF6A3880F63B5F8B819966DDCB7DF0CA020B02D670",
+      "bytes": 173381
+    },
+    {
+      "archivo": "ENLACES_ENTREGA.txt",
+      "sha256": "435E091D75471131E2E3AAE1715686154A04F993F6E092E9AA9B84D3D2407B35",
+      "bytes": 1159
+    }
+  ],
+  "pendientes": [
+    "Confirmación de prueba física 1.0.4",
+    "Cuestionarios y revisión de Google Play para publicación real",
+    "Paso 11: video",
+    "Paso 12: ZIP y AVA"
+  ]
+}

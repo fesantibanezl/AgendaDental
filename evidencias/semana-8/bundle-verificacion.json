@@ -1,0 +1,15 @@
+{
+  "fechaUTC": "2026-12-11T06:06:56.589629+00:00",
+  "appId": "cl.duoc.agendadental",
+  "version": "1.0.4",
+  "versionCode": 5,
+  "depurable": false,
+  "estructuraAppBundle": "APROBADA",
+  "archivosWebIgualesAlApkFirmado": 1505,
+  "archivosWebDiferentes": 0,
+  "clavesPrivadasEmpaquetadas": false,
+  "bundletool": "1.18.3: validate aprobado",
+  "sha256": "d2fd5bb966ef948e9bc8c6eb010c7beca11a0174975a14668715c0951b8d6922",
+  "bytes": 10668095,
+  "resultado": "APROBADO"
+}

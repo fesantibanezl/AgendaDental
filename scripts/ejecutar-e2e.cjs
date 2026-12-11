@@ -4,9 +4,9 @@ const net = require('node:net');
 const { spawn, spawnSync } = require('node:child_process');
 const { randomBytes } = require('node:crypto');
 const raiz = path.resolve(__dirname, '..');
-const salida = path.resolve(process.env.S7_OUTPUT_DIR || path.join(raiz, '../tmp/semana-7/complementarios'));
+const salida = path.resolve(process.env.S8_OUTPUT_DIR || process.env.S7_OUTPUT_DIR || path.join(raiz, '../SEMANA 8/ARCHIVOS COMPLEMENTARIOS'));
 const carpeta = path.join(salida, 'end-to-end');
-const runtime = path.join(raiz, 'tmp/e2e-s7');
+const runtime = path.join(raiz, 'tmp/e2e-s8');
 fs.mkdirSync(carpeta, { recursive: true });
 fs.mkdirSync(runtime, { recursive: true });
 const buscarDriver = directorio => {
@@ -60,7 +60,7 @@ async function main() {
   const servidorLog = fs.createWriteStream(path.join(carpeta, 'servidor.log'));
   const servidor = spawn(process.execPath, [path.join(raiz, 'node_modules/@angular/cli/bin/ng.js'),
     'serve', '--configuration=e2e', '--host=127.0.0.1', '--port=8177'],
-  { cwd: raiz, windowsHide: true, env: { ...process.env, FORCE_COLOR: '0', NG_CLI_ANALYTICS: 'false' } });
+  { cwd: raiz, windowsHide: true, env: { ...process.env, NG_BUILD_MAX_WORKERS: process.env.NG_BUILD_MAX_WORKERS || '2', FORCE_COLOR: '0', NG_CLI_ANALYTICS: 'false' } });
   for (const canal of ['stdout', 'stderr']) servidor[canal].on('data', datos => servidorLog.write(datos));
   let codigo = 1;
   try {
@@ -72,7 +72,7 @@ async function main() {
     codigo = await new Promise((resolve, reject) => {
       const prueba = spawn(process.execPath, [protractor, 'e2e/protractor.conf.cjs'], {
         cwd: raiz, windowsHide: true, env: { ...process.env, CHROMEDRIVER_PATH: driver,
-          CHROME_BIN: chrome, S7_E2E_OUTPUT: carpeta, S7_E2E_PASSWORD: `Qa1!${randomBytes(18).toString('hex').slice(0, 12)}`, FORCE_COLOR: '0' },
+          CHROME_BIN: chrome, S8_E2E_OUTPUT: carpeta, S8_E2E_PASSWORD: `Qa1!${randomBytes(18).toString('hex').slice(0, 12)}`, FORCE_COLOR: '0' },
       });
       for (const canal of ['stdout', 'stderr']) prueba[canal].on('data', datos => { process[canal].write(datos); log.write(datos); });
       prueba.once('error', reject);
@@ -83,11 +83,16 @@ async function main() {
       baseDePrueba: archivoDb, driver, chrome }, null, 2));
   } finally {
     if (servidor.exitCode === null) {
-      if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(servidor.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
+      if (process.platform === 'win32') {
+        const cierre = spawnSync('taskkill', ['/PID', String(servidor.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore', timeout: 5000 });
+        if (cierre.status !== 0) servidor.kill('SIGTERM');
+      }
       else servidor.kill('SIGTERM');
     }
     servidorLog.end();
-    await new Promise(resolve => servidorApi.close(resolve));
+    const cierreApi = new Promise(resolve => servidorApi.close(resolve));
+    servidorApi.closeAllConnections?.();
+    await cierreApi;
     fs.copyFileSync(archivoDb, path.join(carpeta, 'api-pruebas-final.json'));
     fs.writeFileSync(path.join(carpeta, 'peticiones-api.json'), JSON.stringify(peticiones, null, 2));
   }
