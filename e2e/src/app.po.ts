@@ -107,6 +107,11 @@ export class AgendaPage {
     await this.seleccionar('prestacion', 'Evaluación dental');
     await this.seleccionar('profesional', 'Camila');
     await this.fechaReserva();
+    // Solo lecturas: las horas deben habilitarse antes de cualquier clic extra.
+    const selectorHora = element(by.css(`${this.pagina('reservar-cita')} ion-select[name="hora"]`));
+    await browser.wait(async () => await selectorHora.getAttribute('disabled') !== 'true' &&
+      await selectorHora.all(by.css('ion-select-option')).count() > 0, 15000, 'Las horas no se habilitaron al recibir la disponibilidad.');
+    expect(await element(by.css(`${this.pagina('reservar-cita')} .agenda-form-error`)).isPresent()).toBe(false);
     await this.seleccionar('hora', '09:00');
     await this.boton('reservar-cita', 'Reservar');
     await this.ruta('/mis-citas');

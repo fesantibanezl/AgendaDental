@@ -196,7 +196,7 @@ describe('navegación clínica', () => {
     reserva.ionViewWillEnter();
     expect(reserva.prestacion).toBe('ortodoncia');
     expect(reserva.profesional).toBe('');
-    expect(reserva.horarios).toEqual([]);
+    expect(reserva.horarios()).toEqual([]);
   });
 
   it('descarta identificadores inexistentes y permite comenzar una reserva nueva sin parámetros', async () => {

@@ -18,7 +18,7 @@ $arbol | Set-Content -LiteralPath (Join-Path $Salida 'apk-manifest.txt') -Encodi
 $manifestTexto = $arbol -join "`n"
 $depurable = $manifestTexto -match 'android:debuggable[^\n]*0xffffffff'
 if ($depurable) { throw 'El APK permite depuración.' }
-if (($badging -join "`n") -notmatch "package: name='cl.duoc.agendadental' versionCode='6' versionName='1.1.0'") { throw 'La identidad o versión del APK no coincide.' }
+if (($badging -join "`n") -notmatch "package: name='cl.duoc.agendadental' versionCode='7' versionName='1.1.0'") { throw 'La identidad o versión del APK no coincide.' }
 if (($badging -join "`n") -notmatch "(?m)^sdkVersion:'24'" -or ($badging -join "`n") -notmatch "(?m)^targetSdkVersion:'36'") { throw 'Los SDK empaquetados no coinciden con config.xml.' }
 $sinFirmar = Join-Path $raiz 'entregas/semana-8/AgendaDental-S8-v1.1.0-unsigned.apk'
 $preferenciaAnterior = $ErrorActionPreference
@@ -73,7 +73,7 @@ try {
     if ($prohibidos.Count) { throw 'El APK incluye archivos privados o fuentes de pruebas.' }
     $resultado = [ordered]@{
         fechaUTC=[DateTime]::UtcNow.ToString('o'); apk=(Resolve-Path -LiteralPath $Apk).Path;
-        appId=$cap.appId; nombre=$cap.appName; version='1.1.0'; versionCode=6;
+        appId=$cap.appId; nombre=$cap.appName; version='1.1.0'; versionCode=7;
         tipo='release'; minSdkVersion=24; targetSdkVersion=36; depurable=$depurable; apiLocalEmpaquetada=$false; apiHttps=$configApi.apiUrl;
         apkSinFirmarConservado=$true; apkSinFirmarSha256=(Get-Sha256S7 $sinFirmar); ausenciaFirmaIntermedioVerificada=$true;
         archivosWebComparados=$comparados; archivosWebDiferentes=0;

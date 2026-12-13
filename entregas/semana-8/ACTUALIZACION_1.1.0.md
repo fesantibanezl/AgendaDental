@@ -1,6 +1,12 @@
 # AgendaDental 1.1.0: aplicación con backend
 
-Versión actual: **1.1.0, código Android 6**, rama **semana-8**.
+Versión actual: **1.1.0, código Android 7**, rama **semana-8**.
+
+La revisión 7 corrige la lista de horas: se habilita al recibir la disponibilidad,
+sin pulsar Reservar. Muestra un estado de carga durante la consulta y distingue
+un fallo de conexión de un día sin horas. La revisión anterior era el código 6.
+
+[Evidencias de esta corrección](../../evidencias/semana-8/horarios-build7).
 
 - [Repositorio](https://github.com/fesantibanezl/AgendaDental)
 - [Rama de la entrega](https://github.com/fesantibanezl/AgendaDental/tree/semana-8)
@@ -23,9 +29,9 @@ El servidor valida el ingreso y los permisos. PostgreSQL comparte la disponibili
 
 ## Verificaciones
 
-- 167 pruebas unitarias aprobadas.
+- 178 pruebas unitarias aprobadas.
 - 16 pruebas de integración del backend con PostgreSQL embebido.
-- 8 recorridos E2E en navegador contra el backend nuevo.
+- 8 recorridos E2E en navegador contra el backend, con 1.200 ms de demora en las consultas de disponibilidad para verificar respuestas tardías.
 - 21 comprobaciones funcionales por HTTPS y comprobación adicional CORS de Android.
 - Compilación release, alineación y firma del APK verificadas.
 - AAB validado con bundletool y 1.511 recursos web coincidentes con el APK.

@@ -25,8 +25,10 @@ export class ReservarCitaPage {
   fecha: Date | null = null;
   hora = '';
   hoy = new Date();
-  horarios: string[] = [];
-  citaRepetida = false;
+  readonly horarios = signal<string[]>([]);
+  readonly citaRepetida = signal(false);
+  readonly cargandoHorarios = signal(false);
+  readonly consultaFallida = signal(false);
   private consulta = 0;
 
   // Filtra el catálogo según la prestación elegida.
@@ -36,13 +38,16 @@ export class ReservarCitaPage {
 
   // Al entrar a la página, actualiza la fecha mínima y prepara una reserva nueva.
   ionViewWillEnter(): void {
+    this.consulta++;
     this.hoy = new Date();
     this.prestacion = '';
     this.profesional = '';
     this.fecha = null;
     this.hora = '';
-    this.horarios = [];
-    this.citaRepetida = false;
+    this.horarios.set([]);
+    this.citaRepetida.set(false);
+    this.cargandoHorarios.set(false);
+    this.consultaFallida.set(false);
     this.error.set('');
     // Conserva la selección del catálogo solo si es una combinación válida.
     const parametros = this.ruta.snapshot.queryParamMap;
@@ -52,6 +57,11 @@ export class ReservarCitaPage {
       const profesional = this.catalogo.profesionales().find(item => item.id === parametros.get('profesional'));
       if (profesional?.prestaciones.includes(prestacion.id)) this.profesional = profesional.id;
     }
+  }
+
+  ionViewWillLeave(): void {
+    this.consulta++;
+    this.cargandoHorarios.set(false);
   }
 
   elegirPrestacion(id: string): void {
@@ -73,7 +83,7 @@ export class ReservarCitaPage {
 
   // Comprueba que el formulario esté completo y vuelve a Mis citas si la reserva se guarda.
   async reservar(): Promise<void> {
-    if (this.guardando() || this.citaRepetida) return;
+    if (this.guardando() || this.cargandoHorarios() || this.citaRepetida()) return;
     this.error.set('');
     if (!this.prestacion || !this.profesional || !this.fecha || !this.hora) {
       this.error.set('Selecciona la prestación, el profesional, la fecha y la hora.');
@@ -91,9 +101,9 @@ export class ReservarCitaPage {
       if (resultado === 'confirmada') {
         await this.nav.navigateBack(['/mis-citas']);
       } else if (resultado === 'duplicada') {
-        this.actualizarHorarios();
+        await this.actualizarHorarios();
       } else if (resultado === 'ocupada') {
-        this.actualizarHorarios();
+        await this.actualizarHorarios();
         this.error.set('Ese horario ya no está disponible. Elige otra hora.');
       } else {
         this.error.set('Revisa los datos de la cita antes de reservar.');
@@ -110,15 +120,24 @@ export class ReservarCitaPage {
     const consulta = ++this.consulta;
     this.hora = '';
     this.error.set('');
-    this.horarios = []; this.citaRepetida = false;
+    this.horarios.set([]);
+    this.citaRepetida.set(false);
+    this.consultaFallida.set(false);
+    this.cargandoHorarios.set(false);
     if (!this.fecha || !this.profesional) return;
+    this.cargandoHorarios.set(true);
     try {
       const disponibilidad = await this.citas.disponibilidad(this.profesional, claveFecha(this.fecha));
       if (consulta !== this.consulta) return;
-      this.horarios = disponibilidad.horarios;
-      this.citaRepetida = disponibilidad.repetida;
+      this.horarios.set(disponibilidad.horarios);
+      this.citaRepetida.set(disponibilidad.repetida);
     } catch {
-      if (consulta === this.consulta) this.error.set('No pudimos consultar los horarios. Comprueba tu conexión y vuelve a elegir la fecha.');
+      if (consulta === this.consulta) {
+        this.consultaFallida.set(true);
+        this.error.set('No pudimos consultar los horarios. Comprueba tu conexión y vuelve a elegir la fecha.');
+      }
+    } finally {
+      if (consulta === this.consulta) this.cargandoHorarios.set(false);
     }
   }
 }

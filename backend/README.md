@@ -86,7 +86,7 @@ npm.cmd run android:verificar
 npm.cmd run android:bundle
 ```
 
-`configurar-api.cjs` genera `src/assets/config/api.json`; release se detiene si falta una URL HTTPS. La versión nueva es 1.1.0, código Android 6, con la misma clave de firma. Los binarios anteriores 1.0.4 no incorporan este backend.
+`configurar-api.cjs` genera `src/assets/config/api.json`; release se detiene si falta una URL HTTPS. La versión nueva es 1.1.0, código Android 7, con la misma clave de firma. Los binarios anteriores 1.0.4 no incorporan este backend.
 
 ## Pruebas
 

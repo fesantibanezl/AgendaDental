@@ -50,6 +50,12 @@ async function main() {
     res.on('finish', () => peticiones.push({ metodo: req.method, ruta: req.url, estado: res.statusCode }));
     next();
   });
+  // Permite comprobar respuestas tardías cuando la interfaz ya está en reposo.
+  const demoraDisponibilidad = Math.min(5000, Math.max(0, Number(process.env.S8_E2E_DISPONIBILIDAD_DELAY_MS || 0))) || 0;
+  api.use((req, _res, next) => {
+    if (req.method === 'GET' && req.path === '/disponibilidad' && demoraDisponibilidad) setTimeout(next, demoraDisponibilidad);
+    else next();
+  });
   api.use(await createApp(db, { authMax: 1000 }));
   const archivoDb = 'PostgreSQL embebido aislado en memoria';
   const servidorApi = await new Promise(resolve => {
@@ -78,7 +84,7 @@ async function main() {
     });
     fs.writeFileSync(path.join(carpeta, 'ejecucion.json'), JSON.stringify({ codigo,
       fin: new Date().toISOString(), app: 'http://127.0.0.1:8177', api: 'http://127.0.0.1:3177',
-      baseDePrueba: archivoDb, driver, chrome }, null, 2));
+      baseDePrueba: archivoDb, driver, chrome, demoraDisponibilidadMs: demoraDisponibilidad }, null, 2));
   } finally {
     if (servidor.exitCode === null) {
       if (process.platform === 'win32') {

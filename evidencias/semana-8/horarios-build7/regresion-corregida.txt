@@ -1,0 +1,22 @@
+Using Vitest configuration file: C:\Users\slfel\Documents\ChatGPT\desarrollo de aplicaciones\AgendaDental\vitest.config.ts
+Initial chunk files                          | Names                                     |  Raw size
+spec-app-reservar-cita-reservar-cita.page.js | spec-app-reservar-cita-reservar-cita.page |  78.10 kB | 
+styles.css                                   | styles                                    |  64.57 kB | 
+chunk-RSTWSNOR.js                            | -                                         |   4.75 kB | 
+init-testbed.js                              | init-testbed                              |   1.21 kB | 
+vitest-mock-patch.js                         | vitest-mock-patch                         | 974 bytes | 
+setup-test-setup.js                          | setup-test-setup                          | 567 bytes | 
+
+                                             | Initial total                             | 150.17 kB
+
+Application bundle generation complete. [13.092 seconds] - 2026-12-13T21:12:19.143Z
+
+
+ RUN  v4.1.12 C:/Users/slfel/Documents/ChatGPT/desarrollo de aplicaciones/AgendaDental
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  18:12:20
+   Duration  10.06s (transform 2.40s, setup 1.24s, import 4.39s, tests 1.19s, environment 2.58s)
+
