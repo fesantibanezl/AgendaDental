@@ -2,7 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const archivo = path.resolve(__dirname, '../src/assets/config/api.json');
 const anterior = fs.existsSync(archivo) ? JSON.parse(fs.readFileSync(archivo, 'utf8')).apiUrl : '';
-const valor = process.env.AGENDADENTAL_API_URL || anterior || '';
+const publico = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../config/api.public.json'), 'utf8')).apiUrl;
+const valor = process.env.AGENDADENTAL_API_URL || anterior || publico || '';
 if (valor) {
   const url = new URL(valor);
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || ['localhost', '127.0.0.1'].includes(url.hostname) || /\.(example|invalid)$/.test(url.hostname)) throw new Error('AGENDADENTAL_API_URL debe ser la URL HTTPS real del backend desplegado.');

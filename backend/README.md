@@ -63,7 +63,20 @@ Android guarda la credencial con `@aparajita/capacitor-secure-storage`; el naveg
 
 Proyecto: [AgendaDental Semana 8](https://railway.com/project/c6ec32b1-337c-4412-b433-0505adb6e7b8).
 
-El servicio utiliza la rama `semana-8`, directorio `/backend`, Dockerfile y comprobación `/health`. PostgreSQL permanece en la red privada. Generar el dominio HTTPS y comprobar los flujos antes de compilar:
+API desplegada: [comprobación de estado HTTPS](https://agendadental-api-online-production.up.railway.app/health).
+El despliegue actual utiliza Railway Functions, con Bun y la misma API Express.
+`node scripts/compilar-funcion-railway.cjs` genera `backend/railway-function.ts`
+desde `backend/src`, incluyendo SQL y catálogo, con las dependencias fijadas al
+lockfile. No hay una segunda implementación de autenticación ni de reservas.
+El servicio vacío `agendadental-api` quedó preparado para una futura vinculación
+de GitHub; el servicio activo es `agendadental-api-online`. Publicar cambios en
+GitHub no actualiza automáticamente esa Function: hay que regenerarla y desplegarla.
+
+El archivo `config/api.public.json` conserva la dirección pública para reproducir
+la compilación. `AGENDADENTAL_API_URL` permite reemplazarla. No contiene tokens ni
+credenciales de PostgreSQL.
+
+El despliegue alternativo por repositorio utiliza la rama `semana-8`, directorio `/backend`, Dockerfile y comprobación `/health`. PostgreSQL permanece en la red privada. Comprobar el servicio HTTPS antes de compilar:
 
 ```powershell
 $env:AGENDADENTAL_API_URL = 'URL_HTTPS_REAL_DEL_SERVICIO'

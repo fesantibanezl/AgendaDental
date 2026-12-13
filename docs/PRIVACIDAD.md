@@ -1,49 +1,40 @@
-# AgendaDental: información de privacidad de la demostración
+# AgendaDental: privacidad de la demostración
 
-Versión académica 1.0.4. Responsable del proyecto: Felipe Santibáñez.
+Versión académica 1.1.0. Responsable del proyecto: Felipe Santibáñez.
 Contacto: fe.santibanezl@duocuc.cl.
 
-AgendaDental es un proyecto de Programación de Aplicaciones Móviles. Permite
-probar registro, acceso, perfil y citas con datos ficticios. No conecta con una
-clínica real ni confirma prestaciones médicas.
+AgendaDental permite probar registro, acceso, perfil y reservas con datos ficticios. El catálogo corresponde a una clínica de demostración. Las reservas de este proyecto no representan atenciones en una clínica real.
 
-## Datos y funcionamiento
+## Datos y servidor
 
-El registro solicita nombre, apellido, RUT, fecha de nacimiento, correo,
-teléfono, usuario y credenciales. La aplicación conserva la cuenta, sesión,
-perfil y citas en el dispositivo. La versión Android utiliza SQLite y
-almacenamiento local. Los datos permanecen entre aperturas.
+El registro solicita usuario, contraseña, nombre, apellido, RUT, teléfono, fecha de nacimiento y correo. La versión 1.1.0 envía esos datos mediante HTTPS a la API del proyecto alojada en Railway:
 
-La consulta y actualización del perfil se comunica con una API de evaluación en
-`http://192.168.1.87:3000`. Esa API utiliza HTTP en la red local y no incorpora
-autenticación de servidor. Se deben utilizar exclusivamente datos ficticios.
-La autorización local de la aplicación no reemplaza controles del servidor.
+https://agendadental-api-online-production.up.railway.app
 
-La fotografía de perfil se conserva en el dispositivo, asociada a la cuenta.
-La aplicación no la envía a la API del perfil ni la guarda automáticamente en la
-galería. La captura utiliza la aplicación de cámara y sus permisos.
+El servidor conserva el perfil y las citas en PostgreSQL, en la red privada del proyecto. Las contraseñas se almacenan como hashes con sal; los tokens de sesión también se conservan como hashes en la base. Cada sesión vence a los siete días o se revoca al cerrar sesión cuando el servidor recibe la solicitud.
 
-Mi ubicación solicita acceso a la ubicación del dispositivo y muestra posición,
-precisión y mapa. La vista del mapa utiliza servicios de Google Maps, que pueden
-recibir solicitudes de red y los datos técnicos necesarios para mostrarlo.
-Consulta la [privacidad de Google](https://policies.google.com/privacy).
-AgendaDental no guarda un historial de ubicaciones en su API de perfiles.
+La API determina el titular a partir del token. Un paciente puede consultar y modificar su propio perfil, consultar sus citas, reservar y cancelar sus reservas. La disponibilidad compartida no muestra los nombres ni datos de otros pacientes.
+
+## Dispositivo
+
+SQLite conserva una copia local de los datos consultados. Las cuentas y citas de las versiones locales anteriores permanecen separadas y no se cargan automáticamente al servidor. Para usar la agenda compartida se requiere registrar una cuenta del servicio.
+
+En Android la credencial de sesión utiliza almacenamiento seguro del sistema mediante el complemento de Capacitor. En navegador utiliza sessionStorage. Cerrar sesión elimina la credencial del dispositivo. Si no hay conexión, la sesión remota puede permanecer hasta su vencimiento.
+
+La foto de perfil permanece en el dispositivo y no se envía al backend. La captura utiliza la aplicación de cámara del sistema y no guarda automáticamente la foto en la galería.
+
+Mi ubicación solicita permiso para consultar la posición y mostrarla en un mapa. Google Maps recibe las solicitudes necesarias para presentar el mapa y los datos técnicos asociados. La API de AgendaDental no guarda un historial de ubicaciones. Consulta la [privacidad de Google](https://policies.google.com/privacy).
+
+La plataforma de alojamiento puede procesar datos técnicos de las solicitudes, como dirección IP, ruta, fecha y estado de respuesta, para operar el servicio.
 
 ## Control de los datos de prueba
 
-Puedes corregir el perfil desde la aplicación y cancelar citas. Cerrar sesión
-no elimina la cuenta. Para retirar registros del servidor de evaluación o pedir
-orientación sobre los datos locales, utiliza el correo de contacto del proyecto.
-La demostración no incluye una pantalla de eliminación completa de cuentas.
+Puedes corregir tu perfil y cancelar tus citas desde la aplicación. Cerrar sesión no elimina la cuenta.
 
-## Distribución y alcance
+La API incorpora DELETE /me: con una sesión válida y confirmación de contraseña, elimina la cuenta, todas sus sesiones y sus citas del servidor. La aplicación todavía no incorpora una pantalla para esa operación. Para solicitar el retiro de datos de prueba o consultar por las copias locales, utiliza el correo de contacto del proyecto.
 
-La entrega académica distribuye APK, AAB, código y evidencias mediante el
-[repositorio público](https://github.com/fesantibanezl/AgendaDental/tree/semana-8).
-Los perfiles personales del desarrollador, las claves privadas de firma y sus
-contraseñas quedan fuera de la entrega. Las capturas utilizan datos ficticios.
+## Distribución
 
-Esta información describe el prototipo entregado. Una publicación para usuarios
-reales requiere adaptar el backend, completar las declaraciones de Play Console
-y los mecanismos de eliminación de cuentas. La versión académica no está
-aprobada ni publicada en Google Play.
+El [repositorio del proyecto](https://github.com/fesantibanezl/AgendaDental/tree/semana-8) contiene código y archivos de distribución. Las claves privadas de firma, contraseñas y datos personales del desarrollador quedan fuera de la entrega. Las pruebas utilizan datos ficticios y las verificaciones remotas eliminan las cuentas que crean.
+
+Esta información describe la versión académica actual. No acredita revisión, aprobación ni publicación en Google Play.

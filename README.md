@@ -8,6 +8,10 @@ de desarrollo, despliegue y verificación en [backend/README.md](backend/README.
 Esta revisión utiliza versión 1.1.0 y código Android 6. Para release se requiere
 la URL HTTPS real en `AGENDADENTAL_API_URL`.
 
+[Descargar APK firmado 1.1.0](https://github.com/fesantibanezl/AgendaDental/raw/refs/heads/semana-8/entregas/semana-8/AgendaDental-S8-v1.1.0-release.apk).
+[Servidor HTTPS activo](https://agendadental-api-online-production.up.railway.app/health).
+[Archivos y verificaciones de la actualización](entregas/semana-8/ACTUALIZACION_1.1.0.md).
+
 Las cuentas y citas locales anteriores se conservan sin convertirlas
 automáticamente en identidades o reservas del servidor. Los binarios 1.0.4
 de las secciones siguientes son antecedentes y no incorporan este backend.

@@ -1,3 +1,5 @@
+Actualizacion actual: [aplicacion con backend 1.1.0](ACTUALIZACION_1.1.0.md). Los archivos y resultados 1.0.4 siguientes son antecedentes.
+
 # AgendaDental — Semana 8
 
 **Repositorio GitHub:** https://github.com/fesantibanezl/AgendaDental
