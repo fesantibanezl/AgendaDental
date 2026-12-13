@@ -26,6 +26,15 @@ describe('Semana 8: recorridos reales de AgendaDental con Protractor', () => {
     fs.writeFileSync(path.join(carpeta, `caso-${String(numero).padStart(2, '0')}.png`), await browser.takeScreenshot(), 'base64');
     fs.writeFileSync(path.join(carpeta, `caso-${String(numero).padStart(2, '0')}-pantalla.txt`),
       `${await browser.getCurrentUrl()}\n\n${await element(by.css('body')).getText()}`);
+    // Limpieza mediante la API real, incluso para la cuenta creada por E2E-07.
+    for (const [usuario, clave] of [[app.usuario, app.clave], ['s8ana', 'Prueba2026!']]) {
+      const acceso = await fetch('http://127.0.0.1:3177/auth/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({usuario, clave}) });
+      if (acceso.ok) {
+        const { token } = await acceso.json() as { token: string };
+        const borrado = await fetch('http://127.0.0.1:3177/me', { method: 'DELETE', headers: {'Content-Type':'application/json', Authorization:'Bearer ' + token}, body: JSON.stringify({clave}) });
+        if (!borrado.ok) throw new Error('No se pudo limpiar la cuenta ficticia E2E.');
+      }
+    }
   });
 
   it('E2E-01 protege una ruta clínica cuando no hay sesión', async () => {

@@ -24,9 +24,9 @@ try {
     if (-not (Test-Path -LiteralPath $apk)) { throw 'No se generó el APK release sin firmar.' }
     $entregables = Join-Path $raiz 'entregas/semana-8'
     New-Item -ItemType Directory -Path $entregables -Force | Out-Null
-    $copiaSinFirmar = Join-Path $entregables 'AgendaDental-S8-v1.0.4-unsigned.apk'
+    $copiaSinFirmar = Join-Path $entregables 'AgendaDental-S8-v1.1.0-unsigned.apk'
     Copy-Item -LiteralPath $apk -Destination $copiaSinFirmar -Force
-    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); tipo='release'; configuracionWeb='production'; proyectoNativo=$preparacion.directorio; recursosVerificados=$true; apkSinFirmar=$copiaSinFirmar; version='1.0.4'; versionCode=5; bytes=(Get-Item -LiteralPath $apk).Length; sha256=(Get-Sha256S7 $apk); resultado='BUILD SUCCESSFUL' }
+    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); tipo='release'; configuracionWeb='production'; proyectoNativo=$preparacion.directorio; recursosVerificados=$true; apkSinFirmar=$copiaSinFirmar; version='1.1.0'; versionCode=6; bytes=(Get-Item -LiteralPath $apk).Length; sha256=(Get-Sha256S7 $apk); resultado='BUILD SUCCESSFUL' }
     $estado | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $carpeta 'resultado.json') -Encoding utf8
     Write-Output "APK release generado: $apk"
 } finally { Remove-Item Env:AGENDADENTAL_ANDROID_DIR -ErrorAction SilentlyContinue; Pop-Location }

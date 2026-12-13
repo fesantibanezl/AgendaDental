@@ -1,5 +1,19 @@
 ﻿# AgendaDental
 
+## Revisión actual: backend y agenda compartida, versión 1.1.0
+
+El trabajo actual se realiza en `semana-8`. La aplicación utiliza autenticación
+del servidor y una agenda compartida en PostgreSQL. Consulta las instrucciones
+de desarrollo, despliegue y verificación en [backend/README.md](backend/README.md).
+Esta revisión utiliza versión 1.1.0 y código Android 6. Para release se requiere
+la URL HTTPS real en `AGENDADENTAL_API_URL`.
+
+Las cuentas y citas locales anteriores se conservan sin convertirlas
+automáticamente en identidades o reservas del servidor. Los binarios 1.0.4
+de las secciones siguientes son antecedentes y no incorporan este backend.
+
+## Antecedentes de las entregas anteriores
+
 App de reservas de una clínica dental para Programación de
 Aplicaciones Móviles. Esta revisión prepara la Semana 8 en la rama
 `semana-8`. La aplicación incorpora Inicio, fichas de Profesionales y componentes

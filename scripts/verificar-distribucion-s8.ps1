@@ -57,7 +57,7 @@ $resultado = [ordered]@{
     minSdkVersion = $preferencias['android-minSdkVersion']; targetSdkVersion = $preferencias['android-targetSdkVersion']; compileSdkVersion = $preferencias['android-compileSdkVersion']
     configXmlConsumidoPorGradle = $true; configuracionIonic = @('ios','android','mobileweb')
     moduloPrincipalConfigurado = $true; compilacionIOS = $false
-    alcance = 'Distribución académica Android. iOS y mobileweb: configuración, sin binario iOS. API de evaluación en red local.'
+    alcance = 'Distribución académica Android. iOS y mobileweb: configuración, sin binario iOS. Backend autenticado con HTTPS; despliegue y URL requeridos para release.'
 }
 $resultado | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $Salida 'distribucion-verificada.json') -Encoding utf8
 Write-Output "Distribución verificada: $id, $version ($codigo), SDK $($preferencias['android-minSdkVersion'])/$($preferencias['android-targetSdkVersion'])."

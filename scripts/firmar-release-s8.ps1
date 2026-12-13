@@ -15,7 +15,7 @@ $almacen = Join-Path $privada 'agendadental-release.p12'
 $credenciales = Join-Path $privada 'agendadental.credenciales.dpapi'
 $registro = Join-Path $carpeta 'firma.log'
 $alias = 'agendadental-release'
-$apk = Join-Path $raiz 'entregas/semana-8/AgendaDental-S8-v1.0.4-unsigned.apk'
+$apk = Join-Path $raiz 'entregas/semana-8/AgendaDental-S8-v1.1.0-unsigned.apk'
 if (-not (Test-Path -LiteralPath $apk)) { throw 'Primero ejecuta npm run android:release.' }
 if ((Test-Path -LiteralPath $almacen) -ne (Test-Path -LiteralPath $credenciales)) { throw 'Respaldo de firma incompleto. No se reemplazará la clave existente.' }
 "Inicio UTC: $([DateTime]::UtcNow.ToString('o'))" | Set-Content -LiteralPath $registro -Encoding utf8
@@ -46,7 +46,7 @@ try {
     $zipalign = Join-Path $buildTools.FullName 'zipalign.exe'
     $apksigner = Join-Path $buildTools.FullName 'apksigner.bat'
     $alineado = Join-Path $temporales 'agendadental-alineado.apk'
-    $firmado = Join-Path $Entregables 'AgendaDental-S8-v1.0.4-release.apk'
+    $firmado = Join-Path $Entregables 'AgendaDental-S8-v1.1.0-release.apk'
     Invoke-HerramientaS7 $zipalign @('-P','16','-f','4',$apk,$alineado) $registro
     Invoke-HerramientaS7 $apksigner @('sign','--ks',$almacen,'--ks-key-alias',$alias,'--ks-pass','env:AGENDADENTAL_STORE_PASS','--key-pass','env:AGENDADENTAL_KEY_PASS','--v1-signing-enabled','true','--v2-signing-enabled','true','--v3-signing-enabled','true','--v4-signing-enabled','false','--out',$firmado,$alineado) $registro
     $verificacionFirma = @(Invoke-HerramientaS7 $apksigner @('verify','--verbose','--print-certs',$firmado) $registro)
@@ -61,7 +61,7 @@ try {
     try {
         if ($anterior.Thumbprint -ne $actual.Thumbprint) { throw 'El certificado difiere de la identidad release anterior.' }
     } finally { $anterior.Dispose(); $actual.Dispose() }
-    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); apk=$firmado; bytes=(Get-Item -LiteralPath $firmado).Length; sha256=(Get-Sha256S7 $firmado); version='1.0.4'; versionCode=5; mismaIdentidadQueSemana7=$true; claveExistenteReutilizada=$true; alias=$alias; algoritmo='RSA 3072 / SHA256withRSA'; validezDias=10000; esquemasVerificados=$esquemas; alineacion='16 KiB para bibliotecas nativas, 4 bytes para otros datos'; firma='VERIFICADA'; clavePrivada=$almacen; credenciales='Protegidas por DPAPI; solo la cuenta Windows que las creó puede descifrarlas'; certificadoPublico='certificado-publico.pem' }
+    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); apk=$firmado; bytes=(Get-Item -LiteralPath $firmado).Length; sha256=(Get-Sha256S7 $firmado); version='1.1.0'; versionCode=6; mismaIdentidadQueSemana7=$true; claveExistenteReutilizada=$true; alias=$alias; algoritmo='RSA 3072 / SHA256withRSA'; validezDias=10000; esquemasVerificados=$esquemas; alineacion='16 KiB para bibliotecas nativas, 4 bytes para otros datos'; firma='VERIFICADA'; clavePrivada=$almacen; credenciales='Protegidas por DPAPI; solo la cuenta Windows que las creó puede descifrarlas'; certificadoPublico='certificado-publico.pem' }
     $estado | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $carpeta 'resultado.json') -Encoding utf8
     Write-Output "APK firmado y verificado: $firmado"
 } finally {

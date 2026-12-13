@@ -1,75 +1,61 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, computed, inject } from '@angular/core';
 import { errorUsuario, normalizarUsuario, validPassword } from './reglas-acceso';
 import { DatosPersonales, errorDatosPersonales, normalizarDatosPersonales } from './datos-personales';
 import { DBTask } from '../persistencia/dbtask.service';
-import { verificarClave } from '../persistencia/credenciales';
 import { RutDuplicadoError } from '../persistencia/errores';
+import { ErrorServidor, ServidorService } from '../api/servidor.service';
 export { AlmacenamientoSesionError, RutDuplicadoError } from '../persistencia/errores';
-
 export type ResultadoRegistro = 'creada' | 'duplicada' | 'rut-duplicado' | 'invalida';
-export interface PerfilPaciente extends DatosPersonales {
-  usuario: string;
-  rol?: 'paciente' | 'gestion';
-}
-const USUARIO_GESTION_RESERVADO = 'gestion1';
+export interface PerfilPaciente extends DatosPersonales { usuario: string; rol?: 'paciente' | 'gestion' }
 
 @Injectable({ providedIn: 'root' })
 export class SesionService {
   private readonly db = inject(DBTask);
-  readonly perfil = this.db.perfil;
-  readonly esGestion = this.db.esGestion;
+  private readonly servidor = inject(ServidorService);
+  readonly perfil = this.servidor.perfil;
+  readonly esGestion = computed(() => this.perfil()?.rol === 'gestion');
   readonly estado = this.db.estado;
   readonly errorPreparacion = this.db.error;
-  private cierrePendiente?: string;
   inicializar(): Promise<void> { return this.db.inicializar(); }
-  verificarSesion(): Promise<PerfilPaciente | null> { return this.db.consultarSesionActiva(); }
-
+  async verificarSesion(): Promise<PerfilPaciente | null> { return this.servidor.verificar(); }
   async registrar(perfil: PerfilPaciente, clave: string): Promise<ResultadoRegistro> {
-    if (normalizarUsuario(perfil.usuario) === USUARIO_GESTION_RESERVADO) return 'duplicada';
     if (errorUsuario(perfil.usuario) || !validPassword(clave) || errorDatosPersonales(perfil, true)) return 'invalida';
-    return this.crearCuenta(normalizarDatosPersonales({ ...perfil, usuario: normalizarUsuario(perfil.usuario), rol: 'paciente' }), clave);
-  }
-  private async crearCuenta(perfil: PerfilPaciente, clave: string): Promise<ResultadoRegistro> {
-    await this.inicializar();
-    const sal = Array.from(crypto.getRandomValues(new Uint8Array(16)));
-    return this.db.crearCuenta(perfil, { sal, verificador: await verificarClave(clave, sal) });
+    try {
+      const data = normalizarDatosPersonales(perfil);
+      await this.servidor.pedir('/auth/register', 'POST', { ...data, usuario: normalizarUsuario(perfil.usuario), rol: 'paciente', clave }, false);
+      return 'creada';
+    } catch (error) {
+      if (error instanceof ErrorServidor) {
+        if (error.codigo === 'USUARIO_DUPLICADO') return 'duplicada';
+        if (error.codigo === 'RUT_DUPLICADO') return 'rut-duplicado';
+        if (error.estado === 400) return 'invalida';
+      }
+      throw error;
+    }
   }
   async ingresar(usuario: string, clave: string): Promise<boolean> {
     if (errorUsuario(usuario) || !validPassword(clave)) return false;
     await this.inicializar();
-    const normalizado = normalizarUsuario(usuario);
-    if (!await this.db.validarUsuario(normalizado, clave)) return false;
-    await this.db.registrarSesion(normalizado);
-    return true;
-  }
-  async actualizarPerfil(datos: DatosPersonales): Promise<boolean> {
-    const combinados = await this.prepararPerfil(datos);
-    if (!combinados) return false;
-    if (await this.db.guardarPerfil(combinados) === 'rut-duplicado') throw new RutDuplicadoError();
-    return true;
+    return this.servidor.ingresar(normalizarUsuario(usuario), clave);
   }
   async prepararPerfil(datos: DatosPersonales): Promise<PerfilPaciente | null> {
-    await this.inicializar();
     const anterior = this.perfil();
     if (!anterior) return null;
-    const completo = !!(anterior.rut && anterior.telefono && anterior.fechaNacimiento);
-    const combinados: PerfilPaciente = {
-      ...anterior, nombre: datos.nombre, apellido: datos.apellido, correo: datos.correo,
-      rut: datos.rut === undefined ? anterior.rut : datos.rut,
-      telefono: datos.telefono === undefined ? anterior.telefono : datos.telefono,
-      fechaNacimiento: datos.fechaNacimiento === undefined ? anterior.fechaNacimiento : datos.fechaNacimiento,
-    };
-    if (errorDatosPersonales(combinados, completo)) return null;
-    const normalizados = normalizarDatosPersonales(combinados);
-    await this.db.validarPerfil(normalizados);
-    return normalizados;
+    const combinado = normalizarDatosPersonales({ ...anterior, ...datos, usuario: anterior.usuario, rol: anterior.rol });
+    return errorDatosPersonales(combinado, true) ? null : combinado;
   }
-  async salir(): Promise<void> {
-    const usuario = this.perfil()?.usuario ?? this.cierrePendiente;
-    if (usuario) {
-      this.cierrePendiente = usuario;
-      await this.db.actualizarEstadoSesion(usuario, false);
-      this.cierrePendiente = undefined;
+  async actualizarPerfil(datos: DatosPersonales): Promise<boolean> {
+    const preparado = await this.prepararPerfil(datos);
+    if (!preparado) return false;
+    try {
+      const actualizado = await this.servidor.pedir<PerfilPaciente>('/me', 'PUT', preparado);
+      this.perfil.set(actualizado);
+      await this.db.guardarCacheRemota(actualizado.usuario, 'perfil', actualizado);
+      return true;
+    } catch (error) {
+      if (error instanceof ErrorServidor && error.codigo === 'RUT_DUPLICADO') throw new RutDuplicadoError();
+      throw error;
     }
   }
+  async salir(): Promise<void> { return this.servidor.salir(); }
 }

@@ -81,3 +81,8 @@ Thumbs.db
 *.keystore
 *.p12
 *.credenciales.dpapi
+/backend/node_modules/
+/backend/.data/
+**/.env
+**/.env.local
+/src/assets/config/api.json

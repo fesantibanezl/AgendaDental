@@ -10,6 +10,7 @@
 
 <ion-content>
   <main class="agenda-screen">
+    @if (sinConexion()) { <p role="status">Sin conexión. Se muestran las últimas citas consultadas; los cambios requieren conexión.</p> }
     @if (error() && !detalle()) { <p class="agenda-form-error" role="alert">{{ error() }}</p> }
     <!-- La interpolación muestra el nombre del paciente en el bloque animado. -->
     <section #saludo class="saludo">

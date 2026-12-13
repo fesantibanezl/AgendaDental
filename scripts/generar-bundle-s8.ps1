@@ -34,7 +34,7 @@ try {
     try { $env:AGENDADENTAL_STORE_PASS = [Text.Encoding]::UTF8.GetString($secretos) }
     finally { [Array]::Clear($secretos,0,$secretos.Length) }
     $env:AGENDADENTAL_KEY_PASS = $env:AGENDADENTAL_STORE_PASS
-    $firmado = Join-Path $Entregables 'AgendaDental-S8-v1.0.4-release.aab'
+    $firmado = Join-Path $Entregables 'AgendaDental-S8-v1.1.0-release.aab'
     $jarsigner = Join-Path $env:JAVA_HOME 'bin/jarsigner.exe'
     Invoke-HerramientaS7 $jarsigner @('-keystore',$almacen,'-storetype','PKCS12','-storepass:env','AGENDADENTAL_STORE_PASS','-keypass:env','AGENDADENTAL_KEY_PASS','-sigalg','SHA256withRSA','-digestalg','SHA-256','-signedjar',$firmado,$sinFirmar,'agendadental-release') $registro
     Invoke-HerramientaS7 $jarsigner @('-verify','-strict','-verbose:summary','-certs','-keystore',$almacen,'-storetype','PKCS12','-storepass:env','AGENDADENTAL_STORE_PASS',$firmado) $registro
@@ -48,7 +48,7 @@ try {
     $expectedCert = [IO.File]::ReadAllText((Join-Path $Salida 'firma/certificado-publico.pem'))
     $limpiar = { param($texto) ([regex]::Replace($texto,'-----[^-]+-----|\s','')) }
     if ((& $limpiar $pem) -ne (& $limpiar $expectedCert)) { throw 'El certificado del AAB no coincide con el APK.' }
-    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); appBundle=$firmado; version='1.0.4'; versionCode=5; appId='cl.duoc.agendadental'; bytes=(Get-Item -LiteralPath $firmado).Length; sha256=(Get-Sha256S7 $firmado); compilacion='BUILD SUCCESSFUL'; firma='JAR VERIFICADA con jarsigner -strict'; algoritmo='SHA256withRSA / SHA-256'; alias='agendadental-release'; mismoCertificadoQueApk=$true; recursos='Produccion del paso 5; validacion adicional mediante bundletool' }
+    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); appBundle=$firmado; version='1.1.0'; versionCode=6; appId='cl.duoc.agendadental'; bytes=(Get-Item -LiteralPath $firmado).Length; sha256=(Get-Sha256S7 $firmado); compilacion='BUILD SUCCESSFUL'; firma='JAR VERIFICADA con jarsigner -strict'; algoritmo='SHA256withRSA / SHA-256'; alias='agendadental-release'; mismoCertificadoQueApk=$true; recursos='Produccion del paso 5; validacion adicional mediante bundletool' }
     $estado | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $carpeta 'resultado.json') -Encoding utf8
     Write-Output "App Bundle firmado: $firmado"
 } finally {

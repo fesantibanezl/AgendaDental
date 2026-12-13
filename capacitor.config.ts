@@ -5,12 +5,11 @@ const config: CapacitorConfig = {
   appName: 'AgendaDental',
   webDir: 'www/semana-8',
   backgroundColor: '#eef6f5',
-  loggingBehavior: 'debug',
+  loggingBehavior: 'none',
   android: {
     // El ejecutor release puede usar una copia limpia del proyecto nativo.
     path: process.env['AGENDADENTAL_ANDROID_DIR'] || 'android',
-    // Evaluación con API HTTP local. Android limita la excepción al host de la API.
-    allowMixedContent: true,
+    allowMixedContent: false,
     webContentsDebuggingEnabled: false,
     backgroundColor: '#eef6f5',
   },

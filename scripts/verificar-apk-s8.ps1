@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
 $baseTrabajo = Join-Path (Split-Path -Parent $raiz) 'SEMANA 8'
-if (-not $Apk) { $Apk = Join-Path $raiz 'entregas/semana-8/AgendaDental-S8-v1.0.4-release.apk' }
+if (-not $Apk) { $Apk = Join-Path $raiz 'entregas/semana-8/AgendaDental-S8-v1.1.0-release.apk' }
 if (-not $Salida) { $Salida = Join-Path $baseTrabajo 'ARCHIVOS COMPLEMENTARIOS/compilacion' }
 New-Item -ItemType Directory -Path $Salida -Force | Out-Null
 . (Join-Path $PSScriptRoot 'entorno-semana7.ps1')
@@ -18,9 +18,9 @@ $arbol | Set-Content -LiteralPath (Join-Path $Salida 'apk-manifest.txt') -Encodi
 $manifestTexto = $arbol -join "`n"
 $depurable = $manifestTexto -match 'android:debuggable[^\n]*0xffffffff'
 if ($depurable) { throw 'El APK permite depuración.' }
-if (($badging -join "`n") -notmatch "package: name='cl.duoc.agendadental' versionCode='5' versionName='1.0.4'") { throw 'La identidad o versión del APK no coincide.' }
+if (($badging -join "`n") -notmatch "package: name='cl.duoc.agendadental' versionCode='6' versionName='1.1.0'") { throw 'La identidad o versión del APK no coincide.' }
 if (($badging -join "`n") -notmatch "(?m)^sdkVersion:'24'" -or ($badging -join "`n") -notmatch "(?m)^targetSdkVersion:'36'") { throw 'Los SDK empaquetados no coinciden con config.xml.' }
-$sinFirmar = Join-Path $raiz 'entregas/semana-8/AgendaDental-S8-v1.0.4-unsigned.apk'
+$sinFirmar = Join-Path $raiz 'entregas/semana-8/AgendaDental-S8-v1.1.0-unsigned.apk'
 $preferenciaAnterior = $ErrorActionPreference
 try {
     $ErrorActionPreference = 'Continue'
@@ -42,6 +42,10 @@ try {
     if ($cap.appId -ne 'cl.duoc.agendadental' -or $cap.appName -ne 'AgendaDental') { throw 'Capacitor no coincide con la identidad nativa.' }
     if ($cap.server.url) { throw 'Se empaquetó un servidor de desarrollo.' }
     if ($cap.android.webContentsDebuggingEnabled -ne $false) { throw 'WebView permite depuración en release.' }
+    if ($cap.android.allowMixedContent -ne $false) { throw 'El APK permite contenido HTTP mixto.' }
+    $configApi = Leer-Entrada 'assets/public/assets/config/api.json' | ConvertFrom-Json
+    $uriApi = [Uri]$configApi.apiUrl
+    if ($uriApi.Scheme -ne 'https' -or $uriApi.IsLoopback) { throw 'El APK no contiene una dirección HTTPS remota.' }
     $web = (Resolve-Path -LiteralPath (Join-Path $raiz 'www/semana-8')).Path
     $comparados = 0
     foreach ($archivoWeb in (Get-ChildItem -LiteralPath $web -File -Recurse)) {
@@ -64,13 +68,13 @@ try {
         if ($texto.Contains('http://127.0.0.1:3177')) { throw 'Se empaquetó la API de las pruebas E2E.' }
         if ($texto.Contains('Turno2026!') -or $texto.Contains('Clinica2026!') -or $texto.Contains('ClaveUnit2026!') -or $texto.Contains('GestionUnit2026!')) { throw 'Se empaquetó una contraseña de demostración o de pruebas.' }
     }
-    if (-not $contieneApi) { throw 'No se encontró la API configurada para la evaluación.' }
+    if ($contieneApi) { throw 'Se empaquetó la antigua API HTTP local.' }
     $prohibidos = @($zip.Entries | Where-Object { $_.FullName -match '\.(p12|jks|keystore|dpapi|spec\.ts|map)$' })
     if ($prohibidos.Count) { throw 'El APK incluye archivos privados o fuentes de pruebas.' }
     $resultado = [ordered]@{
         fechaUTC=[DateTime]::UtcNow.ToString('o'); apk=(Resolve-Path -LiteralPath $Apk).Path;
-        appId=$cap.appId; nombre=$cap.appName; version='1.0.4'; versionCode=5;
-        tipo='release'; minSdkVersion=24; targetSdkVersion=36; depurable=$depurable; apiLocalEmpaquetada=$contieneApi;
+        appId=$cap.appId; nombre=$cap.appName; version='1.1.0'; versionCode=6;
+        tipo='release'; minSdkVersion=24; targetSdkVersion=36; depurable=$depurable; apiLocalEmpaquetada=$false; apiHttps=$configApi.apiUrl;
         apkSinFirmarConservado=$true; apkSinFirmarSha256=(Get-Sha256S7 $sinFirmar); ausenciaFirmaIntermedioVerificada=$true;
         archivosWebComparados=$comparados; archivosWebDiferentes=0;
         servidorDesarrollo=$false; apiE2E=$false; archivosPrivadosOPruebas=$prohibidos.Count;

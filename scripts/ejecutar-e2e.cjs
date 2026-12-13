@@ -40,20 +40,18 @@ async function main() {
   if (!fs.existsSync(chrome)) throw new Error('Indica CHROME_BIN con el ejecutable de Chrome.');
   await verificarPuerto(3177);
   await verificarPuerto(8177);
-  // Solo datos ficticios; api/db.json y los servicios habituales no se tocan.
-  const jsonServer = require('json-server');
-  const api = jsonServer.create();
+  // Base PostgreSQL aislada de pruebas; no se modifica api/db.json.
+  const { PGlite } = require('../backend/node_modules/@electric-sql/pglite');
+  const { createApp } = await import('../backend/src/app.mjs');
+  const db = await PGlite.create();
+  const api = require('../backend/node_modules/express')();
   const peticiones = [];
   api.use((req, res, next) => {
     res.on('finish', () => peticiones.push({ metodo: req.method, ruta: req.url, estado: res.statusCode }));
     next();
   });
-  const archivoDb = path.join(runtime, 'api-db.json');
-  fs.writeFileSync(archivoDb, JSON.stringify({ users: [] }));
-  api.use(jsonServer.defaults({ logger: false }));
-  api.use(jsonServer.bodyParser);
-  api.use(jsonServer.router(archivoDb));
-  api.use((error, req, res, next) => { console.error(error); next(error); });
+  api.use(await createApp(db, { authMax: 1000 }));
+  const archivoDb = 'PostgreSQL embebido aislado en memoria';
   const servidorApi = await new Promise(resolve => {
     const instancia = api.listen(3177, '127.0.0.1', () => resolve(instancia));
   });
@@ -93,7 +91,10 @@ async function main() {
     const cierreApi = new Promise(resolve => servidorApi.close(resolve));
     servidorApi.closeAllConnections?.();
     await cierreApi;
-    fs.copyFileSync(archivoDb, path.join(carpeta, 'api-pruebas-final.json'));
+    const resumenDb = {};
+    for (const tabla of ['users','sessions','appointments']) resumenDb[tabla] = (await db.query('SELECT count(*)::int AS total FROM ' + tabla)).rows[0].total;
+    fs.writeFileSync(path.join(carpeta, 'api-pruebas-final.json'), JSON.stringify(resumenDb, null, 2));
+    await db.close();
     fs.writeFileSync(path.join(carpeta, 'peticiones-api.json'), JSON.stringify(peticiones, null, 2));
   }
   process.exitCode = codigo;

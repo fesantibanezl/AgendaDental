@@ -1,3 +1,5 @@
+import { inject } from '@angular/core';
+import { DBTask } from '../persistencia/dbtask.service';
 import { vi } from 'vitest';
 import { crearCuentaPrueba, prepararPersistencia } from '../persistencia/pruebas.helper';
 import { TestBed } from '@angular/core/testing';
@@ -18,6 +20,12 @@ describe('antecedentes de los profesionales', () => {
   beforeEach(async () => {
     localStorage.clear(); sessionStorage.clear();
     await prepararPersistencia();
+    TestBed.configureTestingModule({ providers: [{ provide: SesionService, useFactory: () => {
+      const db = inject(DBTask);
+      return { perfil: db.perfil, esGestion: db.esGestion,
+        ingresar: async (usuario: string) => { await db.registrarSesion(usuario.toLowerCase()); return true; }
+      };
+    } }] });
     sesion = TestBed.inject(SesionService);
     await crearCuentaPrueba();
     await crearCuentaPrueba({usuario:'gestion1',nombre:'Gestión',apellido:'Prueba',correo:'gestion@example.com',rol:'gestion'}, 'GestionUnit2026!');

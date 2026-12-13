@@ -27,6 +27,7 @@ export class ReservarCitaPage {
   hoy = new Date();
   horarios: string[] = [];
   citaRepetida = false;
+  private consulta = 0;
 
   // Filtra el catálogo según la prestación elegida.
   get profesionales() {
@@ -105,13 +106,19 @@ export class ReservarCitaPage {
   }
 
   // Al cambiar la fecha o el profesional, borra la hora elegida y consulta la disponibilidad.
-  private actualizarHorarios(): void {
+  private async actualizarHorarios(): Promise<void> {
+    const consulta = ++this.consulta;
     this.hora = '';
     this.error.set('');
-    const disponibilidad = this.fecha && this.profesional
-      ? this.citas.disponibilidad(this.profesional, claveFecha(this.fecha))
-      : null;
-    this.horarios = disponibilidad?.horarios ?? [];
-    this.citaRepetida = disponibilidad?.repetida ?? false;
+    this.horarios = []; this.citaRepetida = false;
+    if (!this.fecha || !this.profesional) return;
+    try {
+      const disponibilidad = await this.citas.disponibilidad(this.profesional, claveFecha(this.fecha));
+      if (consulta !== this.consulta) return;
+      this.horarios = disponibilidad.horarios;
+      this.citaRepetida = disponibilidad.repetida;
+    } catch {
+      if (consulta === this.consulta) this.error.set('No pudimos consultar los horarios. Comprueba tu conexión y vuelve a elegir la fecha.');
+    }
   }
 }

@@ -1,60 +1,59 @@
-import { vi } from 'vitest';
-import { prepararPersistencia } from '../persistencia/pruebas.helper';
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { SesionService } from '../acceso/sesion.service';
-import { CitasService } from './citas.service';
-import { claveFecha } from './horarios';
-
-describe('una cita activa por profesional y día', () => {
-  const claveCitas = 'agendadental.citas.v1';
-  let sesion: SesionService;
-  const personales = {rut:'12.345.678-5',telefono:'912345678',fechaNacimiento:'2000-01-01'};
-  const futuro = new Date();
-  futuro.setDate(futuro.getDate() + 2);
-  const datos = { prestacionId: 'evaluacion', profesionalId: 'camila', fecha: claveFecha(futuro), hora: '09:00' };
-  let agenda: CitasService;
-
-  beforeEach(async () => {
-    localStorage.removeItem(claveCitas);
-    sessionStorage.clear();
-    localStorage.clear();
-    await prepararPersistencia();
-    sesion = TestBed.inject(SesionService);
-    for (const [usuario,rut] of [['ana01','12.345.678-5'],['bea02','11.111.111-1']]) {
-      await sesion.registrar({...personales,rut,usuario,nombre:'Ana',apellido:'Prueba',correo:usuario+'@example.com'},'Otra2026!');
+import { vi } from 'vitest';
+import { PerfilPaciente, SesionService } from '../acceso/sesion.service';
+import { DBTask } from '../persistencia/dbtask.service';
+import { ErrorServidor, ServidorService } from '../api/servidor.service';
+import { Cita, CitasService } from './citas.service';
+describe('agenda confirmada por el servidor',()=>{
+  const reserva={profesionalId:'camila',prestacionId:'evaluacion',fecha:'2035-01-03',hora:'09:00'};
+  const cita:Cita={...reserva,id:'cita1',usuario:'ana01',profesional:'Dra. Camila',prestacion:'Evaluación',estado:'Confirmada'};
+  let perfil:ReturnType<typeof signal<PerfilPaciente|null>>;
+  let pedir:ReturnType<typeof vi.fn>,guardar:ReturnType<typeof vi.fn>,leer:ReturnType<typeof vi.fn>,servicio:CitasService;
+  beforeEach(()=>{
+    perfil=signal<PerfilPaciente|null>({usuario:'ana01',nombre:'Ana',apellido:'Prueba',correo:'ana@example.com'});
+    pedir=vi.fn();guardar=vi.fn().mockResolvedValue(undefined);leer=vi.fn().mockResolvedValue([cita]);
+    TestBed.configureTestingModule({providers:[
+      {provide:SesionService,useValue:{perfil}},
+      {provide:ServidorService,useValue:{pedir}},
+      {provide:DBTask,useValue:{guardarCacheRemota:guardar,leerCacheRemota:leer}},
+    ]});servicio=TestBed.inject(CitasService);
+  });
+  it('consulta disponibilidad compartida por profesional y fecha',async()=>{
+    pedir.mockResolvedValue({horarios:['09:30'],repetida:false});
+    expect(await servicio.disponibilidad('camila',reserva.fecha)).toEqual({horarios:['09:30'],repetida:false});
+    expect(pedir).toHaveBeenCalledWith('/disponibilidad?profesionalId=camila&fecha=2035-01-03');
+  });
+  it('publica una reserva solo después de recibir confirmación del servidor',async()=>{
+    pedir.mockResolvedValue(cita);expect(await servicio.reservar(reserva)).toBe('confirmada');expect(servicio.misCitas()).toEqual([cita]);
+  });
+  it('sin conexión no crea una cita confirmada local',async()=>{
+    pedir.mockRejectedValue(new ErrorServidor(0,'SIN_CONEXION','Sin conexión'));
+    await expect(servicio.reservar(reserva)).rejects.toThrow();expect(servicio.misCitas()).toEqual([]);
+  });
+  it('distingue duplicados propios y conflictos con otro paciente',async()=>{
+    for(const [codigo,resultado] of [['CITA_DUPLICADA','duplicada'],['HORARIO_OCUPADO','ocupada']]){
+      pedir.mockRejectedValueOnce(new ErrorServidor(409,codigo,'Conflicto'));expect(await servicio.reservar(reserva)).toBe(resultado);
     }
-    await sesion.ingresar('ana01','Otra2026!');
-    agenda = TestBed.inject(CitasService);
   });
-
-  afterEach(() => { localStorage.clear(); sessionStorage.clear(); vi.unstubAllGlobals(); });
-
-  it('impide otra cita con la misma profesional ese día aunque cambien la hora y la prestación', async () => {
-    expect(await agenda.reservar(datos)).toBe('confirmada');
-    expect(agenda.disponibilidad('camila', datos.fecha)).toEqual({ horarios: [], repetida: true });
-    expect(await agenda.reservar({ ...datos, prestacionId: 'limpieza', hora: '09:30' })).toBe('duplicada');
-    expect(agenda.misCitas()).toHaveLength(1);
+  it('solo muestra la cuenta activa y conserva la copia para consulta',async()=>{
+    pedir.mockResolvedValue([cita,{...cita,id:'ajena',usuario:'bea02'}]);await servicio.sincronizar();
+    expect(servicio.misCitas()).toEqual([cita]);expect(guardar).toHaveBeenCalled();
+    perfil.set(null);expect(servicio.misCitas()).toEqual([]);
   });
-
-  it('permite cambiar de profesional o de día', async () => {
-    expect(await agenda.reservar(datos)).toBe('confirmada');
-    expect(await agenda.reservar({ ...datos, profesionalId: 'diego', hora: '09:30' })).toBe('confirmada');
-    const otroDia = new Date(futuro);
-    otroDia.setDate(otroDia.getDate() + 1);
-    expect(await agenda.reservar({ ...datos, fecha: claveFecha(otroDia) })).toBe('confirmada');
+  it('lee la última copia ante desconexión y mantiene el aviso de fallo',async()=>{
+    pedir.mockRejectedValue(new ErrorServidor(0,'SIN_CONEXION','Sin conexión'));
+    await expect(servicio.sincronizar()).rejects.toThrow();expect(servicio.sinConexion()).toBe(true);expect(servicio.misCitas()).toEqual([cita]);
   });
-
-  it('permite a otro paciente reservar con la misma profesional ese día en otro bloque', async () => {
-    expect(await agenda.reservar(datos)).toBe('confirmada');
-    await sesion.ingresar('bea02','Otra2026!');
-    expect(await agenda.reservar(datos)).toBe('ocupada');
-    expect(await agenda.reservar({ ...datos, hora: '09:30' })).toBe('confirmada');
+  it('cancela en el servidor y refleja su respuesta',async()=>{
+    pedir.mockResolvedValueOnce([cita]);await servicio.sincronizar();
+    pedir.mockResolvedValueOnce({...cita,estado:'Cancelada'});expect(await servicio.cancelar('cita1')).toBe(true);
+    expect(servicio.misCitas()[0].estado).toBe('Cancelada');
+    expect(await servicio.cancelar('ajena')).toBe(false);
   });
-
-  it('permite una nueva cita después de cancelar la anterior', async () => {
-    expect(await agenda.reservar(datos)).toBe('confirmada');
-    expect(await agenda.cancelar(agenda.misCitas()[0].id)).toBe(true);
-    expect(agenda.disponibilidad('camila', datos.fecha).repetida).toBe(false);
-    expect(await agenda.reservar({ ...datos, hora: '09:30' })).toBe('confirmada');
+  it('no mezcla una respuesta pendiente con la cuenta que ingresó después',async()=>{
+    let resolver!:(data:Cita[])=>void;pedir.mockReturnValue(new Promise<Cita[]>(r=>resolver=r));
+    const pendiente=servicio.sincronizar();perfil.set({...perfil()!,usuario:'bea02'});resolver([cita]);await pendiente;
+    expect(servicio.misCitas()).toEqual([]);expect(guardar).not.toHaveBeenCalled();
   });
 });

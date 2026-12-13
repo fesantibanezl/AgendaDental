@@ -1,6 +1,6 @@
 {
   "name": "agendadental",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "AgendaDental — proyecto Ionic Angular de Programación de Aplicaciones Móviles",
   "scripts": {
     "ng": "ng",
@@ -17,15 +17,19 @@
     "e2e": "node scripts/ejecutar-e2e.cjs",
     "lint": "ng lint",
     "lab": "ionic-lab http://127.0.0.1:8101 --host=127.0.0.1 --port=8201 --project-type=angular --app-name=AgendaDental --app-version=1.0.4",
-    "api": "json-server --watch api/db.json --host 127.0.0.1 --port 3000",
+    "api": "npm --prefix backend run local",
     "api:verificar": "node scripts/verificar-api.cjs",
-    "prebuild": "npm run distribucion:verificar && node scripts/configurar-mapas.cjs",
-    "prestart": "node scripts/configurar-mapas.cjs",
+    "prebuild": "node scripts/configurar-api.cjs --requerida && npm run distribucion:verificar && node scripts/configurar-mapas.cjs",
+    "prestart": "node scripts/configurar-api.cjs && node scripts/configurar-mapas.cjs",
     "mapas:configurar": "node scripts/configurar-mapas.cjs",
     "android:verificar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verificar-apk-s8.ps1",
     "test:s8": "node scripts/pruebas-unitarias-s8.cjs",
     "distribucion:verificar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verificar-distribucion-s8.ps1",
-    "android:bundle:s7": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generar-bundle-s7.ps1"
+    "android:bundle:s7": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generar-bundle-s7.ps1",
+    "backend:instalar": "npm ci --prefix backend --ignore-scripts",
+    "backend:start": "npm --prefix backend start",
+    "backend:test": "npm --prefix backend test",
+    "api:configurar": "node scripts/configurar-api.cjs"
   },
   "private": true,
   "dependencies": {
@@ -38,6 +42,7 @@
     "@angular/platform-browser": "^21.2.0",
     "@angular/platform-browser-dynamic": "^21.2.0",
     "@angular/router": "^21.2.0",
+    "@aparajita/capacitor-secure-storage": "8.0.1",
     "@awesome-cordova-plugins/core": "9.7.0",
     "@awesome-cordova-plugins/sqlite": "9.7.0",
     "@capacitor/android": "8.5.3",

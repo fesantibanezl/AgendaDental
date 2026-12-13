@@ -1,0 +1,126 @@
+{
+  "profesionales": [
+    {
+      "id": "camila",
+      "nombreCompleto": "Camila Andrea Fuentes Rojas",
+      "tratamiento": "Dra.",
+      "especialidad": "Odontología general",
+      "clinica": "Clínica AgendaDental",
+      "anioIngreso": 2019,
+      "correo": "camila.fuentes@example.com",
+      "nacionalidad": "Chilena",
+      "formacion": "Cirujana dentista",
+      "idiomas": [
+        "Español",
+        "Inglés"
+      ],
+      "prestaciones": [
+        "evaluacion",
+        "limpieza"
+      ],
+      "resena": "Atención de odontología general, evaluación y cuidado preventivo de la salud bucal.",
+      "nombre": "Dra. Camila Andrea Fuentes Rojas"
+    },
+    {
+      "id": "diego",
+      "nombreCompleto": "Diego Andrés Morales Soto",
+      "tratamiento": "Dr.",
+      "especialidad": "Odontología general",
+      "clinica": "Clínica AgendaDental",
+      "anioIngreso": 2021,
+      "correo": "diego.morales@example.com",
+      "nacionalidad": "Chilena",
+      "formacion": "Cirujano dentista",
+      "idiomas": [
+        "Español"
+      ],
+      "prestaciones": [
+        "limpieza",
+        "evaluacion"
+      ],
+      "resena": "Evaluación dental y atención preventiva, con una explicación clara de cada visita.",
+      "nombre": "Dr. Diego Andrés Morales Soto"
+    },
+    {
+      "id": "valentina",
+      "nombreCompleto": "Valentina Isabel Rojas Pérez",
+      "tratamiento": "Dra.",
+      "especialidad": "Ortodoncia",
+      "clinica": "Clínica AgendaDental",
+      "anioIngreso": 2018,
+      "correo": "valentina.rojas@example.com",
+      "nacionalidad": "Argentina",
+      "formacion": "Odontóloga con formación en ortodoncia",
+      "idiomas": [
+        "Español",
+        "Inglés"
+      ],
+      "prestaciones": [
+        "ortodoncia"
+      ],
+      "resena": "Atención de ortodoncia y acompañamiento durante los controles del tratamiento.",
+      "nombre": "Dra. Valentina Isabel Rojas Pérez"
+    },
+    {
+      "id": "nicolas",
+      "nombreCompleto": "Nicolás Alejandro Herrera Díaz",
+      "tratamiento": "Dr.",
+      "especialidad": "Odontología restauradora",
+      "clinica": "Clínica AgendaDental",
+      "anioIngreso": 2020,
+      "correo": "nicolas.herrera@example.com",
+      "nacionalidad": "Chilena",
+      "formacion": "Cirujano dentista",
+      "idiomas": [
+        "Español"
+      ],
+      "prestaciones": [
+        "restauracion"
+      ],
+      "resena": "Atención orientada a la restauración dental y al seguimiento de cada paciente.",
+      "nombre": "Dr. Nicolás Alejandro Herrera Díaz"
+    },
+    {
+      "id": "sofia",
+      "nombreCompleto": "Sofía Belén Muñoz Castro",
+      "tratamiento": "Dra.",
+      "especialidad": "Odontopediatría",
+      "clinica": "Clínica AgendaDental",
+      "anioIngreso": 2022,
+      "correo": "sofia.munoz@example.com",
+      "nacionalidad": "Peruana",
+      "formacion": "Cirujana dentista con formación en odontopediatría",
+      "idiomas": [
+        "Español",
+        "Inglés"
+      ],
+      "prestaciones": [
+        "odontopediatria"
+      ],
+      "resena": "Atención dental infantil y orientación a las familias durante las visitas a la clínica.",
+      "nombre": "Dra. Sofía Belén Muñoz Castro"
+    }
+  ],
+  "prestaciones": [
+    {
+      "id": "evaluacion",
+      "nombre": "Evaluación dental"
+    },
+    {
+      "id": "limpieza",
+      "nombre": "Limpieza dental"
+    },
+    {
+      "id": "ortodoncia",
+      "nombre": "Ortodoncia"
+    },
+    {
+      "id": "restauracion",
+      "nombre": "Restauración dental"
+    },
+    {
+      "id": "odontopediatria",
+      "nombre": "Odontopediatría"
+    }
+  ]
+}

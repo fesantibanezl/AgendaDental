@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { NavController } from '@ionic/angular/lazy';
 import { AlmacenamientoSesionError, SesionService } from '../acceso/sesion.service';
 import { PASSWORD_HELP, USERNAME_HELP, errorClave, errorUsuario } from '../acceso/reglas-acceso';
+import { ErrorServidor } from '../api/servidor.service';
 
 const validarUsuario: ValidatorFn = control => {
   const mensaje = errorUsuario(control.value);
@@ -100,6 +101,7 @@ export class LoginPage {
     } catch (error) {
       this.error.set(error instanceof AlmacenamientoSesionError
         ? 'No pudimos acceder al almacenamiento. Revisa que esté disponible e inténtalo de nuevo.'
+        : error instanceof ErrorServidor ? error.message
         : autenticado ? 'La sesión se inició, pero no pudimos abrir Inicio. Inténtalo de nuevo.'
         : 'No pudimos procesar el acceso. Vuelve a intentarlo.');
     } finally {
