@@ -41,6 +41,8 @@ Evidencias: [backend-v1.1.0](../../evidencias/semana-8/backend-v1.1.0).
 
 ## Pendientes de validación y documentación
 
+Se agregó una [prueba con Jasmine y Karma para el video](PRUEBA_UNITARIA_VIDEO.md): cinco casos aprobados, uno por profesional. Las 178 pruebas existentes de Vitest siguen aprobadas. El estudiante continúa reportando bloqueo del selector en un Xiaomi Redmi 13C; esta observación sigue abierta. La comprobación directa del servidor devuelve 18 horarios por profesional para la fecha de la captura con una cuenta temporal. [Resultados y límites de estas verificaciones](../../evidencias/semana-8/karma-horarios).
+
 La prueba completa del APK 1.1.0 en un teléfono requiere confirmación: registro, ingreso, perfil, reservas, cancelación, reapertura, cámara y ubicación. Las pruebas web no sustituyen esa comprobación.
 
 La API ya incorpora eliminación de cuenta autenticada, pero la pantalla de eliminación y la recuperación de contraseña siguen como mejoras posteriores. La administración remota de profesionales no está incluida en la API de pacientes. El mapa conserva el modo de demostración configurado por el proyecto.

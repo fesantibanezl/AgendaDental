@@ -1,5 +1,7 @@
 Actualizacion actual: [aplicacion con backend 1.1.0](ACTUALIZACION_1.1.0.md). Los archivos y resultados 1.0.4 siguientes son antecedentes.
 
+Prueba para el video: [ejecución de Jasmine y Karma sobre el selector de horas](PRUEBA_UNITARIA_VIDEO.md). El docente indicó mostrar al menos una prueba unitaria en ejecución.
+
 # AgendaDental — Semana 8
 
 **Repositorio GitHub:** https://github.com/fesantibanezl/AgendaDental

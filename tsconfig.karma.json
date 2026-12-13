@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/karma",
+    "types": ["jasmine"]
+  },
+  "include": ["src/pruebas-karma/**/*.karma-spec.ts", "src/**/*.d.ts"]
+}
