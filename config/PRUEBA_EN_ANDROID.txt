@@ -1,81 +1,98 @@
-PRUEBA MANUAL EN ANDROID — CIERRE SEMANA 7
+PRUEBA MANUAL EN ANDROID — SEMANA 8
+AgendaDental 1.1.0, revisión Android 8, rama semana-8.
 
-Archivos
-AgendaDental-S7-v1.0.3-release.apk: aplicación de la clínica dental, firmada
-con la identidad release del proyecto. Requiere Android 7.0 o posterior y una
-WebView actual. Las comprobaciones del emulador y sus tiempos están en las
-evidencias Android de Semana 7. El APK adicional de instrumentación solo sirve
-para automatizar pruebas y no forma parte de los entregables.
+ARCHIVO QUE SE DEBE INSTALAR
+Aplicacion/AgendaDental-S8-v1.1.0-release.apk, firmado con la identidad release
+del proyecto. Requiere Android 7.0 o posterior (SDK mínimo 24).
+El APK unsigned y el AAB son evidencias del proceso; para esta prueba instala
+el archivo release.apk. Los paquetes 1.0.4 están archivados por separado.
 
-Instalación
-Copia el APK al teléfono mediante USB en modo transferencia de archivos,
-una nube personal u otro medio de tu preferencia. Abre cada APK desde el
-administrador de archivos e instala. Si Android pide autorización para instalar
-desde ese administrador, decide y concede ese permiso en el propio teléfono.
-No desinstales una versión anterior si quieres conservar los datos locales;
-intenta actualizarla. Una firma distinta puede impedir la actualización.
+En la pantalla Reservar cita debe aparecer «1.1.0 · revisión 8» bajo el formulario.
+El tamaño aproximado de 13,72 MB no permite distinguir revisiones.
+SHA-256 del APK firmado de esta revisión:
+490A4F3B01B46428E6D1B3A175645A3598B2A87FCA3267E709F7BB9413B698ED
 
-AgendaDental y acceso
-Abre AgendaDental y pulsa Crear cuenta. Usa datos ficticios válidos y elige
-tu propio usuario y contraseña. El inicio de sesión no crea cuentas y ya no
-hay una contraseña compartida de demostración. Las cuentas guardadas de una
-versión anterior conservan sus datos y su contraseña registrada.
-Inicio debe mostrar el saludo, las citas y los accesos. El formulario de datos
-personales solo debe aparecer en Mi perfil.
+También existe una copia con nombre distintivo para la prueba:
+SEMANA 8/PRUEBA_TELEFONO_R8/AgendaDental-S8-v1.1.0-r8-release.apk.
+Es el mismo APK firmado.
 
-Conexión con la API por Wi-Fi
-Este APK utiliza http://192.168.1.87:3000, dirección del computador al compilar.
-Conecta el teléfono y el computador a la misma red Wi-Fi. La red debe permitir
-la comunicación entre ambos equipos. En PowerShell, desde AgendaDental:
+INSTALACIÓN
+Transfiere el APK firmado al teléfono o descárgalo desde:
+https://github.com/fesantibanezl/AgendaDental/raw/refs/heads/semana-8/entregas/semana-8/AgendaDental-S8-v1.1.0-release.apk
+Ábrelo desde el administrador de archivos e instala la actualización.
+Si Android solicita permiso de instalación, decide y gestiona ese permiso en
+el propio teléfono. Conserva la instalación anterior para mantener sus datos;
+la misma firma permite actualizarla. Abre la aplicación desde el instalador.
 
-cd 'C:\Users\slfel\Documents\ChatGPT\desarrollo de aplicaciones\AgendaDental'
-npx.cmd json-server --watch api/db.json --host 192.168.1.87 --port 3000
+SERVIDOR Y CONEXIÓN
+La app utiliza la API pública HTTPS:
+https://agendadental-api-online-production.up.railway.app
+Estado del servicio:
+https://agendadental-api-online-production.up.railway.app/health
 
-Mantén esa terminal abierta mientras pruebas la API. Este comando escucha
-únicamente en la dirección Wi-Fi indicada. No se ha iniciado automáticamente
-ese servidor ni se ha modificado el firewall. Si Windows bloquea la conexión,
-revisa el permiso de Node.js para la red privada de pruebas.
-Antes de probar la app, abre http://192.168.1.87:3000/users en el navegador del
-teléfono: debe responder JSON. Una lista vacía inicial es normal.
-Si no responde, comprueba servidor, Wi-Fi, aislamiento de clientes y firewall.
-Si el computador cambió de IP, este APK necesita recompilarse actualizando
-src/environments/environment.prod.ts. Desconectar el cable USB no afecta la API.
-El comando npm.cmd run api sin opciones solo atiende al propio computador.
+Railway ejecuta el servidor y PostgreSQL conserva perfiles, sesiones y citas.
+Usa una conexión a Internet por Wi-Fi o datos móviles. El computador del
+desarrollador puede permanecer apagado; no se requiere compartir su red ni
+iniciar JSON Server. La ruta histórica /users no pertenece a esta API.
+El ingreso, la disponibilidad actualizada y la confirmación de cambios necesitan
+conexión. SQLite conserva datos locales y la última consulta de citas.
 
-Mi perfil y persistencia
-Usa datos ficticios. Cambia un dato del perfil y guarda. Comprueba que la app
-informe el resultado de la API; luego sal de la página y vuelve a abrirla.
-Comprueba que el registro aparezca en la respuesta /users del servidor.
-Cierra la app completamente y vuelve a entrar para revisar los datos guardados.
-El servidor conserva los perfiles en api/db.json, incluso al reiniciarlo.
-Sin servidor accesible, la copia local permite conservar datos, pero no prueba
-la conexión HTTP ni la persistencia remota.
+REGISTRO E INGRESO
+1. Registra una cuenta nueva con datos ficticios válidos y credenciales propias.
+   Las cuentas locales antiguas no se convierten automáticamente en usuarios
+   del servidor; sus datos permanecen separados.
+2. Inicia sesión. Comprueba saludo, profesionales y accesos a reserva y perfil.
+3. Prueba una contraseña incorrecta y corrígela. Debe mostrar el error y permitir
+   volver a ingresar. No compartas contraseñas ni tokens al enviar resultados.
 
-Cámara
-En Mi perfil pulsa Tomar foto. Responde personalmente a los permisos que
-Android solicite, fotografía un objeto y confirma la captura. Revisa la
-miniatura. Cierra y vuelve a abrir la app para comprobar que siga disponible.
-La foto pertenece a la cuenta activa y no se envía al servidor de perfiles.
+SELECTOR DE HORARIOS — COMPROBACIÓN PRINCIPAL
+4. Abre Reservar cita y comprueba «1.1.0 · revisión 8».
+5. Selecciona prestación, profesional y una fecha futura con el calendario.
+   Espera el fin de «Consultando horarios disponibles…» sin pulsar Reservar.
+6. El selector de hora debe habilitarse cuando haya disponibilidad. Abre la lista
+   y selecciona un bloque. Comprueba el mismo comportamiento con los cinco
+   profesionales antes de confirmar una reserva.
+7. Si ya tienes una cita con ese profesional ese día, debe informar esa condición.
+   Cambia el día/profesional o cancela la cita propia. Un día sin bloques libres
+   debe informar que no hay horas; un fallo de conexión debe mostrar un error.
+8. Si se repite el bloqueo, registra profesional, fecha, mensaje visible y revisión
+   mostrada. No pulses Reservar para considerar aprobado este paso.
 
-Mapa y ubicación
-Activa la ubicación del teléfono y la conexión a Internet. Desde Inicio abre
-Mi ubicación y responde a la solicitud de permiso de Android. Comprueba que
-aparezcan mapa, marcador y coordenadas. Vuelve a Inicio y abre nuevamente la
-página para comprobar que el seguimiento pueda reiniciarse.
-El mapa usa Google Maps JavaScript y una Demo Key de prototipado. Sus cuotas
-diarias pueden limitar la visualización. La clave no autoriza el SDK nativo.
-La prueba automatizada del ciclo de vida no sustituye esta revisión física.
+RESERVA, CANCELACIÓN Y REAPERTURA
+9. Con prestación, profesional, fecha y hora elegidos, confirma la reserva.
+   Revisa que aparezca en Mis citas con los mismos datos.
+10. Cierra completamente y reabre la app. Comprueba la sesión y las citas;
+    vuelve a ingresar si la sesión venció. La reserva debe conservarse en el servidor.
+11. Intenta otra cita con el mismo profesional el mismo día. Debe impedir el
+    duplicado. Cancela la cita confirmando la acción y revisa su estado.
+12. Revisa la disponibilidad tras cancelar. Si el bloque sigue libre y vigente,
+    debe volver a estar disponible. Las pruebas utilizan solamente tus citas ficticias.
 
-Publicaciones
-Abre Publicaciones con Internet. Consulta la lista y una publicación por ID.
-Prueba crear, reemplazar, cambiar título y eliminar. La interfaz muestra la
-respuesta simulada de JSONPlaceholder. Las escrituras no modifican el servidor
-real y no deben interpretarse como datos persistentes. No necesita la API local
-de AgendaDental ni las cuentas de paciente.
+PERFIL, CÁMARA Y UBICACIÓN
+13. En Mi perfil cambia un dato válido y guarda. Vuelve a la pantalla y reabre
+    la aplicación para comprobar la persistencia del perfil.
+14. Pulsa Tomar foto, responde personalmente a los permisos y fotografía un
+    objeto. Confirma la captura, revisa la miniatura y comprueba que permanezca
+    después de reabrir. La foto se conserva en el dispositivo.
+15. Abre Mi ubicación con Internet y ubicación activada. Responde a los permisos.
+    Comprueba las coordenadas y anota si aparece el mapa. Vuelve a Inicio y abre
+    otra vez la ubicación. El mapa conserva una configuración de demostración;
+    registra por separado el resultado de coordenadas y de visualización del mapa.
 
-Estado de verificación
-Consulta evidencias/semana-7 y los registros complementarios de la ejecución
-actual. Las pruebas automatizadas de Android utilizan el APK release, una
-cuenta creada en la interfaz, SQLite nativo, cámara emulada y coordenadas
-sintéticas. Los reportes distinguen las funciones comprobadas del alcance
-particular del emulador; no sustituyen una medición en todos los teléfonos.
+RESULTADO A REGISTRAR
+Equipo informado: Xiaomi Redmi 13C.
+Android informado: 15 AP3A_240905.015 A2.
+Revisión que debe mostrar la aplicación: 1.1.0 · revisión 8.
+Fecha y hora de la prueba: por completar al realizarla.
+Para cada paso indica aprobado, fallo o no probado, con el mensaje observado.
+La confirmación física de la revisión 8 sigue pendiente del usuario. Las pruebas
+Vitest, Jasmine/Karma y E2E y la emulación de Chrome están registradas como
+evidencia automatizada; no acreditan por sí solas la prueba física.
+
+ENLACES Y ANTECEDENTES
+Repositorio: https://github.com/fesantibanezl/AgendaDental
+Rama: https://github.com/fesantibanezl/AgendaDental/tree/semana-8
+Evidencias actuales: evidencias/semana-8/horarios-build8.
+Manual anterior: docs/historial/PRUEBA_EN_ANDROID_S7.txt.
+PublicacionesApi es un proyecto independiente de proyectos/PublicacionesApi;
+su CRUD de demostración no es parte del recorrido de pacientes de AgendaDental.

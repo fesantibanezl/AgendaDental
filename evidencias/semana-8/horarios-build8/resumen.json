@@ -30,7 +30,10 @@
     "android": "15 AP3A_240905.015 A2",
     "validacionRevision8": "PENDIENTE_CONFIRMACION_USUARIO"
   },
-  "ultimaRevisionPublicadaGitHub": 7,
-  "publicacionRevision8": "PENDIENTE",
-  "backendModificado": false
+  "ultimaRevisionPublicadaGitHub": 8,
+  "publicacionRevision8": "PUBLICADA_Y_VERIFICADA",
+  "backendModificado": false,
+  "commitPaquetesPublicado": "2c6c27c4e1ca59b0dda90bd009cf506d636ade06",
+  "publicacionVerificadaUTC": "2026-12-14T01:22:49.229374+00:00",
+  "evidenciaPublicacion": "evidencias/semana-8/documentos-build8/publicacion-github.json"
 }

@@ -19,6 +19,16 @@ versión pública y describen HTTPS, autenticación del servidor y PostgreSQL.
 las huellas finales, revisión visual y comprobaciones de los documentos guardados.
 Los PDF e imágenes de revisión se conservan en el área temporal de trabajo.
 
+El cierre documental actualiza también el manual Android y separa el README
+vigente del historial. Los paquetes 1.0.4 se trasladan a su archivo histórico,
+conservando sus SHA-256; la carpeta de aplicación actual contiene tres paquetes
+1.1.0, revisión 8. `cierre-historial.json` registra el traslado y la comprobación
+de copias. `publicacion-github.json` identifica el commit público de los paquetes
+y documentos verificados. El resumen de horarios distingue la fecha de pruebas
+de la verificación posterior de publicación.
+`distribucion-verificada.json` comprueba la identidad, versión 1.1.0, código 8,
+SDK y configuración nativa vigentes después del cierre documental.
+
 Las cifras de pruebas se toman de `../horarios-build8`: 178 Vitest, 6 Jasmine/Karma
 y 8 E2E. La evidencia anterior de backend conserva 16 pruebas de integración.
 No se repitieron compilaciones Android por cambiar documentos.

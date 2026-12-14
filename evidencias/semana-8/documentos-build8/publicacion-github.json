@@ -1,0 +1,20 @@
+{
+  "fechaUTC": "2026-12-14T01:00:22.6784776Z",
+  "repositorio": "https://github.com/fesantibanezl/AgendaDental",
+  "rama": "semana-8",
+  "commitEntregables": "2c6c27c4e1ca59b0dda90bd009cf506d636ade06",
+  "version": "1.1.0",
+  "versionCode": 8,
+  "ramaRemotaCoincide": true,
+  "descargasPublicasVerificadas": [
+    "Ficha_Play_Store_AgendaDental_S8.docx",
+    "AgendaDental_Semana_8_Felipe_Santibanez.pptx",
+    "AgendaDental-S8-v1.1.0-release.apk"
+  ],
+  "comparacionSHA256": "COINCIDENTE_CON_ENTREGA_LOCAL",
+  "validacionTelefono": "PENDIENTE_CONFIRMACION_USUARIO",
+  "googlePlay": "NO_ENVIADA",
+  "comprobacionRamaRepetidaUTC": "2026-12-14T01:22:49.229374+00:00",
+  "commitPaquetesVerificado": "2c6c27c4e1ca59b0dda90bd009cf506d636ade06",
+  "alcanceCommitEntregables": "Commit público de APK/AAB, ficha y presentación; el cierre de historial posterior conserva sus bytes."
+}

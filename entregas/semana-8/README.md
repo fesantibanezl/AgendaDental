@@ -26,7 +26,9 @@ Estos enlaces también aparecen en la ficha, la diapositiva 11 y `ENLACES_ENTREG
 | `Guion_presentacion_AgendaDental_S8.md` | Intervención oral por diapositiva y demostraciones. |
 | `PRUEBA_UNITARIA_VIDEO.md` | Preparación para ejecutar Jasmine/Karma durante el video. |
 
-Los paquetes 1.0.4 del historial son antecedentes. Los tres paquetes 1.1.0 actuales pertenecen a la revisión 8. APK y AAB comparten 1.511 recursos web y la identidad release anterior.
+Esta carpeta contiene únicamente los tres paquetes actuales 1.1.0 de revisión 8. APK y AAB comparten 1.511 recursos web y la identidad release anterior. Los paquetes 1.0.4 están separados en [el archivo histórico](../historico/semana-8-v1.0.4). La copia local anterior está en `SEMANA 8/ARCHIVOS COMPLEMENTARIOS/Android_1.0.4_codigo5`.
+
+El [manual Android actualizado](../../config/PRUEBA_EN_ANDROID.txt) explica la instalación y la prueba del APK con Railway. Las instrucciones anteriores se conservan en [el historial del proyecto](../../docs/HISTORIAL_PROYECTO.md).
 
 ## Configuración y dependencias
 

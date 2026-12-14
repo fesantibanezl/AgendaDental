@@ -1,0 +1,62 @@
+{
+  "fechaUTC": "2026-12-13T22:22:49.229374-03:00",
+  "version": "1.1.0",
+  "versionCode": 8,
+  "paquetesActuales": [
+    {
+      "archivo": "AgendaDental-S8-v1.1.0-release.apk",
+      "sha256": "490A4F3B01B46428E6D1B3A175645A3598B2A87FCA3267E709F7BB9413B698ED"
+    },
+    {
+      "archivo": "AgendaDental-S8-v1.1.0-unsigned.apk",
+      "sha256": "D62A38BA4CE8F1F133E700F05363559C3AF9C07225557A7DE3859319C2CBA59A"
+    },
+    {
+      "archivo": "AgendaDental-S8-v1.1.0-release.aab",
+      "sha256": "027B8DB57A7F42FDEEB4AD3889ABD933607B9193EF71EA7DED37AA2FDBFC1406"
+    }
+  ],
+  "cantidadPaquetesCarpetaActual": 3,
+  "trasladosConContenidoConservado": [
+    {
+      "origen": "AgendaDental/entregas/semana-8/AgendaDental-S8-v1.0.4-release.apk",
+      "destino": "AgendaDental/entregas/historico/semana-8-v1.0.4/AgendaDental-S8-v1.0.4-release.apk",
+      "sha256": "33B5A303D6964FC6BDD5CFE4C9C8631BB1FC3D485C70BEDE513D27358FC69935"
+    },
+    {
+      "origen": "AgendaDental/entregas/semana-8/AgendaDental-S8-v1.0.4-unsigned.apk",
+      "destino": "AgendaDental/entregas/historico/semana-8-v1.0.4/AgendaDental-S8-v1.0.4-unsigned.apk",
+      "sha256": "9ECC901532201D85E12F575E450A061CEA74CAC1643087A4B5B1296E0395CDA9"
+    },
+    {
+      "origen": "AgendaDental/entregas/semana-8/AgendaDental-S8-v1.0.4-release.aab",
+      "destino": "AgendaDental/entregas/historico/semana-8-v1.0.4/AgendaDental-S8-v1.0.4-release.aab",
+      "sha256": "D2FD5BB966EF948E9BC8C6EB010C7BECA11A0174975A14668715C0951B8D6922"
+    },
+    {
+      "origen": "SEMANA 8/AgendaDental_Semana_8/Aplicacion/AgendaDental-S8-v1.0.4-release.apk",
+      "destino": "SEMANA 8/ARCHIVOS COMPLEMENTARIOS/Android_1.0.4_codigo5/AgendaDental-S8-v1.0.4-release.apk",
+      "sha256": "33B5A303D6964FC6BDD5CFE4C9C8631BB1FC3D485C70BEDE513D27358FC69935"
+    },
+    {
+      "origen": "SEMANA 8/AgendaDental_Semana_8/Aplicacion/AgendaDental-S8-v1.0.4-unsigned.apk",
+      "destino": "SEMANA 8/ARCHIVOS COMPLEMENTARIOS/Android_1.0.4_codigo5/AgendaDental-S8-v1.0.4-unsigned.apk",
+      "sha256": "9ECC901532201D85E12F575E450A061CEA74CAC1643087A4B5B1296E0395CDA9"
+    },
+    {
+      "origen": "SEMANA 8/AgendaDental_Semana_8/Aplicacion/AgendaDental-S8-v1.0.4-release.aab",
+      "destino": "SEMANA 8/ARCHIVOS COMPLEMENTARIOS/Android_1.0.4_codigo5/AgendaDental-S8-v1.0.4-release.aab",
+      "sha256": "D2FD5BB966EF948E9BC8C6EB010C7BECA11A0174975A14668715C0951B8D6922"
+    }
+  ],
+  "manualActual": "config/PRUEBA_EN_ANDROID.txt",
+  "historial": "docs/HISTORIAL_PROYECTO.md",
+  "publicacionRevision8": "PUBLICADA_Y_VERIFICADA",
+  "validacionTelefono": "PENDIENTE_CONFIRMACION_USUARIO",
+  "compilacionNuevaNecesaria": false,
+  "paquetesActualesSinCambios": true,
+  "enlacesLocalesVerificados": 52,
+  "documentosConEnlacesVerificados": 12,
+  "archivosManifiestoEntregaVerificados": 19,
+  "configuracionDistribucion": "APROBADO"
+}

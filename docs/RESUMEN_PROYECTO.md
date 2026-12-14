@@ -113,4 +113,6 @@ Rama: https://github.com/fesantibanezl/AgendaDental/tree/semana-8
 
 La rama `semana-8` reúne código, binarios, pruebas y documentación de la entrega. La Function activa de Railway no se despliega automáticamente al hacer push: los cambios del backend requieren regenerar y desplegar la Function. Esta corrección del selector solo modifica la aplicación; la actualización documental no requiere desplegar de nuevo el servidor.
 
-La entrega local está en `SEMANA 8/AgendaDental_Semana_8`: `Proyecto` contiene el código, `Aplicacion` los binarios, `Evidencias` los resultados, `Ficha_Play_Store` los documentos y recursos, y `Presentacion` y `Video` los materiales de exposición.
+La entrega local está en `SEMANA 8/AgendaDental_Semana_8`: `Proyecto` contiene el código, `Aplicacion` los tres binarios actuales 1.1.0, `Evidencias` los resultados, `Ficha_Play_Store` los documentos y recursos, y `Presentacion` y `Video` los materiales de exposición.
+
+El [manual Android](../config/PRUEBA_EN_ANDROID.txt) corresponde a la revisión 8 y Railway. Las instrucciones antiguas se separan en [el historial del proyecto](HISTORIAL_PROYECTO.md). Los paquetes 1.0.4 están en `entregas/historico/semana-8-v1.0.4` y su copia local en `SEMANA 8/ARCHIVOS COMPLEMENTARIOS/Android_1.0.4_codigo5`, fuera de la carpeta de aplicación actual.

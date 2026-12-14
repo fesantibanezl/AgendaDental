@@ -12,7 +12,9 @@ npm.cmd run backend:instalar
 npm.cmd run api
 ```
 
-En otra consola: `npm.cmd start`. La API escucha en `http://localhost:3000` y utiliza PostgreSQL embebido (PGlite), con datos persistentes en `backend/.data`, excluido de Git. La API nueva no lee ni modifica `api/db.json`.
+La API local escucha en `http://localhost:3000` y utiliza PostgreSQL embebido (PGlite), con datos persistentes en `backend/.data`, excluido de Git. La API nueva no lee ni modifica `api/db.json`.
+
+La interfaz iniciada con `npm.cmd start` utiliza la configuración HTTPS pública de Railway. El backend local se ejecuta de forma independiente para desarrollo y pruebas; iniciar ambos comandos no cambia por sí solo la dirección usada por la interfaz. Las E2E preparan su propia conexión con un backend y una base aislados.
 
 ## Producción
 

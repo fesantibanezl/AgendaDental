@@ -34,6 +34,12 @@ https://github.com/fesantibanezl/AgendaDental/tree/semana-8/evidencias/semana-8/
 FICHA, PRESENTACION, GUION Y PAQUETES:
 https://github.com/fesantibanezl/AgendaDental/tree/semana-8/entregas/semana-8
 
+MANUAL ANDROID ACTUAL — REVISION 8 Y RAILWAY:
+https://github.com/fesantibanezl/AgendaDental/blob/semana-8/config/PRUEBA_EN_ANDROID.txt
+
+PAQUETES ANTERIORES 1.0.4 — ARCHIVO HISTORICO:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/entregas/historico/semana-8-v1.0.4
+
 USO: instalar el APK release 1.1.0 y crear una cuenta con datos ficticios. Las cuentas anteriores locales no se convierten automáticamente en cuentas del servidor.
 
 Google Play: preparación académica; sin publicación en la tienda.

@@ -23,7 +23,9 @@ muestra «1.1.0 · revisión 8»; el tamaño del archivo por sí solo no identif
 - AgendaDental-S8-v1.1.0-release.apk: archivo instalable con backend HTTPS.
 - AgendaDental-S8-v1.1.0-release.aab: App Bundle firmado y validado.
 
-Los tres archivos pertenecen a la misma compilación. El APK y el AAB conservan el certificado anterior. Los archivos 1.0.4 permanecen como antecedentes y utilizan el funcionamiento local anterior.
+Los tres archivos pertenecen a la misma compilación. El APK y el AAB conservan el certificado anterior. Los archivos 1.0.4, que utilizan el funcionamiento local anterior, se separaron en `entregas/historico/semana-8-v1.0.4`. En la entrega local se archivaron en `SEMANA 8/ARCHIVOS COMPLEMENTARIOS/Android_1.0.4_codigo5`; `Aplicacion` contiene solo los tres paquetes actuales.
+
+El [manual de prueba Android](../../config/PRUEBA_EN_ANDROID.txt) utiliza ahora la API HTTPS de Railway y la revisión 8. El [historial](../../docs/HISTORIAL_PROYECTO.md) conserva las instrucciones de las versiones anteriores.
 
 ## Uso
 
