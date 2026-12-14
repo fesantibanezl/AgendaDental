@@ -1,5 +1,10 @@
 # Prueba unitaria para demostrar en el video de semana 8
 
+La ruta actual para demostrar **tres unitarias y tres E2E con una sola herramienta**
+está en el [manual de Visual Studio Code y Cypress](MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md).
+La demostración de Jasmine/Karma siguiente se conserva como alternativa y evidencia
+de la regresión del selector.
+
 El docente indicó que el video debe mostrar la ejecución de al menos una prueba unitaria. Esta demostración utiliza **Jasmine con Karma y Chrome**, una de las opciones que autorizó.
 
 ## Qué se comprueba

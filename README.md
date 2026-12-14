@@ -94,9 +94,13 @@ recorridos E2E agregan 1.200 ms de demora de disponibilidad. La comprobación de
 recursos del APK en Chrome con emulación Android verificó cinco profesionales
 con horarios habilitados antes de pulsar Reservar. [Evidencias de revisión 8](evidencias/semana-8/horarios-build8).
 
-Para el video, `npm.cmd run test:karma:video` abre Chrome con Jasmine/Karma.
-El docente pidió mostrar al menos una prueba unitaria en ejecución; consulta
-[la demostración preparada](entregas/semana-8/PRUEBA_UNITARIA_VIDEO.md).
+Para el video se preparó una suite adicional con **3 unitarias y 3 E2E en Cypress**.
+`npm.cmd run pruebas:video:instalar` instala/verifica el navegador y
+`npm.cmd run pruebas:video` abre los seis casos con un entorno de datos aislado.
+El [manual paso a paso de VS Code y Cypress](entregas/semana-8/MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md)
+incluye la ejecución y el guion de cada caso. Sus archivos están en `pruebas-video`;
+`npm.cmd run pruebas:video:verificar` genera un resumen de los seis sin ventana.
+La alternativa Jasmine/Karma se conserva con `npm.cmd run test:karma:video`.
 
 ## Compilación y firma
 

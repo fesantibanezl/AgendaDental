@@ -32,9 +32,11 @@ Sigue las 14 diapositivas de la plantilla DUOC. Versión técnica **1.1.0, códi
 >
 > Utilicé Jasmine, Karma y TestBed para montar la pantalla con su calendario real y simular la respuesta del servicio. Primero compruebo el estado de carga; después entrego horarios y verifico que el selector se habilite. También pruebo una vista suspendida como la que puede existir durante una transición de Ionic. Ese caso fallaba antes de la corrección y pasa con la revisión 8.
 >
-> Voy a ejecutar la prueba. Los seis casos de Jasmine y Karma aprobaron. Además, el proyecto conserva 178 pruebas aprobadas con Vitest. Estas comprobaciones automatizadas se complementan con la prueba del APK en el teléfono.
+> Los seis casos de Jasmine y Karma aprobaron. Además, el proyecto conserva 178 pruebas aprobadas con Vitest. Para la demostración de hoy ejecutaré tres pruebas unitarias adicionales con Cypress: usuario, contraseña y RUT. Estas comprobaciones se complementan con la prueba del APK en el teléfono.
 
-**Demostración obligatoria en el video:** abrir `src/pruebas-karma/reservar-horarios.karma-spec.ts`, explicar un `it`, ejecutar **`npm run test:karma:video`** y mostrar al menos una prueba en ejecución. Chrome queda observando cambios; terminar con Ctrl+C después de mostrar los seis casos aprobados.
+**Demostración actual del video:** seguir el [manual de VS Code y Cypress](MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md). Ejecutar `npm.cmd run pruebas:video` y mostrar sus tres archivos unitarios: usuario, contraseña y RUT. Para cada uno explicar el `it`, la entrada y las expectativas; luego elegirlo en Specs y mostrar su resultado.
+
+> «La diapositiva recoge los seis casos de regresión con Jasmine/Karma y las 178 pruebas de Vitest. Para esta demostración usaré una sola herramienta, Cypress, y ejecutaré tres pruebas unitarias adicionales de las reglas de validación».
 
 **Explicar:** escenario inicial → selección con el calendario → respuesta controlada → expectativa del selector habilitado. Un mock evita depender de la conexión real durante esta prueba.
 
@@ -46,7 +48,11 @@ Sigue las 14 diapositivas de la plantilla DUOC. Versión técnica **1.1.0, códi
 >
 > Utilizo Protractor y Jasmine con un backend real de prueba y PostgreSQL aislado. Agregué una demora de 1.200 milisegundos en la disponibilidad para comprobar que una respuesta tardía habilite las horas antes de reservar. Los ocho recorridos aprobaron. El profesor recomendó Playwright o Cypress como alternativas actuales; migrar la suite queda como mejora de mantenimiento.
 
-**Mostrar:** `e2e/src`, un recorrido y `evidencias/semana-8/horarios-build8/e2e-resultados.json`. Comandos: `npm run e2e:instalar` si faltan sus dependencias y `npm run e2e`. Evitar ejecutar compilación Android y E2E simultáneamente en este equipo.
+**Demostración actual:** en la misma ventana de Cypress ejecutar los tres archivos de `pruebas-video/e2e`: ingreso, reserva con persistencia y cancelación. El manual incluye el guion y el resultado esperado de cada paso.
+
+> «Los ocho recorridos de la evidencia anterior se ejecutaron con Protractor. Ahora demostraré tres casos adicionales con Cypress: ingreso, reserva y cancelación, contra un servidor real de pruebas y PostgreSQL temporal. La disponibilidad tiene la misma demora de 1.200 milisegundos».
+
+**Respaldo:** `e2e/src` conserva los ocho recorridos anteriores; `pruebas-video/e2e` contiene los tres de la demostración actual. `npm.cmd run pruebas:video:verificar` ejecuta los seis casos nuevos y escribe su resumen en `tmp/cypress-video/resultados.json`. Evitar compilar Android mientras se ejecutan estas pruebas.
 
 **Alcance:** son pruebas de navegador; cámara, GPS y comportamiento del WebView requieren validación física.
 

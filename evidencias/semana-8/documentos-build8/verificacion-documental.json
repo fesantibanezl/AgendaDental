@@ -123,18 +123,18 @@
     },
     {
       "archivo": "Guion_presentacion_AgendaDental_S8.md",
-      "bytes": 12199,
-      "sha256": "FF82455C54FB4CB04CA6C336BD75D97E42046D2213ECC8868A7C85FC362067B7"
+      "bytes": 13131,
+      "sha256": "0D42C0B98F11B976A6B5741F8641807949DC96C505E68C1D11273C74B0D8DC0C"
     },
     {
       "archivo": "ENLACES_ENTREGA.txt",
-      "bytes": 2131,
-      "sha256": "CB864524852FFFF7F8BCF4EA8C8DF884A4E57BE2664BB361A7E104AC74FCD313"
+      "bytes": 2532,
+      "sha256": "A7F5D8C4FB828A65296D73D9559291EA37BF3EB1A500E736C38BAA7A14F7C2CF"
     },
     {
       "archivo": "README.md",
-      "bytes": 5846,
-      "sha256": "CAC6254DA0C801653A9EC72412E4650CB92AF52942DF1B5D5D5EEE3F73B251CA"
+      "bytes": 6321,
+      "sha256": "42CF7B9A5430581E77460A29E2308036B93604642F9B99B66E34AE8F84EF4819"
     },
     {
       "archivo": "ACTUALIZACION_1.1.0.md",
@@ -143,8 +143,8 @@
     },
     {
       "archivo": "PRUEBA_UNITARIA_VIDEO.md",
-      "bytes": 2325,
-      "sha256": "06298EB422A4429B29025D2BE09B1756ABD60FFE55E11B72A4B5949CFFB77A9F"
+      "bytes": 2621,
+      "sha256": "6FC8FE9686D240D514E4BEC6B24B2E5456382686D655033DE73EEA89C1746541"
     },
     {
       "archivo": "Recursos_Play_Store_AgendaDental_S8/01-inicio.png",
@@ -175,13 +175,18 @@
       "archivo": "Recursos_Play_Store_AgendaDental_S8/icono-512.png",
       "bytes": 6277,
       "sha256": "53ED0CAA63BF38DEC875C9830B209D3AAC7B56880FD8D129DBB1BCE8B5ACCA54"
+    },
+    {
+      "archivo": "MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md",
+      "bytes": 14543,
+      "sha256": "6DF2BE37E1E86B75EE09A9431D2DFCD4610753242A90B9D5965ADE7F0FA471E0"
     }
   ],
   "cierreHistorialUTC": "2026-12-14T01:22:49.229374+00:00",
   "documentacionAdicional": [
     {
       "archivo": "README.md",
-      "sha256": "C82B14F1D7058F7C1C23D4A6AA68D94218A510A6B247FE6BBA94ED7793B0D14D"
+      "sha256": "3B8923AF2839BD32A48430F8BF82C180414D714AA17372F0820CE93E41439BD0"
     },
     {
       "archivo": "config/PRUEBA_EN_ANDROID.txt",
@@ -199,5 +204,7 @@
       "archivo": "backend/README.md",
       "sha256": "06BC540C9F5BFA2256D18082C8601E3662F53242E7A8FEFB9C5F81024C0DEE24"
     }
-  ]
+  ],
+  "manualCypressUTC": "2026-12-14T18:40:52.053681+00:00",
+  "manualCypress": "3 unitarias y 3 E2E aprobadas; demostración interactiva pendiente de grabación."
 }
