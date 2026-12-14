@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <widget xmlns="http://www.w3.org/ns/widgets"
         xmlns:cdv="http://cordova.apache.org/ns/1.0"
-        id="cl.duoc.agendadental" version="1.1.0" android-versionCode="7">
+        id="cl.duoc.agendadental" version="1.1.0" android-versionCode="8">
   <name>AgendaDental</name>
   <description>Aplicación académica de reservas y gestión del perfil de pacientes de una clínica dental.</description>
   <author email="fe.santibanezl@duocuc.cl">Felipe Santibáñez</author>

@@ -1,4 +1,4 @@
-﻿param([string]$Salida)
+param([string]$Salida)
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
 if (-not $Salida) { $Salida = Join-Path (Split-Path -Parent $raiz) 'SEMANA 8/ARCHIVOS COMPLEMENTARIOS' }
@@ -26,7 +26,7 @@ try {
     New-Item -ItemType Directory -Path $entregables -Force | Out-Null
     $copiaSinFirmar = Join-Path $entregables 'AgendaDental-S8-v1.1.0-unsigned.apk'
     Copy-Item -LiteralPath $apk -Destination $copiaSinFirmar -Force
-    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); tipo='release'; configuracionWeb='production'; proyectoNativo=$preparacion.directorio; recursosVerificados=$true; apkSinFirmar=$copiaSinFirmar; version='1.1.0'; versionCode=7; bytes=(Get-Item -LiteralPath $apk).Length; sha256=(Get-Sha256S7 $apk); resultado='BUILD SUCCESSFUL' }
+    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); tipo='release'; configuracionWeb='production'; proyectoNativo=$preparacion.directorio; recursosVerificados=$true; apkSinFirmar=$copiaSinFirmar; version='1.1.0'; versionCode=8; bytes=(Get-Item -LiteralPath $apk).Length; sha256=(Get-Sha256S7 $apk); resultado='BUILD SUCCESSFUL' }
     $estado | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $carpeta 'resultado.json') -Encoding utf8
     Write-Output "APK release generado: $apk"
 } finally { Remove-Item Env:AGENDADENTAL_ANDROID_DIR -ErrorAction SilentlyContinue; Pop-Location }

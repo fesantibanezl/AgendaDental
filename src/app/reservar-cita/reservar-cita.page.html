@@ -38,7 +38,7 @@
           <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <mat-label>Fecha de la cita</mat-label>
             <input matInput readonly name="fecha" [matDatepicker]="calendario" [min]="hoy"
-              [disabled]="!profesional" [ngModel]="fecha" (ngModelChange)="elegirFecha($event)">
+              [disabled]="!profesional" [ngModel]="fecha" (dateChange)="elegirFecha($event.value)">
             <mat-datepicker-toggle matIconSuffix [for]="calendario"></mat-datepicker-toggle>
             <mat-datepicker #calendario [startAt]="hoy" touchUi></mat-datepicker>
           </mat-form-field>
@@ -69,5 +69,6 @@
         </form>
       </ion-card-content>
     </ion-card>
+    <p class="agenda-version" aria-label="Versión de la aplicación">{{ revision }}</p>
   </main>
 </ion-content>

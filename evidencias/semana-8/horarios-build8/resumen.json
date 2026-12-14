@@ -1,0 +1,36 @@
+{
+  "fechaUTC": "2026-12-14T00:13:29.4557350Z",
+  "version": "1.1.0",
+  "versionCode": 8,
+  "rama": "semana-8",
+  "pruebas": {
+    "vitestAprobadas": 178,
+    "jasmineKarmaAprobadas": 6,
+    "e2eAprobadas": 8,
+    "e2eFallidas": 0,
+    "demoraDisponibilidadMs": 1200,
+    "lint": "APROBADO",
+    "apkProduccionCincoProfesionales": "APROBADO_CON_EMULACION_CHROME",
+    "revisionVisible": "1.1.0 · revisión 8"
+  },
+  "android": {
+    "apkFirmado": "VERIFICADO",
+    "apkSinFirmarConservado": true,
+    "aabFirmado": "VERIFICADO",
+    "bundletool": "VALIDADO",
+    "recursosWebAPK_AAB": 1511,
+    "recursosWebDiferentes": 0,
+    "mismaIdentidadDeFirma": true
+  },
+  "apkSha256": "490A4F3B01B46428E6D1B3A175645A3598B2A87FCA3267E709F7BB9413B698ED",
+  "apkSinFirmarSha256": "D62A38BA4CE8F1F133E700F05363559C3AF9C07225557A7DE3859319C2CBA59A",
+  "aabSha256": "027B8DB57A7F42FDEEB4AD3889ABD933607B9193EF71EA7DED37AA2FDBFC1406",
+  "telefono": {
+    "modelo": "Xiaomi Redmi 13C",
+    "android": "15 AP3A_240905.015 A2",
+    "validacionRevision8": "PENDIENTE_CONFIRMACION_USUARIO"
+  },
+  "ultimaRevisionPublicadaGitHub": 7,
+  "publicacionRevision8": "PENDIENTE",
+  "backendModificado": false
+}

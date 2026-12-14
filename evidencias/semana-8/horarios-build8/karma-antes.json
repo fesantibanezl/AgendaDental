@@ -1,0 +1,63 @@
+{
+  "inicio": "2026-12-13T23:35:37.886Z",
+  "fin": "2026-12-13T23:35:46.926Z",
+  "jasmine": "5.13.0",
+  "karma": "6.4.4",
+  "pruebas": 6,
+  "aprobadas": 5,
+  "fallidas": 1,
+  "aprobado": false,
+  "casos": [
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dra. Camila Andrea Fuentes Rojas después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 955,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dr. Diego Andrés Morales Soto después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 212,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dra. Valentina Isabel Rojas Pérez después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 187,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dr. Nicolás Alejandro Herrera Díaz después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 154,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dra. Sofía Belén Muñoz Castro después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 167,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / actualiza las horas aunque Ionic haya suspendido la detección de la vista durante la consulta",
+      "aprobado": false,
+      "omitido": false,
+      "duracionMs": 173,
+      "errores": [
+        "La respuesta debe actualizar el selector sin un clic que reactive la vista: Expected true to be false.\n    at <Jasmine>\n    at http://localhost:9876/base/src/pruebas-karma/reservar-horarios.karma-spec.ts:93:119\n    at Generator.next (<anonymous>)\n    at fulfilled (http://localhost:9876/base/chunk-DT2UWSNJ.js:129:24)",
+        "Expected 'Agenda DentalInicioMis citasReservar citaLa clínica atiende de 09:00 a 18:00. Cada cita dura 30 minutos.Datos de la citaEvaluación dentalLimpieza dentalOrtodonciaRestauración dentalOdontopediatríaDr. Nicolás Alejandro Herrera DíazFecha de la citaConsultando horarios disponibles…Reservar' not to contain 'Consultando horarios disponibles'.\n    at <Jasmine>\n    at http://localhost:9876/base/src/pruebas-karma/reservar-horarios.karma-spec.ts:94:53\n    at Generator.next (<anonymous>)\n    at fulfilled (http://localhost:9876/base/chunk-DT2UWSNJ.js:129:24)"
+      ],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    }
+  ]
+}

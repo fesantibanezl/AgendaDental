@@ -1,0 +1,60 @@
+{
+  "inicio": "2026-12-13T23:52:19.235Z",
+  "fin": "2026-12-13T23:52:27.844Z",
+  "jasmine": "5.13.0",
+  "karma": "6.4.4",
+  "pruebas": 6,
+  "aprobadas": 6,
+  "fallidas": 0,
+  "aprobado": true,
+  "casos": [
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dra. Camila Andrea Fuentes Rojas después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 677,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dr. Diego Andrés Morales Soto después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 171,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dra. Valentina Isabel Rojas Pérez después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 157,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dr. Nicolás Alejandro Herrera Díaz después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 150,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dra. Sofía Belén Muñoz Castro después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 162,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / actualiza las horas aunque Ionic haya suspendido la detección de la vista durante la consulta",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 145,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    }
+  ]
+}

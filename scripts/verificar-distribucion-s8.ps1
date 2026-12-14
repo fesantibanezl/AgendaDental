@@ -28,6 +28,9 @@ $sdk = Get-Content -LiteralPath (Join-Path $raiz 'android/variables.gradle') -Ra
 [xml]$recursos = Get-Content -LiteralPath (Join-Path $raiz 'android/app/src/main/res/values/strings.xml') -Raw
 $plataformas = Get-Content -LiteralPath (Join-Path $raiz 'src/app/configuracion/plataformas.ts') -Raw
 $modulo = Get-Content -LiteralPath (Join-Path $raiz 'src/app/app.module.ts') -Raw
+$paginaReserva = Get-Content -LiteralPath (Join-Path $raiz 'src/app/reservar-cita/reservar-cita.page.ts') -Raw -Encoding utf8
+$revisionVisible = "$version $([char]0x00B7) revisi$([char]0x00F3)n $codigo"
+if (-not $paginaReserva.Contains("revision = '$revisionVisible'")) { throw 'La revision visible no coincide con config.xml.' }
 if ($id -notmatch '^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*){2,}$') { throw 'ID de distribución inválido.' }
 if ($version -notmatch '^\d+\.\d+\.\d+$' -or $codigo -le 0) { throw 'Versión inválida.' }
 if ($autor.email -notmatch '^[^\s@]+@[^\s@]+\.[^\s@]+$' -or -not $autor.InnerText) { throw 'Falta autor o correo válido.' }
@@ -56,6 +59,7 @@ $resultado = [ordered]@{
     autor = $autor.InnerText; correo = $autor.email
     minSdkVersion = $preferencias['android-minSdkVersion']; targetSdkVersion = $preferencias['android-targetSdkVersion']; compileSdkVersion = $preferencias['android-compileSdkVersion']
     configXmlConsumidoPorGradle = $true; configuracionIonic = @('ios','android','mobileweb')
+    revisionVisible = $revisionVisible; revisionVisibleVerificada = $true
     moduloPrincipalConfigurado = $true; compilacionIOS = $false
     alcance = 'Distribución académica Android. iOS y mobileweb: configuración, sin binario iOS. Backend autenticado con HTTPS; despliegue y URL requeridos para release.'
 }

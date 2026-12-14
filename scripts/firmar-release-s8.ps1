@@ -1,4 +1,4 @@
-﻿param([string]$Salida, [string]$Entregables)
+param([string]$Salida, [string]$Entregables)
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
 $baseTrabajo = Join-Path (Split-Path -Parent $raiz) 'SEMANA 8'
@@ -61,7 +61,7 @@ try {
     try {
         if ($anterior.Thumbprint -ne $actual.Thumbprint) { throw 'El certificado difiere de la identidad release anterior.' }
     } finally { $anterior.Dispose(); $actual.Dispose() }
-    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); apk=$firmado; bytes=(Get-Item -LiteralPath $firmado).Length; sha256=(Get-Sha256S7 $firmado); version='1.1.0'; versionCode=7; mismaIdentidadQueSemana7=$true; claveExistenteReutilizada=$true; alias=$alias; algoritmo='RSA 3072 / SHA256withRSA'; validezDias=10000; esquemasVerificados=$esquemas; alineacion='16 KiB para bibliotecas nativas, 4 bytes para otros datos'; firma='VERIFICADA'; clavePrivada=$almacen; credenciales='Protegidas por DPAPI; solo la cuenta Windows que las creó puede descifrarlas'; certificadoPublico='certificado-publico.pem' }
+    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); apk=$firmado; bytes=(Get-Item -LiteralPath $firmado).Length; sha256=(Get-Sha256S7 $firmado); version='1.1.0'; versionCode=8; mismaIdentidadQueSemana7=$true; claveExistenteReutilizada=$true; alias=$alias; algoritmo='RSA 3072 / SHA256withRSA'; validezDias=10000; esquemasVerificados=$esquemas; alineacion='16 KiB para bibliotecas nativas, 4 bytes para otros datos'; firma='VERIFICADA'; clavePrivada=$almacen; credenciales='Protegidas por DPAPI; solo la cuenta Windows que las creó puede descifrarlas'; certificadoPublico='certificado-publico.pem' }
     $estado | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $carpeta 'resultado.json') -Encoding utf8
     Write-Output "APK firmado y verificado: $firmado"
 } finally {

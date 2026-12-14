@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NavController } from '@ionic/angular/lazy';
 import { CatalogoService } from '../agenda/catalogo.service';
@@ -12,6 +12,8 @@ import { claveFecha } from '../agenda/horarios';
   standalone: false,
 })
 export class ReservarCitaPage {
+  private readonly vista = inject(ChangeDetectorRef);
+  private readonly destruccion = inject(DestroyRef);
   private readonly citas = inject(CitasService);
   private readonly nav = inject(NavController);
   private readonly ruta = inject(ActivatedRoute);
@@ -19,6 +21,7 @@ export class ReservarCitaPage {
   get prestaciones() { return this.catalogo.prestaciones(); }
   readonly error = signal('');
   readonly guardando = signal(false);
+  readonly revision = '1.1.0 · revisión 8';
 
   prestacion = '';
   profesional = '';
@@ -137,7 +140,13 @@ export class ReservarCitaPage {
         this.error.set('No pudimos consultar los horarios. Comprueba tu conexión y vuelve a elegir la fecha.');
       }
     } finally {
-      if (consulta === this.consulta) this.cargandoHorarios.set(false);
+      if (consulta === this.consulta && !this.destruccion.destroyed) {
+        this.cargandoHorarios.set(false);
+        // Ionic puede suspender esta vista durante una transición. Las señales
+        // conservan el estado, pero una vista suspendida requiere una comprobación
+        // local para mostrar la respuesta sin depender del próximo clic.
+        this.vista.detectChanges();
+      }
     }
   }
 }

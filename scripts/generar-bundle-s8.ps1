@@ -1,4 +1,4 @@
-﻿param([string]$Salida, [string]$Entregables, [switch]$OmitirCompilacion)
+param([string]$Salida, [string]$Entregables, [switch]$OmitirCompilacion)
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
 $baseTrabajo = Join-Path (Split-Path -Parent $raiz) 'SEMANA 8'
@@ -48,7 +48,7 @@ try {
     $expectedCert = [IO.File]::ReadAllText((Join-Path $Salida 'firma/certificado-publico.pem'))
     $limpiar = { param($texto) ([regex]::Replace($texto,'-----[^-]+-----|\s','')) }
     if ((& $limpiar $pem) -ne (& $limpiar $expectedCert)) { throw 'El certificado del AAB no coincide con el APK.' }
-    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); appBundle=$firmado; version='1.1.0'; versionCode=7; appId='cl.duoc.agendadental'; bytes=(Get-Item -LiteralPath $firmado).Length; sha256=(Get-Sha256S7 $firmado); compilacion='BUILD SUCCESSFUL'; firma='JAR VERIFICADA con jarsigner -strict'; algoritmo='SHA256withRSA / SHA-256'; alias='agendadental-release'; mismoCertificadoQueApk=$true; recursos='Produccion del paso 5; validacion adicional mediante bundletool' }
+    $estado = [ordered]@{ fechaUTC=[DateTime]::UtcNow.ToString('o'); appBundle=$firmado; version='1.1.0'; versionCode=8; appId='cl.duoc.agendadental'; bytes=(Get-Item -LiteralPath $firmado).Length; sha256=(Get-Sha256S7 $firmado); compilacion='BUILD SUCCESSFUL'; firma='JAR VERIFICADA con jarsigner -strict'; algoritmo='SHA256withRSA / SHA-256'; alias='agendadental-release'; mismoCertificadoQueApk=$true; recursos='Produccion del paso 5; validacion adicional mediante bundletool' }
     $estado | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $carpeta 'resultado.json') -Encoding utf8
     Write-Output "App Bundle firmado: $firmado"
 } finally {

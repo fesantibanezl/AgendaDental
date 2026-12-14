@@ -18,7 +18,7 @@ describe('ReservarCitaPage', () => {
     await fixture.whenStable();
     fixture.debugElement.query(By.css('ion-select[name="prestacion"]')).triggerEventHandler('ngModelChange', profesional.prestaciones[0]);
     fixture.debugElement.query(By.css('ion-select[name="profesional"]')).triggerEventHandler('ngModelChange', profesional.id);
-    fixture.debugElement.query(By.css('input[name="fecha"]')).triggerEventHandler('ngModelChange', new Date(2030, 0, 3));
+    fixture.debugElement.query(By.css('input[name="fecha"]')).triggerEventHandler('dateChange', { value: new Date(2030, 0, 3) });
     await fixture.whenStable();
     const select = fixture.nativeElement.querySelector('ion-select[name="hora"]') as HTMLElement & { disabled: boolean };
     return { fixture, responder, rechazar, select };

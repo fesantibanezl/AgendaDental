@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ChangeDetectorRef } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CatalogoService } from '../app/agenda/catalogo.service';
 import { CitasService } from '../app/agenda/citas.service';
@@ -72,4 +73,28 @@ describe('Reserva de cita — regresión del selector de horas', () => {
       expect(reservar).not.toHaveBeenCalled();
     });
   }
+
+  it('actualiza las horas aunque Ionic haya suspendido la detección de la vista durante la consulta', async () => {
+    const reservar = spyOn(fixture.componentInstance, 'reservar').and.callThrough();
+    await seleccionar('prestacion', 'restauracion');
+    await seleccionar('profesional', 'nicolas');
+    await elegirDiaEnCalendario();
+    const hora = fixture.nativeElement.querySelector('ion-select[name="hora"]') as Selector;
+    expect(hora.disabled).toBeTrue();
+
+    // Ionic suspende vistas durante las transiciones. La respuesta puede llegar
+    // antes de que la vista vuelva a participar en la detección automática.
+    const vista = fixture.debugElement.injector.get(ChangeDetectorRef);
+    vista.detach();
+    try {
+      responder({ horarios: ['09:00', '09:30'], repetida: false });
+      await Promise.resolve();
+      await fixture.whenStable();
+      expect(hora.disabled).withContext('La respuesta debe actualizar el selector sin un clic que reactive la vista').toBeFalse();
+      expect(fixture.nativeElement.textContent).not.toContain('Consultando horarios disponibles');
+      expect(reservar).not.toHaveBeenCalled();
+    } finally {
+      vista.reattach();
+    }
+  });
 });

@@ -1,0 +1,13 @@
+﻿{
+    "fechaUTC":  "2026-12-13T23:59:42.2084540Z",
+    "tipo":  "release",
+    "configuracionWeb":  "production",
+    "proyectoNativo":  "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\android-s8-build-1797205252423",
+    "recursosVerificados":  true,
+    "apkSinFirmar":  "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\entregas\\semana-8\\AgendaDental-S8-v1.1.0-unsigned.apk",
+    "version":  "1.1.0",
+    "versionCode":  8,
+    "bytes":  13512184,
+    "sha256":  "D62A38BA4CE8F1F133E700F05363559C3AF9C07225557A7DE3859319C2CBA59A",
+    "resultado":  "BUILD SUCCESSFUL"
+}

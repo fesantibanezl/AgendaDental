@@ -8,7 +8,7 @@ Archivo: `src/pruebas-karma/reservar-horarios.karma-spec.ts`.
 
 La prueba abre el calendario de Angular Material y selecciona un día después de elegir prestación y profesional con los controles de Ionic. El servicio de disponibilidad está simulado para controlar cuándo entrega su respuesta. Mientras espera, el selector de horas está deshabilitado y aparece «Consultando horarios disponibles…». Al recibir tres horas, el selector debe habilitarse y mostrar sus opciones **sin pulsar Reservar ni forzar la detección de cambios desde la prueba**.
 
-Se ejecuta el mismo caso con los cinco profesionales. El servicio simulado evita depender de Internet o modificar reservas de usuarios.
+Se ejecuta el mismo caso con los cinco profesionales. Un sexto caso suspende la vista del componente, como puede ocurrir durante las transiciones de Ionic, y comprueba que la respuesta se muestre igualmente. El servicio simulado evita depender de Internet o modificar reservas de usuarios.
 
 ## Ejecutar una vez
 
@@ -18,7 +18,7 @@ Desde la carpeta del proyecto, en la rama `semana-8`:
 npm run test:karma
 ```
 
-El resultado esperado es cinco pruebas aprobadas y ninguna fallida. Esta orden inicia Chrome en modo sin ventana y muestra los resultados en la terminal.
+El resultado esperado es seis pruebas aprobadas y ninguna fallida. Esta orden inicia Chrome en modo sin ventana y muestra los resultados en la terminal.
 
 ## Mostrar la ejecución en el video
 

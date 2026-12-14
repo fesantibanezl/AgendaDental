@@ -1,4 +1,8 @@
-AGENDA DENTAL — SEMANA 8 — VERSIÓN ACTUAL 1.1.0 (ANDROID 7)
+AGENDA DENTAL — SEMANA 8 — VERSION LOCAL 1.1.0 (ANDROID 8)
+
+La revision 8 esta verificada localmente y pendiente de comprobacion en el telefono.
+Los enlaces GitHub descargan la ultima revision publicada, actualmente Android 7.
+Resumen del proyecto: docs/RESUMEN_PROYECTO.md.
 
 REPOSITORIO GITHUB:
 https://github.com/fesantibanezl/AgendaDental
