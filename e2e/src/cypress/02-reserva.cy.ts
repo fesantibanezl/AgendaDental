@@ -1,4 +1,4 @@
-import { API, abrirSesion, elegirFecha, pagina, prepararPaciente, seleccionar } from '../apoyo';
+import { API, abrirSesion, elegirFecha, pagina, prepararPaciente, seleccionar } from '../../../pruebas-video/apoyo';
 
 describe('E2 — Reserva y persistencia de la cita', () => {
   beforeEach(prepararPaciente);

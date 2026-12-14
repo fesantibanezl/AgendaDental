@@ -10,14 +10,14 @@ Tú iniciarás cada caso de forma manual. Cypress ejecutará las comprobaciones 
 
 ## 1. Qué vas a demostrar
 
-| Orden | Tipo | Archivo dentro de `pruebas-video` | Comprobación |
+| Orden | Tipo | Archivo desde la raíz del proyecto | Comprobación |
 | --- | --- | --- | --- |
-| U1 | Unitaria | `unitarias/01-usuario.cy.ts` | Acepta un usuario válido y rechaza espacios internos. |
-| U2 | Unitaria | `unitarias/02-clave.cy.ts` | Acepta una contraseña completa y rechaza una formada solo por números. |
-| U3 | Unitaria | `unitarias/03-rut.cy.ts` | Acepta un RUT válido y rechaza un dígito verificador incorrecto. |
-| E1 | E2E | `e2e/01-ingreso.cy.ts` | Rechaza una contraseña incorrecta, permite corregirla e ingresar y cerrar sesión. |
-| E2 | E2E | `e2e/02-reserva.cy.ts` | Habilita horas sin pulsar Reservar, confirma una cita y la conserva al recargar. |
-| E3 | E2E | `e2e/03-cancelacion.cy.ts` | Pide confirmación, cancela una cita y conserva su estado al recargar. |
+| U1 | Unitaria | `pruebas-video/unitarias/01-usuario.cy.ts` | Acepta un usuario válido y rechaza espacios internos. |
+| U2 | Unitaria | `pruebas-video/unitarias/02-clave.cy.ts` | Acepta una contraseña completa y rechaza una formada solo por números. |
+| U3 | Unitaria | `pruebas-video/unitarias/03-rut.cy.ts` | Acepta un RUT válido y rechaza un dígito verificador incorrecto. |
+| E1 | E2E | `e2e/src/cypress/01-ingreso.cy.ts` | Rechaza una contraseña incorrecta, permite corregirla e ingresar y cerrar sesión. |
+| E2 | E2E | `e2e/src/cypress/02-reserva.cy.ts` | Habilita horas sin pulsar Reservar, confirma una cita y la conserva al recargar. |
+| E3 | E2E | `e2e/src/cypress/03-cancelacion.cy.ts` | Pide confirmación, cancela una cita y conserva su estado al recargar. |
 
 Cada archivo contiene un solo `it`: son **3 casos unitarios y 3 casos E2E**. Un caso puede incluir varias aserciones para comprobar sus pasos.
 
@@ -64,7 +64,7 @@ Las unitarias importan las funciones reales del proyecto y verifican su resultad
 
    Espera hasta que termine la instalación y verificación. Su caché está en `tmp/cypress-cache`, dentro del proyecto. La primera descarga necesita Internet. No grabes esta instalación como si fuera una prueba aprobada.
 
-8. En el Explorador de VS Code despliega `pruebas-video`, `unitarias` y `e2e`. Para abrir rápidamente un archivo también puedes pulsar **Ctrl+P** y escribir su ruta.
+8. En el Explorador de VS Code despliega `pruebas-video/unitarias` y `e2e/src/cypress`. Para abrir rápidamente un archivo también puedes pulsar **Ctrl+P** y escribir su ruta.
 9. Ensaya las seis pruebas antes de grabar. Ejecuta estas comprobaciones sin compilar APK al mismo tiempo.
 
 ## 3. Abrir el entorno del video
@@ -104,7 +104,7 @@ Para cada caso repite este orden: **mostrar código → explicar entrada y resul
 
    > «Esta prueba comprueba la regla del nombre de usuario. Primero uso felipe1 como control válido: espero que no exista un error. Luego uso fe espacio lipe: espero el mensaje que rechaza los espacios internos».
 
-5. Cambia a Cypress y pulsa **`unitarias/01-usuario.cy.ts`** en Specs.
+5. Cambia a Cypress y pulsa **`pruebas-video/unitarias/01-usuario.cy.ts`** en Specs.
 6. Espera el resultado verde y muestra el nombre de la prueba. Al tener un solo `it`, el archivo debe mostrar **1 prueba aprobada y 0 fallidas**.
 7. Cierra la explicación:
 
@@ -120,7 +120,7 @@ La pantalla de la aplicación puede quedar vacía en las unitarias: aquí se eje
 
    > «Compruebo la validación de contraseña. Video2026 con signo de exclamación cumple las reglas. En cambio, 12345678 solo contiene números y debe ser rechazada. Son datos ficticios del test».
 
-4. En Cypress vuelve a **Specs** y pulsa **`unitarias/02-clave.cy.ts`**.
+4. En Cypress vuelve a **Specs** y pulsa **`pruebas-video/unitarias/02-clave.cy.ts`**.
 5. Muestra **1 aprobada y 0 fallidas**.
 6. Explica:
 
@@ -135,20 +135,20 @@ La pantalla de la aplicación puede quedar vacía en las unitarias: aquí se eje
 
    > «Compruebo el cálculo del dígito verificador. Para el cuerpo 12.345.678, el dígito correcto es 5. Si lo cambio a 9, la función debe informar que no coincide».
 
-5. En Cypress vuelve a **Specs** y ejecuta **`unitarias/03-rut.cy.ts`**.
+5. En Cypress vuelve a **Specs** y ejecuta **`pruebas-video/unitarias/03-rut.cy.ts`**.
 6. Muestra **1 aprobada y 0 fallidas** y concluye:
 
    > «Con esto demostré tres pruebas unitarias: usuario, contraseña y RUT. Cada una comprueba una función concreta».
 
 ## 8. E2E E1: error de ingreso, corrección y cierre de sesión
 
-1. En VS Code abre `pruebas-video/e2e/01-ingreso.cy.ts`.
+1. En VS Code abre `e2e/src/cypress/01-ingreso.cy.ts`.
 2. Señala el `beforeEach`, `cy.visit`, las acciones de ingreso y las comprobaciones de ruta y mensajes.
 3. Explica:
 
    > «Ahora pruebo un recorrido completo. El entorno prepara una cuenta ficticia. Intento ingresar con una contraseña incorrecta, verifico el mensaje, corrijo la contraseña, entro a Inicio y finalmente cierro sesión».
 
-4. En Cypress abre **`e2e/01-ingreso.cy.ts`**.
+4. En Cypress abre **`e2e/src/cypress/01-ingreso.cy.ts`**.
 5. Deja que Cypress escriba y pulse los botones. Durante la ejecución debe verse:
 
    - Formulario de ingreso.
@@ -163,7 +163,7 @@ La pantalla de la aplicación puede quedar vacía en las unitarias: aquí se eje
 
 ## 9. E2E E2: horarios, reserva y persistencia
 
-1. En VS Code abre `pruebas-video/e2e/02-reserva.cy.ts`.
+1. En VS Code abre `e2e/src/cypress/02-reserva.cy.ts`.
 2. Señala especialmente esta expectativa:
 
    ```typescript
@@ -176,7 +176,7 @@ La pantalla de la aplicación puede quedar vacía en las unitarias: aquí se eje
 
    > «Este caso cubre el problema que detectamos en el selector de horarios. Elijo prestación, profesional y una fecha futura. Las horas deben habilitarse cuando llegue la disponibilidad, sin pulsar Reservar previamente. Después confirmo una cita y recargo para comprobar que se conserva».
 
-4. En Cypress ejecuta **`e2e/02-reserva.cy.ts`**.
+4. En Cypress ejecuta **`e2e/src/cypress/02-reserva.cy.ts`**.
 5. Muestra la secuencia automática:
 
    - Inicio y pantalla de reserva con «1.1.0 · revisión 8».
@@ -193,13 +193,13 @@ La pantalla de la aplicación puede quedar vacía en las unitarias: aquí se eje
 
 ## 10. E2E E3: cancelación con confirmación
 
-1. En VS Code abre `pruebas-video/e2e/03-cancelacion.cy.ts`.
+1. En VS Code abre `e2e/src/cypress/03-cancelacion.cy.ts`.
 2. Señala `prepararCita`, la confirmación y las expectativas con el texto `Cancelada`.
 3. Explica:
 
    > «Este caso comienza con una cita ficticia preparada mediante la API de pruebas. Desde Mis citas abro su detalle, solicito cancelar, confirmo la acción y compruebo el estado Cancelada. Después recargo para verificar que el servidor conserve ese cambio».
 
-4. En Cypress ejecuta **`e2e/03-cancelacion.cy.ts`**.
+4. En Cypress ejecuta **`e2e/src/cypress/03-cancelacion.cy.ts`**.
 5. Muestra la cita confirmada, su detalle, el mensaje **¿Cancelar esta cita?**, el botón **Sí, cancelar** y el estado **Cancelada** después de la recarga.
 6. Muestra **1 aprobada y 0 fallidas**.
 7. Explica:

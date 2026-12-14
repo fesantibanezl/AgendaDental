@@ -15,7 +15,7 @@ module.exports = defineConfig({
   downloadsFolder: path.join(__dirname, 'tmp/cypress-video/descargas'),
   e2e: {
     baseUrl: 'http://127.0.0.1:8177',
-    specPattern: ['pruebas-video/unitarias/*.cy.ts', 'pruebas-video/e2e/*.cy.ts'],
+    specPattern: ['pruebas-video/unitarias/*.cy.ts', 'e2e/src/cypress/*.cy.ts'],
     supportFile: false,
     testIsolation: true,
     setupNodeEvents(on, config) {

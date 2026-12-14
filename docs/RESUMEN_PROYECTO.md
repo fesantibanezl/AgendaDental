@@ -1,6 +1,6 @@
 # Resumen del proyecto AgendaDental
 
-Estado de referencia: 13 de diciembre de 2026, rama `semana-8`, aplicación **1.1.0, revisión Android 8**. Los paquetes y la documentación corresponden a esa revisión. Su comprobación en el Xiaomi Redmi 13C con Android 15 sigue pendiente.
+Estado de referencia: 14 de diciembre de 2026, rama `semana-8`, aplicación **1.1.0, revisión Android 8**. Los paquetes y la documentación corresponden a esa revisión. Su comprobación en el Xiaomi Redmi 13C con Android 15 sigue pendiente.
 
 ## Qué es la aplicación
 
@@ -19,7 +19,7 @@ Las dependencias se declaran en `package.json`, `backend/package.json` y `e2e/pa
 | Datos locales | SQLite de Cordova, su adaptador Angular, SQL.js, Ionic Storage | SQLite nativo en Android, motor web para navegador, preferencias, foto y caché. |
 | Sesión | Capacitor Secure Storage | Credencial de sesión protegida en Android; en navegador se usa sessionStorage. |
 | Servidor | Express 5, pg, cors, helmet y express-rate-limit | Rutas HTTP, conexión PostgreSQL y controles de acceso, cabeceras y límites de solicitudes. |
-| Pruebas | Vitest, Jasmine 5, Karma 6, Protractor/Selenium/ChromeDriver y node:test | Pruebas unitarias, recorridos E2E y pruebas del backend. PGlite proporciona PostgreSQL aislado para pruebas. |
+| Pruebas | Cypress 16.5.1, Vitest, Jasmine 5, Karma 6, Protractor/Selenium/ChromeDriver y node:test | Pruebas unitarias, recorridos E2E y pruebas del backend. PGlite proporciona PostgreSQL aislado para pruebas. |
 | Compilación | Angular CLI, Capacitor CLI, JDK 21, Android SDK y Gradle Wrapper | Generación web, APK/AAB, firma y verificación. |
 
 `node_modules` contiene las librerías instaladas. Los manifiestos y lockfiles permiten reinstalarlas y son los archivos que describen las dependencias del proyecto.
@@ -93,13 +93,14 @@ La copia de prueba `SEMANA 8/PRUEBA_TELEFONO_R8/AgendaDental-S8-v1.1.0-r8-releas
 
 La ficha y el formulario describen **1.1.0, revisión 8, HTTPS y almacenamiento central en PostgreSQL**. Los textos tienen 12 caracteres de nombre, 65 de descripción breve y 852 de descripción completa. Las cuatro capturas actuales proceden del navegador y usan datos ficticios; no se presentan como capturas del teléfono. La política técnica `docs/PRIVACIDAD.md` describe el mismo backend.
 
-La aplicación no está publicada en Google Play. La presentación de 14 diapositivas y el guion están actualizados a esta revisión. El docente indicó demostrar al menos una prueba unitaria en el video; el guion incluye `npm run test:karma:video` para abrir la ejecución visible de Jasmine/Karma. La grabación, el ZIP final y el envío al AVA siguen pendientes.
+La aplicación no está publicada en Google Play. La presentación de 14 diapositivas y el guion están actualizados a esta revisión. El docente indicó demostrar al menos una prueba unitaria en el video; el guion y el manual actuales utilizan `npm.cmd run pruebas:video` para demostrar tres unitarias y tres E2E con Cypress. Jasmine/Karma se conserva como alternativa. La grabación, el ZIP final y el envío al AVA siguen pendientes.
 
 ## Pruebas y estado actual
 
 - 178 pruebas unitarias de Vitest aprobadas.
 - 6 pruebas de Jasmine/Karma aprobadas, incluida la vista suspendida del selector.
-- 8 recorridos E2E aprobados, con disponibilidad retrasada 1.200 ms.
+- Demostración actual: 3 unitarias y 3 E2E Cypress aprobadas, sin fallos; E2E en `e2e/src/cypress`.
+- Suite anterior: 8 recorridos Protractor aprobados, con disponibilidad retrasada 1.200 ms.
 - Backend: 16 pruebas de integración registradas para la implementación 1.1.0.
 - Lint aprobado. APK compilado, firmado, alineado y verificado. AAB firmado y validado; sus 1.511 recursos web coinciden con el APK.
 - Prueba adicional de los recursos del APK en Chrome con emulación Android: los cinco profesionales muestran horas sin pulsar Reservar y aparece la revisión 8. Esta comprobación no sustituye la prueba en el teléfono.

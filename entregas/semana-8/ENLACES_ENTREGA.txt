@@ -25,8 +25,11 @@ https://github.com/fesantibanezl/AgendaDental/tree/semana-8/backend
 PRUEBAS E2E COMPLETAS:
 https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src
 
-TRES UNITARIAS Y TRES E2E CYPRESS PARA EL VIDEO:
-https://github.com/fesantibanezl/AgendaDental/tree/semana-8/pruebas-video
+UNITARIAS CYPRESS DEL VIDEO:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/pruebas-video/unitarias
+
+E2E CYPRESS DEL VIDEO — CARPETA EXIGIDA POR EL ENCARGO:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src/cypress
 
 MANUAL DE EJECUCION EN VISUAL STUDIO CODE Y CYPRESS:
 https://github.com/fesantibanezl/AgendaDental/blob/semana-8/entregas/semana-8/MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md

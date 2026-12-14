@@ -1,6 +1,6 @@
 # Guion de presentación — AgendaDental, semana 8
 
-Felipe Santibáñez · Profesor Miguel Puebla · 13 de diciembre de 2026.
+Felipe Santibáñez · Profesor Miguel Puebla · 14 de diciembre de 2026.
 
 Sigue las 14 diapositivas de la plantilla DUOC. Versión técnica **1.1.0, código Android 8**. La «versión 2 del producto» es la etapa académica. Los párrafos citados son la intervención oral; las indicaciones posteriores señalan qué mostrar. Ajustar el tiempo a las instrucciones del AVA. La prueba física sigue pendiente; actualizarla solo con resultados confirmados.
 
@@ -28,33 +28,41 @@ Sigue las 14 diapositivas de la plantilla DUOC. Versión técnica **1.1.0, códi
 
 ## 4. Pruebas unitarias
 
-> Una prueba unitaria comprueba un comportamiento específico de un componente o servicio. En este caso quiero verificar que, al elegir profesional y fecha, las horas se habiliten cuando llega la respuesta, sin tener que pulsar Reservar.
+> Una prueba unitaria comprueba una función concreta. Quiero evitar que el registro acepte usuarios con espacios internos, contraseñas débiles o un RUT con dígito verificador incorrecto.
 >
-> Utilicé Jasmine, Karma y TestBed para montar la pantalla con su calendario real y simular la respuesta del servicio. Primero compruebo el estado de carga; después entrego horarios y verifico que el selector se habilite. También pruebo una vista suspendida como la que puede existir durante una transición de Ionic. Ese caso fallaba antes de la corrección y pasa con la revisión 8.
+> Para esta demostración utilicé Cypress. Preparé tres casos que importan las funciones reales errorUsuario, validPassword y errorRut. En cada caso comparo una entrada válida con otra inválida y compruebo el resultado esperado. Los tres aprobaron.
 >
-> Los seis casos de Jasmine y Karma aprobaron. Además, el proyecto conserva 178 pruebas aprobadas con Vitest. Para la demostración de hoy ejecutaré tres pruebas unitarias adicionales con Cypress: usuario, contraseña y RUT. Estas comprobaciones se complementan con la prueba del APK en el teléfono.
+> Voy a mostrar el código y ejecutar cada archivo desde Cypress. Primero explicaré los datos de entrada y después mostraré sus aserciones y el resultado.
 
-**Demostración actual del video:** seguir el [manual de VS Code y Cypress](MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md). Ejecutar `npm.cmd run pruebas:video` y mostrar sus tres archivos unitarios: usuario, contraseña y RUT. Para cada uno explicar el `it`, la entrada y las expectativas; luego elegirlo en Specs y mostrar su resultado.
+**Mostrar y ejecutar:** abrir el [manual de VS Code y Cypress](MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md), iniciar `npm.cmd run pruebas:video` y elegir uno por uno:
 
-> «La diapositiva recoge los seis casos de regresión con Jasmine/Karma y las 178 pruebas de Vitest. Para esta demostración usaré una sola herramienta, Cypress, y ejecutaré tres pruebas unitarias adicionales de las reglas de validación».
+1. `pruebas-video/unitarias/01-usuario.cy.ts`: usuario válido y espacios internos.
+2. `pruebas-video/unitarias/02-clave.cy.ts`: contraseña completa y contraseña débil.
+3. `pruebas-video/unitarias/03-rut.cy.ts`: dígito verificador correcto e incorrecto.
 
-**Explicar:** escenario inicial → selección con el calendario → respuesta controlada → expectativa del selector habilitado. Un mock evita depender de la conexión real durante esta prueba.
+Explicar un `it` y sus dos `expect`, ejecutar y mostrar verde antes de pasar al siguiente archivo. Cada archivo contiene una prueba. Las unitarias no navegan por la app ni utilizan el servidor; una pantalla de aplicación vacía es esperable.
 
-**Respaldo:** `evidencias/semana-8/horarios-build8/karma-antes.json`, `karma-corregida.json` y `unitarias-resumen.json`. No atribuir estas seis pruebas a Cypress: se ejecutan con Jasmine/Karma.
+**Respaldo:** `evidencias/semana-8/cypress-video/resultados.json`. El proyecto conserva además las 178 Vitest y las seis Jasmine/Karma de la regresión de horarios como suites anteriores; esos resultados están separados de los tres casos Cypress y no se suman al contador de la demostración.
 
 ## 5. Pruebas End-To-End
 
-> Las pruebas E2E recorren la aplicación desde el navegador y comprueban cómo funcionan juntas las pantallas y el servidor. Los ocho recorridos cubren acceso protegido, credenciales incorrectas, profesionales, reserva y persistencia, prevención de duplicados y cancelación, perfil, registro y una ruta inexistente.
+> Las E2E comprueban cómo funcionan juntas las pantallas y el servidor. Implementé tres recorridos Cypress dentro de e2e/src/cypress, que está dentro de la carpeta exigida por el encargo.
 >
-> Utilizo Protractor y Jasmine con un backend real de prueba y PostgreSQL aislado. Agregué una demora de 1.200 milisegundos en la disponibilidad para comprobar que una respuesta tardía habilite las horas antes de reservar. Los ocho recorridos aprobaron. El profesor recomendó Playwright o Cypress como alternativas actuales; migrar la suite queda como mejora de mantenimiento.
+> El primero rechaza una contraseña incorrecta, permite corregirla, ingresar y cerrar sesión. El segundo elige prestación, profesional y fecha, comprueba que las horas se habiliten sin pulsar Reservar y conserva la reserva después de recargar. El tercero parte de una cita ficticia preparada por la API, pide confirmar la cancelación y comprueba que el estado Cancelada persista.
+>
+> El entorno utiliza la API Express real y PostgreSQL temporal. La disponibilidad tiene una demora de 1.200 milisegundos para comprobar una respuesta tardía. Los tres recorridos aprobaron y usan datos ficticios; no modifican la base de Railway.
 
-**Demostración actual:** en la misma ventana de Cypress ejecutar los tres archivos de `pruebas-video/e2e`: ingreso, reserva con persistencia y cancelación. El manual incluye el guion y el resultado esperado de cada paso.
+**Mostrar y ejecutar en la misma ventana de Cypress:**
 
-> «Los ocho recorridos de la evidencia anterior se ejecutaron con Protractor. Ahora demostraré tres casos adicionales con Cypress: ingreso, reserva y cancelación, contra un servidor real de pruebas y PostgreSQL temporal. La disponibilidad tiene la misma demora de 1.200 milisegundos».
+1. `e2e/src/cypress/01-ingreso.cy.ts`.
+2. `e2e/src/cypress/02-reserva.cy.ts`.
+3. `e2e/src/cypress/03-cancelacion.cy.ts`.
 
-**Respaldo:** `e2e/src` conserva los ocho recorridos anteriores; `pruebas-video/e2e` contiene los tres de la demostración actual. `npm.cmd run pruebas:video:verificar` ejecuta los seis casos nuevos y escribe su resumen en `tmp/cypress-video/resultados.json`. Evitar compilar Android mientras se ejecutan estas pruebas.
+Seguir el manual para mostrar código, ejecución y resultado de cada uno. En la reserva señalar que la hora se habilita antes del botón; en cancelación explicar que la cita inicial se preparó por la API de pruebas.
 
-**Alcance:** son pruebas de navegador; cámara, GPS y comportamiento del WebView requieren validación física.
+**Resultado de esta demostración:** tres unitarias y tres E2E Cypress, seis aprobadas y cero fallidas. `npm.cmd run pruebas:video:verificar` ejecuta los mismos casos sin ventana y escribe `tmp/cypress-video/resultados.json`; la grabación debe mostrar la ejecución interactiva. Los ocho Protractor de `e2e/src/app.e2e-spec.ts` permanecen como suite anterior, separados de los tres recorridos actuales.
+
+**Alcance:** son pruebas web. La confirmación del Redmi y de cámara/ubicación permanece pendiente. La captura de Mis citas de la diapositiva ilustra la interfaz web de la revisión 8; el resultado de ejecución Cypress está en su informe.
 
 ## 6. Configuración y dependencias
 
@@ -62,7 +70,7 @@ Sigue las 14 diapositivas de la plantilla DUOC. Versión técnica **1.1.0, códi
 >
 > capacitor.config.ts configura el contenedor nativo. La aplicación considera Android, iOS y web móvil, pero esta entrega genera binarios Android. La dirección HTTPS pública se conserva en config/api.public.json; allí no hay contraseñas ni credenciales de PostgreSQL.
 >
-> Las dependencias se declaran en package.json y sus versiones se fijan en package-lock.json. La raíz contiene Ionic, Angular, Capacitor, almacenamiento y pruebas unitarias; backend declara Express y PostgreSQL; e2e declara las herramientas de automatización. Esto permite reinstalarlas sin entregar node_modules.
+> Las dependencias se declaran en package.json y sus versiones se fijan en package-lock.json. La raíz declara Ionic, Angular, Capacitor y Cypress como dependencia de desarrollo; backend declara Express y PostgreSQL. El manifiesto de e2e conserva las dependencias de la suite Protractor anterior. Sus lockfiles fijan las versiones. Esto permite reinstalarlas sin entregar node_modules.
 
 **Mostrar:** XML, `capacitor.config.ts`, configuración pública y los tres manifiestos/lockfiles. Explicar `dependencies` y `devDependencies` conectando cada grupo con su función.
 
@@ -75,6 +83,22 @@ Sigue las 14 diapositivas de la plantilla DUOC. Versión técnica **1.1.0, códi
 > Primero alineo el APK con zipalign y después lo firmo con apksigner. Verifico alineación y firma v2/v3. El App Bundle se firma con jarsigner y compruebo que utiliza el mismo certificado. La clave y sus contraseñas quedan fuera de GitHub y de la entrega.
 
 **Mostrar:** bloque `keytool -genkeypair` en `scripts/firmar-release-s8.ps1`, certificado público y registros de consola de alineación, firma y verificación. Explicar sus parámetros. `npm run android:firmar` ejecuta la secuencia; no regenerar la clave para grabar ni abrir archivos privados.
+
+**Paso a paso para mostrar por consola:** explicar almacén PKCS12, alias, RSA de 3072 bits, validez e identidad del bloque `keytool -genkeypair`. Después mostrar alineación, firma y verificación de los registros públicos de `evidencias/semana-8/horarios-build8`. Las instrucciones indican generar la clave cuando no se dispone de una; este proyecto ya tiene su clave release y la reutiliza para conservar las actualizaciones. Para mostrar el certificado público en terminal:
+
+```powershell
+. ./scripts/entorno-semana7.ps1
+keytool -printcert -file evidencias/semana-8/horarios-build8/certificado-publico.pem
+```
+
+Si se demuestra la verificación actual, se puede usar el script de lectura del APK con salida temporal:
+
+```powershell
+powershell -NoProfile -File scripts/verificar-apk-s8.ps1 -Salida tmp/video-verificacion-apk
+```
+
+Estos pasos muestran información pública; mantener el almacén privado y sus credenciales fuera de la pantalla.
+
 
 ## 8. APK y App Bundle
 
@@ -110,10 +134,11 @@ Sigue las 14 diapositivas de la plantilla DUOC. Versión técnica **1.1.0, códi
 
 - Repositorio: https://github.com/fesantibanezl/AgendaDental
 - Rama: https://github.com/fesantibanezl/AgendaDental/tree/semana-8
-- E2E: https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src
+- E2E Cypress: https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src/cypress
+- Unitarias Cypress: https://github.com/fesantibanezl/AgendaDental/tree/semana-8/pruebas-video/unitarias
 - Entregables: https://github.com/fesantibanezl/AgendaDental/tree/semana-8/entregas/semana-8
 
-## 12. Limitaciones y próximos pasos
+## 12. Alcance y mejoras
 
 > La revisión 8 está probada de forma automatizada, pero espero la confirmación del Xiaomi Redmi 13C con Android 15. Debo completar también cámara y ubicación. El mapa conserva su configuración de demostración.
 >
@@ -134,3 +159,9 @@ Sigue las 14 diapositivas de la plantilla DUOC. Versión técnica **1.1.0, códi
 > Gracias por revisar mi proyecto. Los enlaces al repositorio, pruebas y entregables quedan disponibles en la presentación y carpeta de entrega.
 
 **Antes de grabar:** comprobar versiones, ejecutar al menos una prueba unitaria, ocultar credenciales, verificar enlaces y actualizar solo resultados físicos confirmados. Grabación, ZIP final y envío al AVA siguen pendientes.
+
+## Cierre de la revisión de requisitos
+
+La [matriz de rúbrica e instrucciones](MATRIZ_RUBRICA_S8.md) relaciona los siete criterios y las partes I/II con diapositivas, archivos y acciones del video. Los documentos revisados no fijan una duración máxima del video; ajustar el ensayo a cualquier indicación adicional del AVA.
+
+Antes de entregar: confirmar la prueba física, grabar la presentación y las demostraciones, incorporar el video y la PPT al ZIP con el proyecto y comprobar que ninguna carpeta e2e ni node_modules, ni claves privadas, quede dentro. El código E2E completo se consulta en GitHub. El envío al AVA está pendiente.

@@ -1,4 +1,4 @@
-import { API, abrirSesion, pagina, prepararCita, prepararPaciente } from '../apoyo';
+import { API, abrirSesion, pagina, prepararCita, prepararPaciente } from '../../../pruebas-video/apoyo';
 
 describe('E3 — Cancelación de la cita', () => {
   beforeEach(() => { prepararPaciente(); prepararCita(); });

@@ -60,6 +60,7 @@ local `SEMANA 8/AgendaDental_Semana_8` reúne la copia para AVA. Su proyecto exc
 | `src/app` | Pantallas, autenticación, formularios, disponibilidad, citas, perfil, API y persistencia. |
 | `backend/src`, `backend/test` | API, validaciones, PostgreSQL y pruebas de integración. |
 | `src/pruebas-karma`, `*.spec.ts`, `e2e/src` | Pruebas Jasmine/Karma, Vitest y recorridos E2E. |
+| `pruebas-video/unitarias`, `e2e/src/cypress` | Tres unitarias y tres E2E Cypress de la demostración actual. |
 | `config.xml`, `capacitor.config.ts` | Identidad, versión, SDK y contenedor nativo. |
 | `config/api.public.json` | Dirección HTTPS pública del servidor. |
 | `scripts` | Configuración, pruebas, compilación, firma y verificación. |
@@ -88,7 +89,7 @@ npm.cmd run e2e
 npm.cmd run lint
 ```
 
-La evidencia actual registra **178 Vitest, 6 Jasmine/Karma y 8 E2E aprobadas**;
+La suite base registra **178 Vitest, 6 Jasmine/Karma y 8 Protractor aprobadas**;
 la implementación del backend tiene 16 pruebas de integración registradas. Los
 recorridos E2E agregan 1.200 ms de demora de disponibilidad. La comprobación de
 recursos del APK en Chrome con emulación Android verificó cinco profesionales

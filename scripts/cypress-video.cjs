@@ -38,8 +38,8 @@ async function main() {
   if (!['instalar', 'abrir', 'verificar'].includes(mode)) throw new Error('Usa instalar, abrir o verificar.');
   if (!fs.existsSync(cypressCli)) throw new Error('Falta la dependencia Cypress. Ejecuta npm.cmd ci --ignore-scripts.');
   if (mode === 'instalar') { await cli(['install']); await cli(['verify']); return; }
-  if (!fs.existsSync(path.join(root, 'pruebas-video/e2e/01-ingreso.cy.ts'))) {
-    throw new Error('Usa el repositorio completo de semana-8. La copia del proyecto para AVA excluye e2e; las pruebas están en https://github.com/fesantibanezl/AgendaDental/tree/semana-8/pruebas-video');
+  if (!fs.existsSync(path.join(root, 'e2e/src/cypress/01-ingreso.cy.ts'))) {
+    throw new Error('Usa el repositorio completo de semana-8. La copia del proyecto para AVA excluye e2e; las pruebas están en https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src/cypress');
   }
   await cli(['verify']);
   const cypress = require('cypress');

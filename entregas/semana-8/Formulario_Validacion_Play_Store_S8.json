@@ -101,8 +101,10 @@
   "baseCentral": "PostgreSQL en Railway",
   "validacionTelefono": "Pendiente en Xiaomi Redmi 13C, Android 15, revisión 8.",
   "pruebas": {
+    "cypressUnitariasAprobadas": 3,
+    "cypressE2EAprobadas": 3,
     "vitestAprobadas": 178,
     "jasmineKarmaAprobadas": 6,
-    "e2eAprobadas": 8
+    "protractorE2EAprobadas": 8
   }
 }

@@ -1,5 +1,5 @@
 {
-  "fechaUTC": "2026-12-14T00:56:14.733671+00:00",
+  "fechaUTC": "2026-12-14T19:04:15.012360+00:00",
   "version": "1.1.0",
   "versionCode": 8,
   "ficha": {
@@ -98,7 +98,8 @@
     "repositorio": "https://github.com/fesantibanezl/AgendaDental",
     "rama": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8",
     "e2e": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src",
-    "hipervinculosDOCX_PPTX": "VERIFICADOS"
+    "hipervinculosDOCX_PPTX": "VERIFICADOS",
+    "pptxE2ECypress": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src/cypress"
   },
   "pruebaUnitariaEnGuion": "npm run test:karma:video",
   "validacionFisicaRevision8": "PENDIENTE_CONFIRMACION_USUARIO",
@@ -108,33 +109,33 @@
   "archivos": [
     {
       "archivo": "AgendaDental_Semana_8_Felipe_Santibanez.pptx",
-      "bytes": 2287893,
-      "sha256": "1B2DF295AFF33ED314A3EBC6E1646E238C6FD53BF3CB591AABEA2BF69A67607A"
+      "bytes": 2288334,
+      "sha256": "2FC3549B92EE2A7C51786AF62DFD018135EF0E46C0EEFA61AA3D19CB33CE5AA1"
     },
     {
       "archivo": "Ficha_Play_Store_AgendaDental_S8.docx",
-      "bytes": 174657,
-      "sha256": "0AF4E79AB46663886DCC8260878E0A94583881B39AAE59AAADA303681BE204E5"
+      "bytes": 174650,
+      "sha256": "A8EFF0E21ACEF28989AF89746E2DB62EA22244186266B02C69DF3CB9D1A6FEB7"
     },
     {
       "archivo": "Formulario_Validacion_Play_Store_S8.json",
-      "bytes": 4618,
-      "sha256": "B5EF20418CE545851E2DD37F8F18E08289D6F53C81CF4E91F1BC72D02A5656A9"
+      "bytes": 4696,
+      "sha256": "43A5BF5B0339C64299C0F4251BEE74751CDE4B457E9A82BD13B98578991382B7"
     },
     {
       "archivo": "Guion_presentacion_AgendaDental_S8.md",
-      "bytes": 13131,
-      "sha256": "0D42C0B98F11B976A6B5741F8641807949DC96C505E68C1D11273C74B0D8DC0C"
+      "bytes": 14960,
+      "sha256": "8B99F11238C9D1225CDFE5E72DB170ED81F101D45B5015D63A94EA61E462C58A"
     },
     {
       "archivo": "ENLACES_ENTREGA.txt",
-      "bytes": 2532,
-      "sha256": "A7F5D8C4FB828A65296D73D9559291EA37BF3EB1A500E736C38BAA7A14F7C2CF"
+      "bytes": 2660,
+      "sha256": "783A1391905BC4CA03B950F56862080837BDCD2A67215264362FB7034721D2A4"
     },
     {
       "archivo": "README.md",
-      "bytes": 6321,
-      "sha256": "42CF7B9A5430581E77460A29E2308036B93604642F9B99B66E34AE8F84EF4819"
+      "bytes": 6669,
+      "sha256": "A3567D0F5A0D261D73A62A2E507FB39C317CFBCE70C92D529DB437AE6A9428ED"
     },
     {
       "archivo": "ACTUALIZACION_1.1.0.md",
@@ -143,8 +144,8 @@
     },
     {
       "archivo": "PRUEBA_UNITARIA_VIDEO.md",
-      "bytes": 2621,
-      "sha256": "6FC8FE9686D240D514E4BEC6B24B2E5456382686D655033DE73EEA89C1746541"
+      "bytes": 2661,
+      "sha256": "0D3FC4DB2CE90E5BECA614EDF06E93BCAF8B1494D47405DDEED63A9336CF7C9D"
     },
     {
       "archivo": "Recursos_Play_Store_AgendaDental_S8/01-inicio.png",
@@ -178,15 +179,15 @@
     },
     {
       "archivo": "MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md",
-      "bytes": 14543,
-      "sha256": "6DF2BE37E1E86B75EE09A9431D2DFCD4610753242A90B9D5965ADE7F0FA471E0"
+      "bytes": 14957,
+      "sha256": "7F4D5F6C0A737F7EC71DC788D2B2E2FB63BD290DFF6A0FFD0BD3A835FA9C7B13"
     }
   ],
   "cierreHistorialUTC": "2026-12-14T01:22:49.229374+00:00",
   "documentacionAdicional": [
     {
       "archivo": "README.md",
-      "sha256": "3B8923AF2839BD32A48430F8BF82C180414D714AA17372F0820CE93E41439BD0"
+      "sha256": "026ABD6B35FF58C905EE40017361958243A3A510954A013ED9C811AC4C4767E8"
     },
     {
       "archivo": "config/PRUEBA_EN_ANDROID.txt",
@@ -198,7 +199,7 @@
     },
     {
       "archivo": "docs/RESUMEN_PROYECTO.md",
-      "sha256": "6E751768DD572EEDBA8F5DDEE1AF9641124D5C117BA84B724C26BCAAB7007055"
+      "sha256": "183ADCC19C474CF5FF1BFC21055EC46481EDB8711988DFBCFCC62E9A10E2D5AC"
     },
     {
       "archivo": "backend/README.md",
@@ -206,5 +207,6 @@
     }
   ],
   "manualCypressUTC": "2026-12-14T18:40:52.053681+00:00",
-  "manualCypress": "3 unitarias y 3 E2E aprobadas; demostración interactiva pendiente de grabación."
+  "manualCypress": "3 unitarias y 3 E2E aprobadas; demostración interactiva pendiente de grabación.",
+  "revisionFinal": "evidencias/semana-8/revision-final/resumen.json"
 }

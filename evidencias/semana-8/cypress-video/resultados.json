@@ -1,5 +1,5 @@
 {
-  "fechaUTC": "2026-12-14T18:36:16.955Z",
+  "fechaUTC": "2026-12-14T18:54:36.758Z",
   "cypress": "16.5.1",
   "navegador": "electron",
   "modo": "CYPRESS_RUN_SIN_VENTANA",
@@ -33,19 +33,19 @@
     {
       "nombre": "E1 — Ingreso del paciente / rechaza una clave incorrecta, permite corregirla y cerrar sesión",
       "estado": "passed",
-      "archivo": "pruebas-video\\e2e\\01-ingreso.cy.ts",
+      "archivo": "e2e\\src\\cypress\\01-ingreso.cy.ts",
       "errores": null
     },
     {
       "nombre": "E2 — Reserva y persistencia de la cita / habilita las horas sin pulsar Reservar y conserva la reserva al recargar",
       "estado": "passed",
-      "archivo": "pruebas-video\\e2e\\02-reserva.cy.ts",
+      "archivo": "e2e\\src\\cypress\\02-reserva.cy.ts",
       "errores": null
     },
     {
       "nombre": "E3 — Cancelación de la cita / solicita confirmación y conserva el estado Cancelada al recargar",
       "estado": "passed",
-      "archivo": "pruebas-video\\e2e\\03-cancelacion.cy.ts",
+      "archivo": "e2e\\src\\cypress\\03-cancelacion.cy.ts",
       "errores": null
     }
   ]

@@ -1,4 +1,4 @@
-import { ingresar, pagina, prepararPaciente } from '../apoyo';
+import { ingresar, pagina, prepararPaciente } from '../../../pruebas-video/apoyo';
 
 describe('E1 — Ingreso del paciente', () => {
   beforeEach(prepararPaciente);

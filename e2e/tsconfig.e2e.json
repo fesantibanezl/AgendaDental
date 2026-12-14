@@ -9,5 +9,6 @@
     "types": ["jasmine", "node"],
     "lib": ["ES2022", "DOM"]
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.e2e-spec.ts", "src/**/*.po.ts"],
+  "exclude": ["src/cypress/**"]
 }

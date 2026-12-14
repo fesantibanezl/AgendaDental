@@ -3,6 +3,9 @@
 Suite adicional para el video: tres pruebas unitarias de funciones reales y tres
 E2E contra Angular, Express y PostgreSQL temporal. Se ejecuta desde la rama semana-8.
 
+Unitarias: `pruebas-video/unitarias`. E2E: `e2e/src/cypress`, dentro de la carpeta
+solicitada por la rúbrica. `apoyo.ts` contiene datos y acciones compartidas.
+
 Desde la raíz del repositorio:
 
 ```powershell

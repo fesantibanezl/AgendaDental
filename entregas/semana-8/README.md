@@ -24,8 +24,9 @@ Estos enlaces también aparecen en la ficha, la diapositiva 11 y `ENLACES_ENTREG
 | `Recursos_Play_Store_AgendaDental_S8` | Icono, gráfico destacado y cuatro capturas de navegador con datos ficticios. |
 | `AgendaDental_Semana_8_Felipe_Santibanez.pptx` | Presentación de 14 diapositivas con plantilla institucional y notas actualizadas. |
 | `Guion_presentacion_AgendaDental_S8.md` | Intervención oral por diapositiva y demostraciones. |
-| `PRUEBA_UNITARIA_VIDEO.md` | Preparación para ejecutar Jasmine/Karma durante el video. |
+| `PRUEBA_UNITARIA_VIDEO.md` | Acceso a la demostración Cypress actual y alternativa Jasmine/Karma. |
 | `MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md` | Ruta actual: pasos y guion para demostrar tres unitarias y tres E2E con Cypress desde VS Code. |
+| `MATRIZ_RUBRICA_S8.md` | Revisión de los siete criterios, partes I/II, evidencias y pendientes. |
 
 Esta carpeta contiene únicamente los tres paquetes actuales 1.1.0 de revisión 8. APK y AAB comparten 1.511 recursos web y la identidad release anterior. Los paquetes 1.0.4 están separados en [el archivo histórico](../historico/semana-8-v1.0.4). La copia local anterior está en `SEMANA 8/ARCHIVOS COMPLEMENTARIOS/Android_1.0.4_codigo5`.
 
@@ -66,6 +67,6 @@ El formulario de reserva muestra «1.1.0 · revisión 8». **Está pendiente la 
 
 La entrega local `SEMANA 8/AgendaDental_Semana_8` contiene `Proyecto`, `Aplicacion`, `Evidencias`, `Ficha_Play_Store`, `Presentacion` y `Video`. El guion incluye ejecutar al menos una prueba unitaria, como solicitó el docente. **La grabación, el ZIP final y el envío al AVA siguen pendientes.**
 
-La demostración actual utiliza [la suite Cypress del video](https://github.com/fesantibanezl/AgendaDental/tree/semana-8/pruebas-video): tres unitarias y tres E2E adicionales. Cada archivo contiene un caso y se elige manualmente en Cypress. El proyecto conserva las suites anteriores y distingue sus resultados de estos seis casos.
+La demostración actual utiliza [unitarias Cypress](https://github.com/fesantibanezl/AgendaDental/tree/semana-8/pruebas-video/unitarias) y [E2E en e2e/src/cypress](https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src/cypress): tres casos de cada tipo. Cada archivo contiene un caso y se elige manualmente en Cypress. El proyecto conserva las suites anteriores y distingue sus resultados de estos seis casos. La [matriz de rúbrica](MATRIZ_RUBRICA_S8.md) resume la revisión final.
 
 Consulta [ACTUALIZACION_1.1.0.md](ACTUALIZACION_1.1.0.md) y [el resumen del proyecto](../../docs/RESUMEN_PROYECTO.md).

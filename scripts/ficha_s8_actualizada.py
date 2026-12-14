@@ -93,9 +93,11 @@ def main():
     api_url = read_json(ROOT / 'config/api.public.json')['apiUrl']
     captures = Path(os.environ.get('S8_CAPTURES', ROOT / f'tmp/horarios-build{code}/end-to-end'))
     unit, karma, e2e = (read_json(evidence / name) for name in ('unitarias-resumen.json', 'karma-corregida.json', 'e2e-resultados.json'))
+    cypress = read_json(ROOT / 'evidencias/semana-8/cypress-video/resultados.json')
     apk, bundle = read_json(evidence / 'apk-verificacion.json'), read_json(evidence / 'bundle-verificacion.json')
     assert apk['versionCode'] == code == bundle['versionCode']
     assert unit['aprobadas'] == unit['pruebas'] and karma['fallidas'] == e2e['fallidas'] == 0
+    assert cypress['unitarias'] == cypress['e2e'] == 3 and cypress['aprobadas'] == 6 and cypress['fallidas'] == cypress['omitidas'] == 0
     assert len(NAME) <= 30 and len(SHORT) <= 80 and len(FULL) <= 4000
 
     old_assets = {}
@@ -163,7 +165,7 @@ def main():
     if not any(p.text.startswith('API HTTPS del proyecto:') for p in doc.paragraphs):
         p = doc.add_paragraph('API HTTPS del proyecto: ')
         add_link(p, api_url + '/health', api_url + '/health')
-    validation_text = f'Verificaciones de la revisión: {unit["aprobadas"]} Vitest, {karma["aprobadas"]} Jasmine/Karma y {e2e["aprobadas"]} E2E aprobadas. Validación física de la revisión {code} pendiente en Redmi 13C con Android 15.'
+    validation_text = f'Verificaciones de la revisión: 3 unitarias y 3 E2E aprobadas con Cypress para la demostración. Validación física de la revisión {code} pendiente en Redmi 13C con Android 15.'
     matches = [p for p in doc.paragraphs if p.text.startswith('Verificaciones de la revisión:')]
     if matches:
         replace_text(matches[0]._p, validation_text)
@@ -181,7 +183,7 @@ def main():
                  'baseCentral': 'PostgreSQL en Railway', 'repositorio': BRANCH,
                  'distribucionActual': 'Académica: APK firmado en GitHub, rama semana-8. Preparación de Google Play sin envío a la tienda.',
                  'validacionTelefono': 'Pendiente en Xiaomi Redmi 13C, Android 15, revisión 8.',
-                 'pruebas': {'vitestAprobadas': unit['aprobadas'], 'jasmineKarmaAprobadas': karma['aprobadas'], 'e2eAprobadas': e2e['aprobadas']}})
+                 'pruebas': {'cypressUnitariasAprobadas': cypress['unitarias'], 'cypressE2EAprobadas': cypress['e2e'], 'vitestAprobadas': unit['aprobadas'], 'jasmineKarmaAprobadas': karma['aprobadas'], 'protractorE2EAprobadas': e2e['aprobadas']}})
     rules = {
         'Nombre': ('VERIFICADO', f'{NAME}, {len(NAME)}/30 caracteres.'),
         'Descripción breve': ('VERIFICADO', f'{len(SHORT)}/80 caracteres.'),
