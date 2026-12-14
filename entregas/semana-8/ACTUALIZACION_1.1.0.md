@@ -1,6 +1,6 @@
 # AgendaDental 1.1.0: aplicación con backend
 
-Versión actual local: **1.1.0, código Android 8**, rama **semana-8**.
+Versión actual: **1.1.0, código Android 8**, rama **semana-8**.
 
 La revisión 8 actualiza la vista al recibir la disponibilidad, incluso si Ionic
 la suspendió durante una transición. Mantiene los estados de carga, error y día
@@ -9,8 +9,8 @@ el bloqueo en su teléfono. La revisión 8 requiere confirmación en ese disposi
 
 [Evidencias de esta corrección](../../evidencias/semana-8/horarios-build8).
 
-La revisión 8 se prepara y verifica localmente antes de actualizar los binarios
-públicos. El enlace GitHub descarga la última revisión publicada, actualmente 7.
+Los tres paquetes actuales corresponden a la revisión 8. El formulario de reserva
+muestra «1.1.0 · revisión 8»; el tamaño del archivo por sí solo no identifica la revisión.
 
 - [Repositorio](https://github.com/fesantibanezl/AgendaDental)
 - [Rama de la entrega](https://github.com/fesantibanezl/AgendaDental/tree/semana-8)
@@ -34,6 +34,7 @@ El servidor valida el ingreso y los permisos. PostgreSQL comparte la disponibili
 ## Verificaciones
 
 - 178 pruebas unitarias aprobadas.
+- 6 pruebas Jasmine/Karma aprobadas, incluida la respuesta con la vista suspendida.
 - 16 pruebas de integración del backend con PostgreSQL embebido.
 - 8 recorridos E2E en navegador contra el backend, con 1.200 ms de demora en las consultas de disponibilidad para verificar respuestas tardías.
 - 21 comprobaciones funcionales por HTTPS y comprobación adicional CORS de Android.
@@ -43,7 +44,7 @@ El servidor valida el ingreso y los permisos. PostgreSQL comparte la disponibili
 
 Evidencias: [backend-v1.1.0](../../evidencias/semana-8/backend-v1.1.0).
 
-## Pendientes de validación y documentación
+## Documentación actualizada y validación pendiente
 
 Se agregó una [prueba con Jasmine y Karma para el video](PRUEBA_UNITARIA_VIDEO.md). La revisión Android 8 mantiene la versión 1.1.0 y añade una comprobación local de la vista al recibir disponibilidad: no depende de que Ionic la haya reincorporado al ciclo automático después de una transición. Muestra «1.1.0 · revisión 8» bajo el formulario. Pasan seis casos de Jasmine/Karma, incluido el que fallaba con la vista suspendida, y las 178 pruebas existentes de Vitest.
 
@@ -53,4 +54,6 @@ La prueba completa del APK 1.1.0 en un teléfono requiere confirmación: registr
 
 La API ya incorpora eliminación de cuenta autenticada, pero la pantalla de eliminación y la recuperación de contraseña siguen como mejoras posteriores. La administración remota de profesionales no está incluida en la API de pacientes. El mapa conserva el modo de demostración configurado por el proyecto.
 
-La presentación, la ficha y el guion anteriores describen la revisión 1.0.4 y deben ajustarse a esta versión antes de la grabación y el ZIP final. El trabajo actual prioriza cerrar la aplicación. No se ha publicado en Google Play.
+La ficha Play Store, formulario JSON, cuatro capturas web, presentación de 14 diapositivas, guion y archivos de enlaces describen ahora 1.1.0, código 8, HTTPS y PostgreSQL. El guion incluye ejecutar al menos una prueba unitaria con `npm run test:karma:video`. [Verificación documental](../../evidencias/semana-8/documentos-build8).
+
+La prueba física, grabación, ZIP final y envío al AVA siguen pendientes. La preparación de la ficha no acredita publicación en Google Play.

@@ -1,111 +1,66 @@
-Actualizacion actual: [aplicacion con backend 1.1.0](ACTUALIZACION_1.1.0.md). Los archivos y resultados 1.0.4 siguientes son antecedentes.
-
-Prueba para el video: [ejecución de Jasmine y Karma sobre el selector de horas](PRUEBA_UNITARIA_VIDEO.md). El docente indicó mostrar al menos una prueba unitaria en ejecución.
-
 # AgendaDental — Semana 8
+
+Entrega de «Compartiendo mi primera App», Felipe Santibáñez, profesor Miguel Puebla.
+Versión **1.1.0, revisión Android 8**, identificador `cl.duoc.agendadental`.
+«Versión 2 del producto» describe la evolución académica; el paquete conserva la versión 1.1.0.
 
 **Repositorio GitHub:** https://github.com/fesantibanezl/AgendaDental
 
 **Rama de la entrega:** https://github.com/fesantibanezl/AgendaDental/tree/semana-8
 
-**Código E2E completo:** https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src
+**Pruebas E2E completas:** https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src
 
-Los enlaces se repiten en `ENLACES_ENTREGA.txt`, la ficha de Play Store y la
-diapositiva 11 de la PPT. El encargo pide excluir `e2e` del ZIP, por lo que su
-código se conserva accesible en el repositorio.
+Estos enlaces también aparecen en la ficha, la diapositiva 11 y `ENLACES_ENTREGA.txt`. El código E2E se conserva en GitHub y se excluye de la copia del proyecto para el ZIP, junto con `node_modules`.
 
-Esta revisión prepara la versión 2 del producto para la evaluación sumativa
-«Compartiendo mi primera App». Se conserva el contexto, la funcionalidad y los
-datos locales del usuario; se actualiza la distribución a 1.0.4 (código 5).
+## Archivos actuales
 
-Resultado de cierre: 178 pruebas unitarias y 8 E2E aprobadas, lint aprobado,
-APK release sin firmar conservado, APK firmado y alineado, misma identidad que S7
-y 1.502 archivos web idénticos dentro del APK. Consulta las fechas y huellas en
-[la verificación de los pasos 1 a 6](../../evidencias/semana-8/verificacion-pasos1-6.json).
-
-## Productos de este alcance
-
-| Paso | Producto o evidencia |
+| Archivo o carpeta | Contenido |
 | --- | --- |
-| 1 | Estructura de entrega en `../../../SEMANA 8/AgendaDental_Semana_8`. |
-| 2 | Versión 1.0.4, contexto y mejoras del producto documentados. |
-| 3 | `config.xml`, configuración efectiva Android/Capacitor y reporte de coherencia. |
-| 4 | Nueva ejecución de pruebas unitarias y ocho recorridos E2E, con registros y capturas. |
-| 5 | `AgendaDental-S8-v1.0.4-unsigned.apk` y registro de compilación release. |
-| 6 | `AgendaDental-S8-v1.0.4-release.apk`, certificado público y verificación de firma/alineación. |
+| `AgendaDental-S8-v1.1.0-unsigned.apk` | Compilación release previa a la firma; evidencia del proceso. |
+| `AgendaDental-S8-v1.1.0-release.apk` | APK firmado e instalable, revisión Android 8. |
+| `AgendaDental-S8-v1.1.0-release.aab` | App Bundle firmado y validado para una eventual carga en Google Play. |
+| `Ficha_Play_Store_AgendaDental_S8.docx` | Descripciones, recursos, contacto, privacidad, enlaces y validaciones actualizados. |
+| `Formulario_Validacion_Play_Store_S8.json` | Comprobaciones técnicas y declaraciones propuestas; diferencia lo verificado de lo pendiente en Play Console. |
+| `Recursos_Play_Store_AgendaDental_S8` | Icono, gráfico destacado y cuatro capturas de navegador con datos ficticios. |
+| `AgendaDental_Semana_8_Felipe_Santibanez.pptx` | Presentación de 14 diapositivas con plantilla institucional y notas actualizadas. |
+| `Guion_presentacion_AgendaDental_S8.md` | Intervención oral por diapositiva y demostraciones. |
+| `PRUEBA_UNITARIA_VIDEO.md` | Preparación para ejecutar Jasmine/Karma durante el video. |
 
-Los resultados reales se registran en `../../evidencias/semana-8`; no se deben
-suponer aprobados por la existencia de un script. Las pruebas web no sustituyen
-la instalación y prueba del APK final en un dispositivo Android.
+Los paquetes 1.0.4 del historial son antecedentes. Los tres paquetes 1.1.0 actuales pertenecen a la revisión 8. APK y AAB comparten 1.511 recursos web y la identidad release anterior.
 
-## Configuración exigida por la rúbrica
+## Configuración y dependencias
 
-| Dato | Valor y aplicación |
+| Dato | Implementación |
 | --- | --- |
-| ID | `cl.duoc.agendadental`: XML raíz, Capacitor y applicationId de Gradle. |
-| Nombre | AgendaDental: XML, Capacitor y recursos nativos Android. |
-| Versión | 1.0.4; código Android 5. Gradle consume ambos desde el XML. |
-| Autor y contacto | Felipe Santibáñez, `fe.santibanezl@duocuc.cl`, según el autor del commit de cierre S7. |
-| SDK | Mínimo 24, objetivo 36, compilación 36. |
-| Android | Ionic modo md, sin gesto iOS de retroceso, sin depuración WebView en release. |
-| iOS | Ionic modo ios y opciones del contenedor en capacitor.config.ts. Sin compilación iOS. |
-| mobileweb | Capacitor web se mapea a mobileweb y aplica la configuración Ionic en AppModule. |
-| API | Evaluación por red local: `http://192.168.1.87:3000`. |
+| ID, nombre y versión | XML, Capacitor y Gradle: `cl.duoc.agendadental`, AgendaDental, 1.1.0, código 8. |
+| Autor y contacto | Felipe Santibáñez, `fe.santibanezl@duocuc.cl`. |
+| SDK Android | Mínimo 24, objetivo y compilación 36. |
+| Plataformas | Opciones Android, iOS y mobileweb; esta entrega genera binarios Android. |
+| Dependencias | `package.json` de raíz, `backend` y `e2e`; sus lockfiles fijan las versiones. |
+| Servidor | API Express por HTTPS en Railway Functions y PostgreSQL central. |
+| Configuración pública | `config/api.public.json`, sin contraseñas ni credenciales de PostgreSQL. |
 
-El archivo raíz `config.xml` es una entrada de la compilación Android mediante
-`android/app/build.gradle`. El nombre se comprueba contra los recursos nativos;
-el correo es metadato de autoría, sin enviarlo a un servicio externo. Capacitor
-continúa configurando el contenedor mediante `capacitor.config.ts`.
+[Estado de la API](https://agendadental-api-online-production.up.railway.app/health). El teléfono requiere conexión para ingresar, consultar disponibilidad y guardar reservas o cambios. SQLite conserva datos locales y la última consulta. Las cuentas locales antiguas se conservan, pero deben registrarse en el servidor para utilizar la agenda compartida.
 
-## Pruebas y objetivos
+## Pruebas y firma
 
-La suite unitaria verifica las unidades de autenticación, validación, citas,
-perfil, persistencia y dependencias nativas simuladas. Los E2E registran datos
-ficticios desde la interfaz y prueban rutas protegidas, credenciales incorrectas,
-profesionales, reserva persistente, duplicados y cancelación, sincronización de
-perfil, registro y página no encontrada. Las dependencias E2E están aisladas en
-`e2e/package.json` y se instalan con `npm.cmd run e2e:instalar`.
+- **178 Vitest aprobadas**, para lógica, servicios y componentes.
+- **6 Jasmine/Karma aprobadas**, para el selector con calendario real, respuestas tardías y una vista suspendida de Ionic.
+- **8 E2E aprobadas**, contra un backend y PostgreSQL aislados; disponibilidad con demora de 1.200 ms.
+- Backend: 16 pruebas de integración registradas para la implementación 1.1.0.
+- Lint, compilación, firma y alineación del APK aprobados; AAB firmado y validado con bundletool.
+- Recursos del APK comprobados en Chrome con emulación Android: cinco profesionales con horas seleccionables antes de pulsar Reservar.
 
-## Firma y Keytool
+[Evidencias de revisión 8](../../evidencias/semana-8/horarios-build8) y [actualización documental](../../evidencias/semana-8/documentos-build8). Las pruebas automatizadas y las capturas de navegador no acreditan la prueba física.
 
-Se reutiliza el almacén release creado con Keytool en la semana anterior. La
-guía exige generar una key si no se cuenta con una; no se reemplaza una identidad
-existente. El script `scripts/firmar-release-s8.ps1` conserva el procedimiento
-`keytool -genkeypair` para una instalación nueva y ejecuta `keytool -list -v` y
-`keytool -exportcert` sobre la clave existente sin imprimir su contraseña.
+La firma reutiliza el almacén PKCS12 creado con Keytool para conservar la identidad. El script incluye `keytool -genkeypair` para una instalación inicial; después alinea con `zipalign`, firma el APK con `apksigner` y verifica v2/v3. El AAB se firma con `jarsigner`. La clave privada y sus contraseñas se excluyen del repositorio, entrega y grabación.
 
-Comando de generación descrito por el script, ejecutado solo si no existe clave:
+## Estado y pendientes
 
-```powershell
-keytool -genkeypair -keystore ALMACEN_PRIVADO.p12 -storetype PKCS12 `
-  -alias agendadental-release -keyalg RSA -keysize 3072 `
-  -sigalg SHA256withRSA -validity 10000 `
-  -dname "CN=AgendaDental, OU=PGY4221, O=Proyecto Academico, C=CL"
-```
+GitHub aloja el APK de distribución académica y Railway el servidor. **La aplicación no está publicada en Google Play.** La ficha y el formulario preparan la publicación; faltan el proceso del titular en Play Console y la revisión de Google.
 
-El flujo real ejecuta por consola: compilación release, conservación del APK sin
-firmar, alineación con `zipalign`, firma con `apksigner`, verificación de firma y
-alineación, exportación del certificado público y comparación con el certificado
-release de S7. El algoritmo es RSA 3072 / SHA256withRSA. Las contraseñas existentes
-se descifran en memoria con DPAPI y no se incorporan a la entrega.
+El formulario de reserva muestra «1.1.0 · revisión 8». **Está pendiente la confirmación en Xiaomi Redmi 13C con Android 15 AP3A_240905.015 A2**, incluida la selección de hora sin pulsar Reservar, cámara, ubicación y reapertura. El mapa conserva el modo de demostración. La eliminación de cuenta tiene endpoint autenticado, pero falta su pantalla; recuperación de contraseña y administración remota siguen como mejoras.
 
-Las claves `.p12` y los archivos `.dpapi` permanecen en `.firma`, fuera del código
-y los entregables. Una actualización de AgendaDental debe conservar esa clave.
+La entrega local `SEMANA 8/AgendaDental_Semana_8` contiene `Proyecto`, `Aplicacion`, `Evidencias`, `Ficha_Play_Store`, `Presentacion` y `Video`. El guion incluye ejecutar al menos una prueba unitaria, como solicitó el docente. **La grabación, el ZIP final y el envío al AVA siguen pendientes.**
 
-## Pasos 7 al 10
-
-El App Bundle 1.0.4 está firmado y validado con bundletool. Sus 1.505 recursos web
-coinciden con el APK firmado. Se incluye la ficha DOCX, seis recursos gráficos,
-el formulario JSON de validaciones y la PPT de 14 diapositivas con plantilla DUOC.
-
-La distribución académica permite descargar el APK mediante GitHub. No se ha
-enviado la aplicación a Play Console ni obtenido una aprobación de Google Play.
-El formulario distingue los datos técnicos verificados de los cuestionarios que
-debe completar el titular de una cuenta de publicación.
-
-El APK se instaló y abrió en el emulador aislado. Los recorridos nativos no se
-aprobaron porque System UI dejó de responder. La prueba física de esta versión
-sigue pendiente de confirmación del usuario. Esa limitación está documentada y
-no se presentan las capturas web como prueba de funcionamiento Android.
-
-Quedan los pasos 11 y 12: grabar el video y preparar el ZIP con el envío al AVA.
+Consulta [ACTUALIZACION_1.1.0.md](ACTUALIZACION_1.1.0.md) y [el resumen del proyecto](../../docs/RESUMEN_PROYECTO.md).

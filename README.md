@@ -5,7 +5,7 @@
 El trabajo actual se realiza en `semana-8`. La aplicación utiliza autenticación
 del servidor y una agenda compartida en PostgreSQL. Consulta las instrucciones
 de desarrollo, despliegue y verificación en [backend/README.md](backend/README.md).
-Esta revisión local utiliza versión 1.1.0 y código Android 8. Para release se requiere
+Esta revisión utiliza versión 1.1.0 y código Android 8. Para release se requiere
 la URL HTTPS real en `AGENDADENTAL_API_URL`.
 
 [Descargar APK firmado 1.1.0](https://github.com/fesantibanezl/AgendaDental/raw/refs/heads/semana-8/entregas/semana-8/AgendaDental-S8-v1.1.0-release.apk).
@@ -16,7 +16,11 @@ La revisión Android 8 actualiza los horarios incluso si Ionic suspendió la vis
 y consulta directamente al seleccionar la fecha. Muestra la revisión bajo el
 formulario. Pasan 178 pruebas Vitest, 6 Jasmine/Karma y 8 E2E; consulta
 [la regresión de horarios](evidencias/semana-8/horarios-build8). La prueba en el
-Redmi 13C sigue pendiente. GitHub conserva la última revisión publicada, la 7.
+Redmi 13C sigue pendiente.
+
+La [documentación de semana 8](entregas/semana-8/README.md) incluye ficha Play Store,
+formulario de validación, presentación de 14 diapositivas y guion actualizados.
+El guion contempla ejecutar al menos una prueba unitaria con Jasmine/Karma.
 
 [Resumen del proyecto y sus partes](docs/RESUMEN_PROYECTO.md).
 

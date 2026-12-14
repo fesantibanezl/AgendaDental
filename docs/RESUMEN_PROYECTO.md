@@ -1,6 +1,6 @@
 # Resumen del proyecto AgendaDental
 
-Estado de referencia: 13 de diciembre de 2026, rama `semana-8`, aplicación **1.1.0, revisión Android 8**. La revisión 8 está disponible localmente y pendiente de comprobación en el Xiaomi Redmi 13C con Android 15. La última revisión publicada en GitHub es la 7.
+Estado de referencia: 13 de diciembre de 2026, rama `semana-8`, aplicación **1.1.0, revisión Android 8**. Los paquetes y la documentación corresponden a esa revisión. Su comprobación en el Xiaomi Redmi 13C con Android 15 sigue pendiente.
 
 ## Qué es la aplicación
 
@@ -91,9 +91,9 @@ La copia de prueba `SEMANA 8/PRUEBA_TELEFONO_R8/AgendaDental-S8-v1.1.0-r8-releas
 
 `Formulario_Validacion_Play_Store_S8.json` registra las validaciones técnicas y declaraciones propuestas. La carpeta de recursos contiene el icono 512×512, gráfico 1024×500 y cuatro capturas de la interfaz web.
 
-**Estos documentos siguen describiendo la versión 1.0.4 y su API local HTTP. Deben actualizarse a la versión 1.1.0, HTTPS y almacenamiento central en PostgreSQL antes de cerrar la entrega.** Las capturas anteriores son de navegador. La política técnica `docs/PRIVACIDAD.md` sí describe el backend 1.1.0.
+La ficha y el formulario describen **1.1.0, revisión 8, HTTPS y almacenamiento central en PostgreSQL**. Los textos tienen 12 caracteres de nombre, 65 de descripción breve y 852 de descripción completa. Las cuatro capturas actuales proceden del navegador y usan datos ficticios; no se presentan como capturas del teléfono. La política técnica `docs/PRIVACIDAD.md` describe el mismo backend.
 
-La aplicación no está publicada en Google Play. La presentación, el guion, el video y el ZIP final se revisarán después de cerrar la validación de la aplicación. El docente indicó demostrar en el video al menos una prueba unitaria; `npm run test:karma:video` abre la ejecución visible de Jasmine/Karma.
+La aplicación no está publicada en Google Play. La presentación de 14 diapositivas y el guion están actualizados a esta revisión. El docente indicó demostrar al menos una prueba unitaria en el video; el guion incluye `npm run test:karma:video` para abrir la ejecución visible de Jasmine/Karma. La grabación, el ZIP final y el envío al AVA siguen pendientes.
 
 ## Pruebas y estado actual
 
@@ -111,6 +111,6 @@ Repositorio: https://github.com/fesantibanezl/AgendaDental
 
 Rama: https://github.com/fesantibanezl/AgendaDental/tree/semana-8
 
-GitHub conserva el código y los binarios publicados. La revisión 8 y las pruebas nuevas todavía están locales. La Function activa de Railway no se despliega automáticamente al hacer push: los cambios del backend requieren regenerar y desplegar la Function. Esta corrección del selector solo modifica la aplicación.
+La rama `semana-8` reúne código, binarios, pruebas y documentación de la entrega. La Function activa de Railway no se despliega automáticamente al hacer push: los cambios del backend requieren regenerar y desplegar la Function. Esta corrección del selector solo modifica la aplicación; la actualización documental no requiere desplegar de nuevo el servidor.
 
 La entrega local está en `SEMANA 8/AgendaDental_Semana_8`: `Proyecto` contiene el código, `Aplicacion` los binarios, `Evidencias` los resultados, `Ficha_Play_Store` los documentos y recursos, y `Presentacion` y `Video` los materiales de exposición.

@@ -1,0 +1,180 @@
+{
+  "fechaUTC": "2026-12-14T00:56:14.733671+00:00",
+  "version": "1.1.0",
+  "versionCode": 8,
+  "ficha": {
+    "paginas": 5,
+    "paginasRevisadasVisualmente": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "motorRender": "Word nativo oculto y Poppler; LibreOffice no disponible",
+    "segundaEjecucionMismoTextoYFormatoOOXML": true
+  },
+  "presentacion": {
+    "diapositivas": 14,
+    "diapositivasRevisadasVisualmente": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "pptxGuardadoReimportado": true,
+    "estructuraGeometriaFuentes": "APROBADO",
+    "plantillaConservada": true,
+    "notasConFormato": [
+      {
+        "diapositiva": 1,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 2,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 3,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 4,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 5,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 6,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 7,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 8,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 9,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 10,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 11,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 12,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 13,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 14,
+        "notasConFuentes": true
+      }
+    ]
+  },
+  "enlaces": {
+    "repositorio": "https://github.com/fesantibanezl/AgendaDental",
+    "rama": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8",
+    "e2e": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src",
+    "hipervinculosDOCX_PPTX": "VERIFICADOS"
+  },
+  "pruebaUnitariaEnGuion": "npm run test:karma:video",
+  "validacionFisicaRevision8": "PENDIENTE_CONFIRMACION_USUARIO",
+  "googlePlay": "NO_ENVIADA",
+  "video": "PENDIENTE",
+  "zipFinalAVA": "PENDIENTE",
+  "archivos": [
+    {
+      "archivo": "AgendaDental_Semana_8_Felipe_Santibanez.pptx",
+      "bytes": 2287893,
+      "sha256": "1B2DF295AFF33ED314A3EBC6E1646E238C6FD53BF3CB591AABEA2BF69A67607A"
+    },
+    {
+      "archivo": "Ficha_Play_Store_AgendaDental_S8.docx",
+      "bytes": 174657,
+      "sha256": "0AF4E79AB46663886DCC8260878E0A94583881B39AAE59AAADA303681BE204E5"
+    },
+    {
+      "archivo": "Formulario_Validacion_Play_Store_S8.json",
+      "bytes": 4618,
+      "sha256": "B5EF20418CE545851E2DD37F8F18E08289D6F53C81CF4E91F1BC72D02A5656A9"
+    },
+    {
+      "archivo": "Guion_presentacion_AgendaDental_S8.md",
+      "bytes": 12199,
+      "sha256": "FF82455C54FB4CB04CA6C336BD75D97E42046D2213ECC8868A7C85FC362067B7"
+    },
+    {
+      "archivo": "ENLACES_ENTREGA.txt",
+      "bytes": 1842,
+      "sha256": "C0751F94B37F7732015B91C61D769E3413D9CE1313B313198887556C485D8C3C"
+    },
+    {
+      "archivo": "README.md",
+      "bytes": 5456,
+      "sha256": "5EEA2524C0848C6D0C824129A54CD7AFA4B2854B09AAD4F63CA55B58002FD9CB"
+    },
+    {
+      "archivo": "ACTUALIZACION_1.1.0.md",
+      "bytes": 5075,
+      "sha256": "942239D4F10285CB929539679569C15DDE6EF2C871CE93A017D8C185B3A3B3DE"
+    },
+    {
+      "archivo": "PRUEBA_UNITARIA_VIDEO.md",
+      "bytes": 2325,
+      "sha256": "06298EB422A4429B29025D2BE09B1756ABD60FFE55E11B72A4B5949CFFB77A9F"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/01-inicio.png",
+      "bytes": 34077,
+      "sha256": "18AFEB4A85312B1DED88A8C176FB8B5EE1E13BEA03157AB71FF6A15EBDCB736F"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/02-reservar-cita.png",
+      "bytes": 27491,
+      "sha256": "CD9B6292B677340FA9C9E11301CCF7EA04C7FF9E7C6C2ABC4B5A3D4F644F0E26"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/03-mis-citas.png",
+      "bytes": 28021,
+      "sha256": "370235D13245BFD832673A60A9886D13EBB57E1E41AD0ADEA971BDCA0D522A11"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/04-mi-perfil.png",
+      "bytes": 37822,
+      "sha256": "3660F87337BB83E198C8AB8FE7AD01605BFC6C95C7D82E69A961A0A31E7E0828"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/grafico-destacado-1024x500.png",
+      "bytes": 12825,
+      "sha256": "1F873C3BC714CFBCAC1F1D55A5D869727B404BC71576E425C7CDB7F64059354D"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/icono-512.png",
+      "bytes": 6277,
+      "sha256": "53ED0CAA63BF38DEC875C9830B209D3AAC7B56880FD8D129DBB1BCE8B5ACCA54"
+    }
+  ]
+}

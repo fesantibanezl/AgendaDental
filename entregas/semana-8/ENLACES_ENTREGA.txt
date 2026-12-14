@@ -1,7 +1,7 @@
-AGENDA DENTAL — SEMANA 8 — VERSION LOCAL 1.1.0 (ANDROID 8)
+AGENDA DENTAL — SEMANA 8 — VERSION 1.1.0 (ANDROID 8)
 
 La revision 8 esta verificada localmente y pendiente de comprobacion en el telefono.
-Los enlaces GitHub descargan la ultima revision publicada, actualmente Android 7.
+El formulario de reserva identifica la revision: 1.1.0 · revision 8.
 Resumen del proyecto: docs/RESUMEN_PROYECTO.md.
 
 REPOSITORIO GITHUB:
@@ -28,7 +28,15 @@ https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src
 EVIDENCIAS DE LA VERSIÓN 1.1.0:
 https://github.com/fesantibanezl/AgendaDental/tree/semana-8/evidencias/semana-8/backend-v1.1.0
 
+EVIDENCIAS DE LA REVISION 8:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/evidencias/semana-8/horarios-build8
+
+FICHA, PRESENTACION, GUION Y PAQUETES:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/entregas/semana-8
+
 USO: instalar el APK release 1.1.0 y crear una cuenta con datos ficticios. Las cuentas anteriores locales no se convierten automáticamente en cuentas del servidor.
 
 Google Play: preparación académica; sin publicación en la tienda.
-Prueba completa en un teléfono: pendiente para el APK nuevo 1.1.0.
+Prueba completa en Xiaomi Redmi 13C Android 15: pendiente para revision 8.
+El video debe mostrar al menos una prueba unitaria en ejecucion: npm run test:karma:video.
+Grabacion, ZIP final y envio al AVA: pendientes.
