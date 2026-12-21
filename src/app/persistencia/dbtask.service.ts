@@ -62,6 +62,7 @@ export class DBTask {
     if ('executeSql' in conexion) await this.setDatabase(conexion);
     else { this.motor = conexion; this.motorUsado.set('sqlite-web'); }
     await this.crearTablas();
+    await this.motor.lote([{ sql: 'CREATE TABLE IF NOT EXISTS cache_remota (origen TEXT NOT NULL,usuario TEXT NOT NULL,tipo TEXT NOT NULL,datos TEXT NOT NULL,PRIMARY KEY(origen,usuario,tipo))' }]);
     await this.migrar();
     await this.restaurarSesion();
     await this.refrescar();
@@ -220,6 +221,17 @@ export class DBTask {
   async sincronizar(): Promise<void> {
     await this.inicializar();
     await this.serializar(() => this.refrescar());
+  }
+  async guardarCacheRemota(usuario: string, tipo: string, datos: unknown): Promise<void> {
+    await this.inicializar();
+    await this.serializar(() => this.motor.lote([{ sql: 'INSERT OR REPLACE INTO cache_remota (origen,usuario,tipo,datos) VALUES (?,?,?,?)', params: [document.baseURI, usuario, tipo, JSON.stringify(datos)] }]));
+  }
+  async leerCacheRemota<T>(usuario: string, tipo: string): Promise<T | null> {
+    await this.inicializar();
+    return this.serializar(async () => {
+      const rows = await this.motor.consultar('SELECT datos FROM cache_remota WHERE origen=? AND usuario=? AND tipo=?', [document.baseURI, usuario, tipo]);
+      return rows.length ? JSON.parse(String(rows[0]['datos'])) as T : null;
+    });
   }
   async guardarPreferencias(cambios: Partial<{profesionalId:string;segmentoHome:string}>): Promise<void> {
     await this.inicializar();

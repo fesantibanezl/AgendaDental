@@ -38,7 +38,7 @@
           <mat-form-field appearance="outline" subscriptSizing="dynamic">
             <mat-label>Fecha de la cita</mat-label>
             <input matInput readonly name="fecha" [matDatepicker]="calendario" [min]="hoy"
-              [disabled]="!profesional" [ngModel]="fecha" (ngModelChange)="elegirFecha($event)">
+              [disabled]="!profesional" [ngModel]="fecha" (dateChange)="elegirFecha($event.value)">
             <mat-datepicker-toggle matIconSuffix [for]="calendario"></mat-datepicker-toggle>
             <mat-datepicker #calendario [startAt]="hoy" touchUi></mat-datepicker>
           </mat-form-field>
@@ -46,26 +46,29 @@
           <ion-select
             name="hora" label="Hora" labelPlacement="stacked"
             fill="outline" interface="popover" placeholder="Elige un horario"
-            [disabled]="!horarios.length" [(ngModel)]="hora">
-            @for (opcion of horarios; track opcion) {
+            [disabled]="cargandoHorarios() || !horarios().length" [attr.aria-busy]="cargandoHorarios()" [(ngModel)]="hora">
+            @for (opcion of horarios(); track opcion) {
               <ion-select-option [value]="opcion">{{ opcion }}</ion-select-option>
             }
           </ion-select>
           <!-- Explica por qué no se puede reservar cuando ya hay una cita con ese profesional. -->
-          @if (citaRepetida) {
+          @if (cargandoHorarios()) {
+            <p class="agenda-lead" role="status">Consultando horarios disponibles…</p>
+          } @else if (citaRepetida()) {
             <p class="agenda-form-error" role="status">
               Ya tienes una cita con este profesional para esta fecha. Elige otro día o profesional,
               o cancela la cita desde Mis citas.
             </p>
-          } @else if (fecha && !horarios.length) {
+          } @else if (fecha && profesional && !consultaFallida() && !horarios().length) {
             <p class="agenda-lead">No hay horas disponibles ese día. Prueba con otra fecha.</p>
           }
           @if (error()) {
             <p class="agenda-form-error" role="alert">{{ error() }}</p>
           }
-          <ion-button type="submit" expand="block" [disabled]="guardando() || citaRepetida">Reservar</ion-button>
+          <ion-button type="submit" expand="block" [disabled]="guardando() || cargandoHorarios() || citaRepetida()">Reservar</ion-button>
         </form>
       </ion-card-content>
     </ion-card>
+    <p class="agenda-version" aria-label="Versión de la aplicación">{{ revision }}</p>
   </main>
 </ion-content>

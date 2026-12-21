@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets"
+        xmlns:cdv="http://cordova.apache.org/ns/1.0"
+        id="cl.duoc.agendadental" version="1.1.0" android-versionCode="8">
+  <name>AgendaDental</name>
+  <description>Aplicación académica de reservas y gestión del perfil de pacientes de una clínica dental.</description>
+  <author email="fe.santibanezl@duocuc.cl">Felipe Santibáñez</author>
+  <content src="index.html" />
+  <preference name="android-minSdkVersion" value="24" />
+  <preference name="android-targetSdkVersion" value="36" />
+  <preference name="android-compileSdkVersion" value="36" />
+  <platform name="android" />
+  <platform name="ios" />
+  <platform name="browser" />
+  <!-- Android consume id, versión y SDK desde este archivo en app/build.gradle.
+       Capacitor conserva capacitor.config.ts para configurar el contenedor.
+       Ionic mapea web a mobileweb y aplica ios/android/mobileweb en AppModule.
+       El correo proviene del autor del commit de cierre de semana 7.
+       El XML de res/xml/config.xml pertenece a los plugins y no se sustituye. -->
+</widget>

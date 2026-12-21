@@ -10,6 +10,11 @@
 
 <ion-content>
   <main class="agenda-screen">
+    @if (usandoCopia()) {
+      <p role="status">No se pudo actualizar la agenda. Se muestran las últimas citas guardadas.</p>
+    } @else if (sinConexion()) {
+      <p role="status">Sin conexión. Aún no hay una copia de tus citas en este dispositivo.</p>
+    }
     @if (error() && !detalle()) { <p class="agenda-form-error" role="alert">{{ error() }}</p> }
     <!-- La interpolación muestra el nombre del paciente en el bloque animado. -->
     <section #saludo class="saludo">

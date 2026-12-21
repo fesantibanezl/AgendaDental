@@ -1,0 +1,17 @@
+{
+  "fase": "preparar",
+  "paquete": "cl.duoc.agendadental",
+  "androidApi": 36,
+  "modelo": "sdk_gphone64_x86_64",
+  "depurable": false,
+  "metodo": "Instrumentation sobre APK release: registro, teclado, reserva, SQLite y persistencia. Cámara y ubicación fuera de este recorrido.",
+  "aprobado": false,
+  "error": "java.lang.AssertionError: El teclado Android debe abrirse al tocar el usuario",
+  "metricas": [
+    {
+      "nombre": "aperturaHastaInterfazMs",
+      "ms": 17911
+    }
+  ],
+  "duracionTotalMs": 56303
+}

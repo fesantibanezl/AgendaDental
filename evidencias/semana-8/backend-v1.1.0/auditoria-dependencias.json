@@ -1,0 +1,7 @@
+{
+  "fechaUTC": "2026-12-13T20:45:07.706618+00:00",
+  "comando": "npm audit --omit=dev --json",
+  "directorio": "backend",
+  "resultado": "0 vulnerabilidades conocidas reportadas",
+  "alcance": "Dependencias de produccion; no es una auditoria completa de seguridad"
+}

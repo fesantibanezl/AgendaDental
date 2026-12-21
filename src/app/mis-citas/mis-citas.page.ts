@@ -20,6 +20,8 @@ export class MisCitasPage implements OnDestroy {
 
   readonly perfil = this.sesion.perfil;
   readonly citas = this.agenda.misCitas;
+  readonly sinConexion = this.agenda.sinConexion ?? signal(false);
+  readonly usandoCopia = this.agenda.usandoCopia ?? signal(false);
   readonly filtroEstado = signal('Todas');
   readonly citasFiltradas = computed(() => this.citas().filter(cita => this.filtroEstado() === 'Todas' || cita.estado === this.filtroEstado()));
   readonly detalle = computed(() => this.citas().find(cita => cita.id === this.seleccion()) ?? null);
@@ -29,8 +31,11 @@ export class MisCitasPage implements OnDestroy {
 
   // Actualiza la lista al volver de una reserva o abrir la página.
   async ionViewWillEnter(): Promise<void> {
+    this.error.set('');
     try { await this.agenda.sincronizar(); }
-    catch { this.error.set('No pudimos actualizar las citas. Vuelve a intentarlo.'); }
+    catch {
+      if (!this.usandoCopia() && !this.sinConexion()) this.error.set('No pudimos actualizar las citas. Vuelve a intentarlo.');
+    }
   }
 
   // AnimationController anima el saludo cuando termina la entrada a la página.

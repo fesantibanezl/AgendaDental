@@ -1,0 +1,212 @@
+{
+  "fechaUTC": "2026-12-14T19:04:15.012360+00:00",
+  "version": "1.1.0",
+  "versionCode": 8,
+  "ficha": {
+    "paginas": 5,
+    "paginasRevisadasVisualmente": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "motorRender": "Word nativo oculto y Poppler; LibreOffice no disponible",
+    "segundaEjecucionMismoTextoYFormatoOOXML": true
+  },
+  "presentacion": {
+    "diapositivas": 14,
+    "diapositivasRevisadasVisualmente": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "pptxGuardadoReimportado": true,
+    "estructuraGeometriaFuentes": "APROBADO",
+    "plantillaConservada": true,
+    "notasConFormato": [
+      {
+        "diapositiva": 1,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 2,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 3,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 4,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 5,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 6,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 7,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 8,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 9,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 10,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 11,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 12,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 13,
+        "notasConFuentes": true
+      },
+      {
+        "diapositiva": 14,
+        "notasConFuentes": true
+      }
+    ]
+  },
+  "enlaces": {
+    "repositorio": "https://github.com/fesantibanezl/AgendaDental",
+    "rama": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8",
+    "e2e": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src",
+    "hipervinculosDOCX_PPTX": "VERIFICADOS",
+    "pptxE2ECypress": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src/cypress"
+  },
+  "pruebaUnitariaEnGuion": "npm run test:karma:video",
+  "validacionFisicaRevision8": "PENDIENTE_CONFIRMACION_USUARIO",
+  "googlePlay": "NO_ENVIADA",
+  "video": "PENDIENTE",
+  "zipFinalAVA": "PENDIENTE",
+  "archivos": [
+    {
+      "archivo": "AgendaDental_Semana_8_Felipe_Santibanez.pptx",
+      "bytes": 2288334,
+      "sha256": "2FC3549B92EE2A7C51786AF62DFD018135EF0E46C0EEFA61AA3D19CB33CE5AA1"
+    },
+    {
+      "archivo": "Ficha_Play_Store_AgendaDental_S8.docx",
+      "bytes": 174650,
+      "sha256": "A8EFF0E21ACEF28989AF89746E2DB62EA22244186266B02C69DF3CB9D1A6FEB7"
+    },
+    {
+      "archivo": "Formulario_Validacion_Play_Store_S8.json",
+      "bytes": 4696,
+      "sha256": "43A5BF5B0339C64299C0F4251BEE74751CDE4B457E9A82BD13B98578991382B7"
+    },
+    {
+      "archivo": "Guion_presentacion_AgendaDental_S8.md",
+      "bytes": 14960,
+      "sha256": "8B99F11238C9D1225CDFE5E72DB170ED81F101D45B5015D63A94EA61E462C58A"
+    },
+    {
+      "archivo": "ENLACES_ENTREGA.txt",
+      "bytes": 2660,
+      "sha256": "783A1391905BC4CA03B950F56862080837BDCD2A67215264362FB7034721D2A4"
+    },
+    {
+      "archivo": "README.md",
+      "bytes": 6669,
+      "sha256": "A3567D0F5A0D261D73A62A2E507FB39C317CFBCE70C92D529DB437AE6A9428ED"
+    },
+    {
+      "archivo": "ACTUALIZACION_1.1.0.md",
+      "bytes": 5484,
+      "sha256": "34552DEE7C9C65D06A7269755011AA0BEADA7833929039E5C3192C378D7BF3AD"
+    },
+    {
+      "archivo": "PRUEBA_UNITARIA_VIDEO.md",
+      "bytes": 2661,
+      "sha256": "0D3FC4DB2CE90E5BECA614EDF06E93BCAF8B1494D47405DDEED63A9336CF7C9D"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/01-inicio.png",
+      "bytes": 34077,
+      "sha256": "18AFEB4A85312B1DED88A8C176FB8B5EE1E13BEA03157AB71FF6A15EBDCB736F"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/02-reservar-cita.png",
+      "bytes": 27491,
+      "sha256": "CD9B6292B677340FA9C9E11301CCF7EA04C7FF9E7C6C2ABC4B5A3D4F644F0E26"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/03-mis-citas.png",
+      "bytes": 28021,
+      "sha256": "370235D13245BFD832673A60A9886D13EBB57E1E41AD0ADEA971BDCA0D522A11"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/04-mi-perfil.png",
+      "bytes": 37822,
+      "sha256": "3660F87337BB83E198C8AB8FE7AD01605BFC6C95C7D82E69A961A0A31E7E0828"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/grafico-destacado-1024x500.png",
+      "bytes": 12825,
+      "sha256": "1F873C3BC714CFBCAC1F1D55A5D869727B404BC71576E425C7CDB7F64059354D"
+    },
+    {
+      "archivo": "Recursos_Play_Store_AgendaDental_S8/icono-512.png",
+      "bytes": 6277,
+      "sha256": "53ED0CAA63BF38DEC875C9830B209D3AAC7B56880FD8D129DBB1BCE8B5ACCA54"
+    },
+    {
+      "archivo": "MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md",
+      "bytes": 14957,
+      "sha256": "7F4D5F6C0A737F7EC71DC788D2B2E2FB63BD290DFF6A0FFD0BD3A835FA9C7B13"
+    }
+  ],
+  "cierreHistorialUTC": "2026-12-14T01:22:49.229374+00:00",
+  "documentacionAdicional": [
+    {
+      "archivo": "README.md",
+      "sha256": "026ABD6B35FF58C905EE40017361958243A3A510954A013ED9C811AC4C4767E8"
+    },
+    {
+      "archivo": "config/PRUEBA_EN_ANDROID.txt",
+      "sha256": "C4A6A18FD1C8A1D0C077AAFFAFBD01326F55CFD380A132185A710C90369492FF"
+    },
+    {
+      "archivo": "docs/HISTORIAL_PROYECTO.md",
+      "sha256": "D93D41940DA665D7FC277715AF08A921DA7BE6D9643760613AA7A2B20D0F6D0E"
+    },
+    {
+      "archivo": "docs/RESUMEN_PROYECTO.md",
+      "sha256": "183ADCC19C474CF5FF1BFC21055EC46481EDB8711988DFBCFCC62E9A10E2D5AC"
+    },
+    {
+      "archivo": "backend/README.md",
+      "sha256": "06BC540C9F5BFA2256D18082C8601E3662F53242E7A8FEFB9C5F81024C0DEE24"
+    }
+  ],
+  "manualCypressUTC": "2026-12-14T18:40:52.053681+00:00",
+  "manualCypress": "3 unitarias y 3 E2E aprobadas; demostración interactiva pendiente de grabación.",
+  "revisionFinal": "evidencias/semana-8/revision-final/resumen.json"
+}

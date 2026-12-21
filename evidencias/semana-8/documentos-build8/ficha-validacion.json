@@ -1,0 +1,68 @@
+{
+  "fechaUTC": "2026-12-14T18:55:58.074030+00:00",
+  "version": "1.1.0",
+  "versionCode": 8,
+  "caracteres": {
+    "nombre": 12,
+    "descripcionBreve": 65,
+    "descripcionCompleta": 852
+  },
+  "recursos": [
+    {
+      "archivo": "01-inicio.png",
+      "ancho": 500,
+      "alto": 781,
+      "modo": "RGB",
+      "sha256": "18afeb4a85312b1ded88a8c176fb8b5ee1e13bea03157ab71ff6a15ebdcb736f"
+    },
+    {
+      "archivo": "02-reservar-cita.png",
+      "ancho": 500,
+      "alto": 781,
+      "modo": "RGB",
+      "sha256": "cd9b6292b677340fa9c9e11301ccf7ea04c7ff9e7c6c2abc4b5a3d4f644f0e26"
+    },
+    {
+      "archivo": "03-mis-citas.png",
+      "ancho": 500,
+      "alto": 781,
+      "modo": "RGB",
+      "sha256": "370235d13245bfd832673a60a9886d13ebb57e1e41ad0adea971bdca0d522a11"
+    },
+    {
+      "archivo": "04-mi-perfil.png",
+      "ancho": 500,
+      "alto": 781,
+      "modo": "RGB",
+      "sha256": "3660f87337bb83e198c8ab8fe7ad01605bfc6c95c7d82e69a961a0a31e7e0828"
+    },
+    {
+      "archivo": "grafico-destacado-1024x500.png",
+      "ancho": 1024,
+      "alto": 500,
+      "modo": "RGB",
+      "sha256": "1f873c3bc714cfbcac1f1d55a5d869727b404bc71576e425c7cdb7f64059354d"
+    },
+    {
+      "archivo": "icono-512.png",
+      "ancho": 512,
+      "alto": 512,
+      "modo": "RGBA",
+      "sha256": "53ed0caa63bf38dec875c9830b209d3aac7b56880fd8d129dbb1bce8b5acca54"
+    }
+  ],
+  "capturasReemplazadas": [
+    "01-inicio.png",
+    "02-reservar-cita.png",
+    "03-mis-citas.png",
+    "04-mi-perfil.png"
+  ],
+  "publicadaEnGooglePlay": false,
+  "validacionFisica": "PENDIENTE",
+  "fuentes": [
+    "https://support.google.com/googleplay/android-developer/answer/9859152?hl=es",
+    "https://support.google.com/googleplay/android-developer/answer/9866151?hl=es",
+    "https://support.google.com/googleplay/android-developer/answer/10144311?hl=es"
+  ],
+  "origenCapturas": "Recursos_Play_Store_AgendaDental_S8: recursos versionados y contrastados con ficha-validacion.json"
+}

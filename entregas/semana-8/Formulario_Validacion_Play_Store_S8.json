@@ -1,0 +1,110 @@
+{
+  "aplicacion": "AgendaDental",
+  "version": "1.1.0",
+  "versionCode": 8,
+  "appId": "cl.duoc.agendadental",
+  "idioma": "es-CL",
+  "desarrollador": "Felipe Santibáñez",
+  "correoSoporte": "fe.santibanezl@duocuc.cl",
+  "tipo": "Aplicación",
+  "categoriaPropuesta": "Medicina",
+  "precio": "Gratuita",
+  "anuncios": false,
+  "comprasIntegradas": false,
+  "distribucionActual": "Académica: APK firmado en GitHub, rama semana-8. Preparación de Google Play sin envío a la tienda.",
+  "repositorio": "https://github.com/fesantibanezl/AgendaDental/tree/semana-8",
+  "privacidad": "https://github.com/fesantibanezl/AgendaDental/blob/semana-8/docs/PRIVACIDAD.md",
+  "validaciones": [
+    {
+      "campo": "Nombre",
+      "regla": "AgendaDental, 12/30 caracteres.",
+      "valor": "AgendaDental",
+      "estado": "VERIFICADO"
+    },
+    {
+      "campo": "Descripción breve",
+      "regla": "65/80 caracteres.",
+      "fuente": "Ficha_Play_Store_AgendaDental_S8.docx",
+      "estado": "VERIFICADO"
+    },
+    {
+      "campo": "Descripción completa",
+      "regla": "852/4000 caracteres.",
+      "fuente": "Ficha_Play_Store_AgendaDental_S8.docx",
+      "estado": "VERIFICADO"
+    },
+    {
+      "campo": "Icono",
+      "regla": "PNG 512 x 512",
+      "archivo": "icono-512.png",
+      "estado": "VERIFICADO_POR_GENERADOR"
+    },
+    {
+      "campo": "Gráfico destacado",
+      "regla": "1024 x 500, sin canal alfa",
+      "archivo": "grafico-destacado-1024x500.png",
+      "estado": "VERIFICADO_POR_GENERADOR"
+    },
+    {
+      "campo": "Capturas",
+      "regla": "Cuatro capturas de Chrome de la revisión 8 con datos ficticios. No son capturas de Android físico.",
+      "origen": "Chrome, E2E de semana 8; no son capturas de un teléfono Android",
+      "estado": "VERIFICADO"
+    },
+    {
+      "campo": "Paquete y versión",
+      "regla": "cl.duoc.agendadental, versión 1.1.0, código Android 8, comprobados en XML, APK y AAB.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "campo": "Firma",
+      "regla": "APK y AAB con la misma identidad release anterior. Firma y alineación del APK verificadas, AAB validado con bundletool.",
+      "estado": "VERIFICADO"
+    },
+    {
+      "campo": "Acceso a la app",
+      "regla": "Requiere registro en la API HTTPS e ingreso. El servidor valida credenciales y cada paciente accede a sus datos mediante un token.",
+      "estado": "DESCRITO"
+    },
+    {
+      "campo": "Seguridad de datos",
+      "regla": "Nombre, apellido, RUT, correo, teléfono, fecha de nacimiento, credenciales y citas se envían por HTTPS al servicio Railway. PostgreSQL conserva perfiles y citas. Contraseñas con scrypt y sal, tokens como hashes. La foto permanece local y Google Maps puede recibir solicitudes del mapa. Declaración final pendiente del titular de Play Console.",
+      "estado": "DECLARACION_TECNICA_PROPUESTA"
+    },
+    {
+      "campo": "Permisos",
+      "regla": "Internet, ubicación aproximada y precisa cuando se solicita, y captura de cámara mediante el sistema. La foto no se guarda automáticamente en la galería. Prueba física de cámara y ubicación pendiente.",
+      "estado": "DESCRITO"
+    },
+    {
+      "campo": "Eliminación de cuentas",
+      "regla": "DELETE /me exige sesión y contraseña y elimina cuenta, sesiones y citas del servidor. Falta la pantalla de eliminación para el usuario y cerrar las condiciones de publicación real.",
+      "estado": "IMPLEMENTACION_PARCIAL"
+    },
+    {
+      "campo": "Clasificación IARC y público objetivo",
+      "regla": "El titular debe responder los cuestionarios y definir el público objetivo. No se atribuye clasificación oficial a la ficha académica.",
+      "estado": "PENDIENTE_PLAY_CONSOLE"
+    },
+    {
+      "campo": "Publicación Google Play",
+      "regla": "Ficha académica preparada. Cuenta Play Console, declaraciones y revisión de la plataforma pendientes.",
+      "estado": "NO_ENVIADA"
+    }
+  ],
+  "fuentes": [
+    "https://support.google.com/googleplay/android-developer/answer/9859152?hl=es",
+    "https://support.google.com/googleplay/android-developer/answer/9866151?hl=es",
+    "https://support.google.com/googleplay/android-developer/answer/10144311?hl=es"
+  ],
+  "apiHttps": "https://agendadental-api-online-production.up.railway.app",
+  "baseCentral": "PostgreSQL en Railway",
+  "validacionTelefono": "Pendiente en Xiaomi Redmi 13C, Android 15, revisión 8.",
+  "pruebas": {
+    "cypressUnitariasAprobadas": 3,
+    "cypressE2EAprobadas": 3,
+    "vitestAprobadas": 178,
+    "jasmineKarmaAprobadas": 6,
+    "protractorE2EAprobadas": 8
+  }
+}

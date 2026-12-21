@@ -1,0 +1,52 @@
+{
+  "fechaUTC": "2026-12-14T18:54:36.758Z",
+  "cypress": "16.5.1",
+  "navegador": "electron",
+  "modo": "CYPRESS_RUN_SIN_VENTANA",
+  "pruebas": 6,
+  "aprobadas": 6,
+  "fallidas": 0,
+  "omitidas": 0,
+  "unitarias": 3,
+  "e2e": 3,
+  "demoraDisponibilidadMs": 1200,
+  "base": "PostgreSQL temporal en memoria",
+  "casos": [
+    {
+      "nombre": "U1 — Validación del usuario / acepta un usuario válido y rechaza espacios internos",
+      "estado": "passed",
+      "archivo": "pruebas-video\\unitarias\\01-usuario.cy.ts",
+      "errores": null
+    },
+    {
+      "nombre": "U2 — Validación de la contraseña / acepta una clave completa y rechaza una clave formada solo por números",
+      "estado": "passed",
+      "archivo": "pruebas-video\\unitarias\\02-clave.cy.ts",
+      "errores": null
+    },
+    {
+      "nombre": "U3 — Dígito verificador del RUT / acepta un RUT válido y rechaza el mismo cuerpo con dígito incorrecto",
+      "estado": "passed",
+      "archivo": "pruebas-video\\unitarias\\03-rut.cy.ts",
+      "errores": null
+    },
+    {
+      "nombre": "E1 — Ingreso del paciente / rechaza una clave incorrecta, permite corregirla y cerrar sesión",
+      "estado": "passed",
+      "archivo": "e2e\\src\\cypress\\01-ingreso.cy.ts",
+      "errores": null
+    },
+    {
+      "nombre": "E2 — Reserva y persistencia de la cita / habilita las horas sin pulsar Reservar y conserva la reserva al recargar",
+      "estado": "passed",
+      "archivo": "e2e\\src\\cypress\\02-reserva.cy.ts",
+      "errores": null
+    },
+    {
+      "nombre": "E3 — Cancelación de la cita / solicita confirmación y conserva el estado Cancelada al recargar",
+      "estado": "passed",
+      "archivo": "e2e\\src\\cypress\\03-cancelacion.cy.ts",
+      "errores": null
+    }
+  ]
+}

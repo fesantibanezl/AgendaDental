@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["jasmine", "node"],
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["src/**/*.e2e-spec.ts", "src/**/*.po.ts"],
+  "exclude": ["src/cypress/**"]
+}

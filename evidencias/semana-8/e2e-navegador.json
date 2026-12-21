@@ -1,0 +1,8 @@
+{
+  "navegador": "chrome",
+  "protractor": "7.0.0",
+  "angular": "21.2.25",
+  "viewportSolicitado": "430x932",
+  "sincronizacionAngular": false,
+  "chromeSinSandbox": true
+}

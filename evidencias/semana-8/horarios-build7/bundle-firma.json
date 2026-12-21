@@ -1,0 +1,15 @@
+﻿{
+    "fechaUTC":  "2026-12-13T21:25:43.5929435Z",
+    "appBundle":  "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\entregas\\semana-8\\AgendaDental-S8-v1.1.0-release.aab",
+    "version":  "1.1.0",
+    "versionCode":  7,
+    "appId":  "cl.duoc.agendadental",
+    "bytes":  10681019,
+    "sha256":  "4EA2B1A2CE2A1FDA220AA81BD946E3DE6EB08168033175472DC42400D8F71C40",
+    "compilacion":  "BUILD SUCCESSFUL",
+    "firma":  "JAR VERIFICADA con jarsigner -strict",
+    "algoritmo":  "SHA256withRSA / SHA-256",
+    "alias":  "agendadental-release",
+    "mismoCertificadoQueApk":  true,
+    "recursos":  "Produccion del paso 5; validacion adicional mediante bundletool"
+}

@@ -4,15 +4,31 @@ def clavesLocales = new Properties()
 def archivoLocal = rootProject.file('local.properties')
 if (archivoLocal.exists()) archivoLocal.withInputStream { clavesLocales.load(it) }
 
+// S8: config.xml es una entrada real de la compilación, no solo documentación.
+def lectorDistribucion = javax.xml.parsers.DocumentBuilderFactory.newInstance()
+lectorDistribucion.setFeature('http://apache.org/xml/features/disallow-doctype-decl', true)
+lectorDistribucion.setFeature('http://xml.org/sax/features/external-general-entities', false)
+lectorDistribucion.setFeature('http://xml.org/sax/features/external-parameter-entities', false)
+def distribucionXml = lectorDistribucion.newDocumentBuilder()
+    .parse(rootProject.file('../config.xml')).documentElement
+def preferenciasDistribucion = [:]
+def preferenciasXml = distribucionXml.getElementsByTagName('preference')
+for (int i = 0; i < preferenciasXml.length; i++) {
+    def preferencia = preferenciasXml.item(i)
+    preferenciasDistribucion[preferencia.getAttribute('name')] = preferencia.getAttribute('value')
+}
+
 android {
-    namespace = "io.ionic.starter"
+    namespace = "cl.duoc.agendadental"
     compileSdk = rootProject.ext.compileSdkVersion
+    // Permite probar el APK release firmado sin habilitar depuración en él.
+    testBuildType = project.findProperty('s7TestBuildType') ?: 'debug'
     defaultConfig {
-        applicationId "io.ionic.starter"
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
-        versionName "1.0.2"
+        applicationId distribucionXml.getAttribute('id')
+        minSdkVersion Integer.parseInt(preferenciasDistribucion['android-minSdkVersion'])
+        targetSdkVersion Integer.parseInt(preferenciasDistribucion['android-targetSdkVersion'])
+        versionCode Integer.parseInt(distribucionXml.getAttribute('android-versionCode'))
+        versionName distribucionXml.getAttribute('version')
         manifestPlaceholders = [GOOGLE_MAPS_API_KEY: clavesLocales.getProperty('GOOGLE_MAPS_ANDROID_KEY', '')]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

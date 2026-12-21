@@ -20,6 +20,7 @@ log.txt
 # Ionic
 /.ionic
 /www
+/android-s8-build-*/
 /platforms
 /plugins
 
@@ -31,6 +32,7 @@ log.txt
 
 # Node
 /node_modules
+/e2e/node_modules/
 npm-debug.log
 yarn-error.log
 
@@ -74,3 +76,13 @@ Thumbs.db
 /config/google-maps.local.json
 /src/assets/config/google-maps.json
 /android/.kotlin/
+/.firma/
+*.jks
+*.keystore
+*.p12
+*.credenciales.dpapi
+/backend/node_modules/
+/backend/.data/
+**/.env
+**/.env.local
+/src/assets/config/api.json

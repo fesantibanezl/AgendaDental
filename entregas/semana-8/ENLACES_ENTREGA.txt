@@ -1,0 +1,57 @@
+AGENDA DENTAL — SEMANA 8 — VERSION 1.1.0 (ANDROID 8)
+
+La revision 8 esta verificada localmente y pendiente de comprobacion en el telefono.
+El formulario de reserva identifica la revision: 1.1.0 · revision 8.
+Resumen del proyecto: docs/RESUMEN_PROYECTO.md.
+
+REPOSITORIO GITHUB:
+https://github.com/fesantibanezl/AgendaDental
+
+RAMA SEMANA-8:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8
+
+DESCARGA APK FIRMADO 1.1.0:
+https://github.com/fesantibanezl/AgendaDental/raw/refs/heads/semana-8/entregas/semana-8/AgendaDental-S8-v1.1.0-release.apk
+
+APP BUNDLE FIRMADO 1.1.0:
+https://github.com/fesantibanezl/AgendaDental/raw/refs/heads/semana-8/entregas/semana-8/AgendaDental-S8-v1.1.0-release.aab
+
+API HTTPS — ESTADO:
+https://agendadental-api-online-production.up.railway.app/health
+
+CÓDIGO DEL BACKEND:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/backend
+
+PRUEBAS E2E COMPLETAS:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src
+
+UNITARIAS CYPRESS DEL VIDEO:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/pruebas-video/unitarias
+
+E2E CYPRESS DEL VIDEO — CARPETA EXIGIDA POR EL ENCARGO:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/e2e/src/cypress
+
+MANUAL DE EJECUCION EN VISUAL STUDIO CODE Y CYPRESS:
+https://github.com/fesantibanezl/AgendaDental/blob/semana-8/entregas/semana-8/MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md
+
+EVIDENCIAS DE LA VERSIÓN 1.1.0:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/evidencias/semana-8/backend-v1.1.0
+
+EVIDENCIAS DE LA REVISION 8:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/evidencias/semana-8/horarios-build8
+
+FICHA, PRESENTACION, GUION Y PAQUETES:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/entregas/semana-8
+
+MANUAL ANDROID ACTUAL — REVISION 8 Y RAILWAY:
+https://github.com/fesantibanezl/AgendaDental/blob/semana-8/config/PRUEBA_EN_ANDROID.txt
+
+PAQUETES ANTERIORES 1.0.4 — ARCHIVO HISTORICO:
+https://github.com/fesantibanezl/AgendaDental/tree/semana-8/entregas/historico/semana-8-v1.0.4
+
+USO: instalar el APK release 1.1.0 y crear una cuenta con datos ficticios. Las cuentas anteriores locales no se convierten automáticamente en cuentas del servidor.
+
+Google Play: preparación académica; sin publicación en la tienda.
+Prueba completa en Xiaomi Redmi 13C Android 15: pendiente para revision 8.
+El video debe mostrar al menos una prueba unitaria en ejecucion. La ruta actual demuestra tres unitarias y tres E2E con npm.cmd run pruebas:video. Jasmine/Karma se conserva como alternativa.
+Grabacion, ZIP final y envio al AVA: pendientes.

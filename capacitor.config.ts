@@ -1,12 +1,23 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
+  appId: 'cl.duoc.agendadental',
   appName: 'AgendaDental',
-  webDir: 'www',
+  webDir: 'www/semana-8',
+  backgroundColor: '#eef6f5',
+  loggingBehavior: 'none',
   android: {
-    // Prototipo con API HTTP local; el manifest debug autoriza ese tráfico.
-    allowMixedContent: true,
+    // El ejecutor release puede usar una copia limpia del proyecto nativo.
+    path: process.env['AGENDADENTAL_ANDROID_DIR'] || 'android',
+    allowMixedContent: false,
+    webContentsDebuggingEnabled: false,
+    backgroundColor: '#eef6f5',
+  },
+  ios: {
+    contentInset: 'automatic',
+    preferredContentMode: 'mobile',
+    webContentsDebuggingEnabled: false,
+    backgroundColor: '#eef6f5',
   },
 };
 

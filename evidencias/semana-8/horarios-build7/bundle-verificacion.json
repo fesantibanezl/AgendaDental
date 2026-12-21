@@ -1,0 +1,16 @@
+{
+  "fechaUTC": "2026-12-13T21:26:39.610030+00:00",
+  "appId": "cl.duoc.agendadental",
+  "version": "1.1.0",
+  "versionCode": 7,
+  "apiHttps": "https://agendadental-api-online-production.up.railway.app",
+  "depurable": false,
+  "estructuraAppBundle": "APROBADA",
+  "archivosWebIgualesAlApkFirmado": 1511,
+  "archivosWebDiferentes": 0,
+  "clavesPrivadasEmpaquetadas": false,
+  "bundletool": "1.18.3: validate aprobado",
+  "sha256": "4ea2b1a2ce2a1fda220aa81bd946e3de6eb08168033175472dc42400d8f71c40",
+  "bytes": 10681019,
+  "resultado": "APROBADO"
+}

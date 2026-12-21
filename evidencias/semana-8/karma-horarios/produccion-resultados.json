@@ -1,0 +1,60 @@
+{
+  "apk": "1.1.0 / Android 7",
+  "interfaz": "Recursos de producción leídos directamente del APK; Chrome con emulación táctil Android",
+  "api": "PostgreSQL aislado en memoria, HTTPS local, demora 1200 ms",
+  "casos": [
+    {
+      "profesional": "camila",
+      "habilitado": true,
+      "horas": 18,
+      "sinPulsarReservar": true
+    },
+    {
+      "profesional": "diego",
+      "habilitado": true,
+      "horas": 18,
+      "sinPulsarReservar": true
+    },
+    {
+      "profesional": "valentina",
+      "habilitado": true,
+      "horas": 18,
+      "sinPulsarReservar": true
+    },
+    {
+      "profesional": "nicolas",
+      "habilitado": true,
+      "horas": 18,
+      "sinPulsarReservar": true
+    },
+    {
+      "profesional": "sofia",
+      "habilitado": true,
+      "horas": 18,
+      "sinPulsarReservar": true
+    }
+  ],
+  "aprobado": true,
+  "peticiones": [
+    {
+      "url": "/disponibilidad?profesionalId=camila&fecha=2027-01-03",
+      "status": 200
+    },
+    {
+      "url": "/disponibilidad?profesionalId=diego&fecha=2027-01-03",
+      "status": 200
+    },
+    {
+      "url": "/disponibilidad?profesionalId=valentina&fecha=2027-01-03",
+      "status": 200
+    },
+    {
+      "url": "/disponibilidad?profesionalId=nicolas&fecha=2027-01-03",
+      "status": 200
+    },
+    {
+      "url": "/disponibilidad?profesionalId=sofia&fecha=2027-01-03",
+      "status": 200
+    }
+  ]
+}

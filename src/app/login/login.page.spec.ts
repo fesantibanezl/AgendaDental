@@ -27,10 +27,10 @@ describe('validación y resultado del login', () => {
   });
 
   it.each([
-    ['', 'Turno2026!'], ['ab', 'Turno2026!'], ['abcdefghi', 'Turno2026!'],
-    ['ana 01', 'Turno2026!'], ['ana_01', 'Turno2026!'], ['Ana01', ''],
+    ['', 'ClaveUnit2026!'], ['ab', 'ClaveUnit2026!'], ['abcdefghi', 'ClaveUnit2026!'],
+    ['ana 01', 'ClaveUnit2026!'], ['ana_01', 'ClaveUnit2026!'], ['Ana01', ''],
     ['Ana01', 'Ab1!'], ['Ana01', 'A'.repeat(20) + 'a1!'],
-    ['Ana01', 'turno2026!'], ['Ana01', 'Turno2026'], ['Ana01', ' Turno2026!'],
+    ['Ana01', 'turno2026!'], ['Ana01', 'Turno2026'], ['Ana01', ' ClaveUnit2026!'],
   ])('impide autenticar un formato inválido (%s)', async (usuario, clave) => {
     pagina.usuario = usuario;
     pagina.clave = clave;
@@ -54,9 +54,9 @@ describe('validación y resultado del login', () => {
 
   it('elimina espacios externos del usuario sin modificar la contraseña y abre Inicio', async () => {
     pagina.usuario = '  Dental07  ';
-    pagina.clave = 'Turno2026!';
+    pagina.clave = 'ClaveUnit2026!';
     await pagina.ingresar();
-    expect(ingresar).toHaveBeenCalledWith('Dental07', 'Turno2026!');
+    expect(ingresar).toHaveBeenCalledWith('Dental07', 'ClaveUnit2026!');
     expect(navigateRoot).toHaveBeenCalledWith(['/home'], { replaceUrl: true });
     expect(pagina.clave).toBe('');
   });
@@ -77,7 +77,7 @@ describe('validación y resultado del login', () => {
     await pagina.ingresar();
     expect(pagina.error()).toContain('no coinciden');
     expect(navigateRoot).not.toHaveBeenCalled();
-    pagina.clave = 'Turno2026!';
+    pagina.clave = 'ClaveUnit2026!';
     expect(pagina.error()).toBe('');
   });
 
@@ -86,7 +86,7 @@ describe('validación y resultado del login', () => {
     [new Error('Fallo de procesamiento de prueba'), 'procesar el acceso'],
   ])('distingue el fallo operativo de las credenciales incorrectas', async (error, mensaje) => {
     ingresar.mockRejectedValue(error);
-    pagina.usuario = 'Dental07'; pagina.clave = 'Turno2026!';
+    pagina.usuario = 'Dental07'; pagina.clave = 'ClaveUnit2026!';
     await pagina.ingresar();
     expect(pagina.error()).toContain(mensaje);
     expect(pagina.enviando()).toBe(false);
@@ -95,16 +95,16 @@ describe('validación y resultado del login', () => {
 
   it('informa si la sesión se abrió pero falló la navegación', async () => {
     navigateRoot.mockResolvedValue(false);
-    pagina.usuario = 'Dental07'; pagina.clave = 'Turno2026!';
+    pagina.usuario = 'Dental07'; pagina.clave = 'ClaveUnit2026!';
     await pagina.ingresar();
     expect(pagina.error()).toContain('La sesión se inició');
-    expect(pagina.clave).toBe('Turno2026!');
+    expect(pagina.clave).toBe('ClaveUnit2026!');
   });
 
   it('bloquea envíos repetidos y rehabilita el formulario al terminar', async () => {
     let resolver!: (valor: boolean) => void;
     ingresar.mockImplementation(() => new Promise<boolean>(resolve => { resolver = resolve; }));
-    pagina.usuario = 'Dental07'; pagina.clave = 'Turno2026!';
+    pagina.usuario = 'Dental07'; pagina.clave = 'ClaveUnit2026!';
     const primero = pagina.ingresar();
     await pagina.ingresar();
     expect(ingresar).toHaveBeenCalledTimes(1);
@@ -115,7 +115,7 @@ describe('validación y resultado del login', () => {
   });
 
   it('al volver al acceso limpia la contraseña y los estados de error anteriores', async () => {
-    pagina.usuario = 'Dental07'; pagina.clave = 'Turno2026!';
+    pagina.usuario = 'Dental07'; pagina.clave = 'ClaveUnit2026!';
     pagina.formulario.markAllAsTouched(); pagina.error.set('Mensaje anterior');
     pagina.ionViewWillEnter();
     expect(pagina.clave).toBe('');

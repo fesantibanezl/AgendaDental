@@ -1,0 +1,31 @@
+{
+  "fechaUTC": "2026-12-13T20:32:36.351Z",
+  "api": "https://agendadental-api-online-production.up.railway.app",
+  "version": "1.1.0",
+  "resultado": "APROBADO",
+  "verificaciones": [
+    "HTTPS y PostgreSQL disponibles",
+    "Agenda protegida sin sesión",
+    "Registro de paciente 1",
+    "Autenticación remota de paciente 1",
+    "Registro de paciente 2",
+    "Autenticación remota de paciente 2",
+    "Contraseña incorrecta rechazada",
+    "Dos solicitudes simultáneas confirman una sola reserva",
+    "Cada paciente consulta solo sus propias citas",
+    "Disponibilidad compartida entre clientes",
+    "Cancelación ajena rechazada",
+    "Cancelación propia confirmada",
+    "Horario liberado después de cancelar",
+    "Perfil editable sin cambiar identidad ni elevar permisos",
+    "Cierre de sesión remoto",
+    "Token revocado rechazado",
+    "Datos conservados al ingresar nuevamente",
+    "Cuenta ficticia y reservas eliminadas",
+    "Sesión eliminada junto con la cuenta ficticia",
+    "Cuenta ficticia y reservas eliminadas",
+    "Sesión eliminada junto con la cuenta ficticia",
+    "Preflight CORS del contenedor Android https://localhost aprobado"
+  ],
+  "datosDePruebaEliminados": true
+}

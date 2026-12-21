@@ -1,0 +1,37 @@
+{
+  "fechaUTC": "2026-12-13T20:45:07.705613+00:00",
+  "version": "1.1.0",
+  "versionCode": 6,
+  "rama": "semana-8",
+  "api": "https://agendadental-api-online-production.up.railway.app",
+  "railway": {
+    "projectId": "c6ec32b1-337c-4412-b433-0505adb6e7b8",
+    "environmentId": "b25ecb1b-b7f3-449d-9d8d-c5affda0215a",
+    "apiServiceId": "b92f889c-2b31-450c-9446-2f86f6e0c70e",
+    "databaseServiceId": "eef4dad2-b916-47de-b941-0e461396b8fa",
+    "runtime": "Bun 1.4.4, Railway Function generada desde la misma API Express",
+    "database": "PostgreSQL 18 con volumen privado de 500MB",
+    "despliegue": "SUCCESS",
+    "vinculacionGitHubRailway": "No conectada; GitHub no despliega la Function automaticamente"
+  },
+  "verificaciones": {
+    "unitarias": 167,
+    "backendPostgreSQL": 16,
+    "e2eNavegador": 8,
+    "httpsFuncionales": 21,
+    "corsAndroid": "APROBADO",
+    "backendDependenciasProduccionAlertasConocidas": 0,
+    "apk": "COMPILADO_FIRMADO_VERIFICADO",
+    "aab": "FIRMADO_VALIDADO",
+    "recursosWebCoincidentesApkAab": 1511
+  },
+  "pendiente": [
+    "Prueba completa del APK 1.1.0 en telefono, incluida camara y ubicacion",
+    "Actualizar PPT, ficha y guion a 1.1.0 antes de la entrega final"
+  ],
+  "mejorasPosteriores": [
+    "Pantalla de eliminacion de cuenta (endpoint implementado)",
+    "Recuperacion de contrasena",
+    "Administracion remota de profesionales"
+  ]
+}

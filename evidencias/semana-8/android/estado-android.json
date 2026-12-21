@@ -1,0 +1,14 @@
+{
+  "fechaUTC": "2026-12-11T14:53:20.031Z",
+  "apk": "AgendaDental-S8-v1.0.4-release.apk",
+  "apkSha256": "33B5A303D6964FC6BDD5CFE4C9C8631BB1FC3D485C70BEDE513D27358FC69935",
+  "androidApi": 36,
+  "webview": "134.0.6998.135",
+  "instalacion": "SUCCESS",
+  "inicioActividad": "am start -W: Status ok",
+  "recorridos": "NO_APROBADOS_POR_INESTABILIDAD_DEL_EMULADOR",
+  "evidenciaFallo": "Captura de Process system isn’t responding y resultado-preparar.json",
+  "telefonoFisico": "PENDIENTE_CONFIRMACION_USUARIO",
+  "respuestaUsuario": "Lo probaré y te confirmo",
+  "camaraUbicacionNoVerificadasEnEstaRevision": true
+}

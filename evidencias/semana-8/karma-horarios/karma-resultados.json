@@ -1,0 +1,52 @@
+{
+  "inicio": "2026-12-13T23:18:23.348Z",
+  "fin": "2026-12-13T23:18:27.774Z",
+  "jasmine": "5.13.0",
+  "karma": "6.4.4",
+  "pruebas": 5,
+  "aprobadas": 5,
+  "fallidas": 0,
+  "aprobado": true,
+  "casos": [
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dra. Camila Andrea Fuentes Rojas después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 401,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dr. Diego Andrés Morales Soto después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 85,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dra. Valentina Isabel Rojas Pérez después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 84,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dr. Nicolás Alejandro Herrera Díaz después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 102,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    },
+    {
+      "nombre": "Reserva de cita — regresión del selector de horas / habilita las horas de Dra. Sofía Belén Muñoz Castro después de elegir la fecha, sin pulsar Reservar",
+      "aprobado": true,
+      "omitido": false,
+      "duracionMs": 96,
+      "errores": [],
+      "navegador": "Chrome Headless 158.0.0.0 (Windows 10)"
+    }
+  ]
+}

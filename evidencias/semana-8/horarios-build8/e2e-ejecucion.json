@@ -1,0 +1,10 @@
+{
+  "codigo": 0,
+  "fin": "2026-12-14T00:06:09.450Z",
+  "app": "http://127.0.0.1:8177",
+  "api": "http://127.0.0.1:3177",
+  "baseDePrueba": "PostgreSQL embebido aislado en memoria",
+  "driver": "C:\\Users\\slfel\\.cache\\selenium\\chromedriver\\win64\\158.0.8127.88\\chromedriver.exe",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "demoraDisponibilidadMs": 1200
+}

@@ -1,0 +1,138 @@
+{
+  "fechaUTC": "2026-12-14T19:04:15.012360+00:00",
+  "rama": "semana-8",
+  "version": "1.1.0",
+  "versionCode": 8,
+  "fuentesRubricaInstruccionesGuia": [
+    {
+      "archivo": "PGY4221_Exp3_guia_de_aprendizaje_S8.docx",
+      "sha256": "15BA03CBCC7CA92D29BDB096031DD02E17B4314225911E41834979F6E0388981"
+    },
+    {
+      "archivo": "PGY4221_Exp3_instrucciones_específicas_actividad_con_encargo_S8.docx",
+      "sha256": "2AE3D62FDA552DBD809B3CD3002CEF5245A09524A6627E298B9B0275A66C4DE5"
+    },
+    {
+      "archivo": "PGY4221_Exp3_rubrica_actividad_con_encargo_S8.docx",
+      "sha256": "BE244477E89917F11DA22608A098225EEB9E9381E4A02E2000C5B48966D12A73"
+    }
+  ],
+  "criteriosContrastados": 7,
+  "puntosRubrica": 100,
+  "presentacion": {
+    "diapositivas": 14,
+    "reimportadaTrasGuardar": true,
+    "revisadasVisualmente": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "estructuraGeometriaFuentes": "APROBADO",
+    "notasCoherentesConCypress": true
+  },
+  "ficha": {
+    "paginas": 5,
+    "revisadasVisualmente": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "caracteres": {
+      "nombre": 12,
+      "breve": 65,
+      "completa": 852
+    }
+  },
+  "pruebas": {
+    "cypressUnitarias": 3,
+    "cypressE2E": 3,
+    "aprobadas": 6,
+    "fallidas": 0,
+    "omitidas": 0,
+    "rutaExigidaE2E": "e2e/src/cypress",
+    "tiposCypressYProtractor": "APROBADO"
+  },
+  "enlacesLocalesVerificados": 38,
+  "apiPublica": {
+    "fechaUTC": "2026-12-14T19:00:12.3774778Z",
+    "url": "https://agendadental-api-online-production.up.railway.app/health",
+    "estado": "ok",
+    "version": "1.1.0"
+  },
+  "proyectoAVA": {
+    "e2eExcluido": true,
+    "nodeModulesExcluido": true,
+    "clavesPrivadasExcluidas": true
+  },
+  "paquetes": {
+    "sinCambios": true,
+    "archivos": {
+      "AgendaDental-S8-v1.1.0-release.apk": "490A4F3B01B46428E6D1B3A175645A3598B2A87FCA3267E709F7BB9413B698ED",
+      "AgendaDental-S8-v1.1.0-unsigned.apk": "D62A38BA4CE8F1F133E700F05363559C3AF9C07225557A7DE3859319C2CBA59A",
+      "AgendaDental-S8-v1.1.0-release.aab": "027B8DB57A7F42FDEEB4AD3889ABD933607B9193EF71EA7DED37AA2FDBFC1406"
+    }
+  },
+  "pendientes": [
+    "Confirmación física Redmi 13C Android 15",
+    "Grabación del video",
+    "ZIP final con PPT y video",
+    "Envío al AVA"
+  ],
+  "googlePlay": "NO_ENVIADA",
+  "calificacion": "Corresponde al docente",
+  "artefactos": [
+    {
+      "archivo": "AgendaDental_Semana_8_Felipe_Santibanez.pptx",
+      "bytes": 2288334,
+      "sha256": "2FC3549B92EE2A7C51786AF62DFD018135EF0E46C0EEFA61AA3D19CB33CE5AA1"
+    },
+    {
+      "archivo": "Guion_presentacion_AgendaDental_S8.md",
+      "bytes": 14960,
+      "sha256": "8B99F11238C9D1225CDFE5E72DB170ED81F101D45B5015D63A94EA61E462C58A"
+    },
+    {
+      "archivo": "MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md",
+      "bytes": 14957,
+      "sha256": "7F4D5F6C0A737F7EC71DC788D2B2E2FB63BD290DFF6A0FFD0BD3A835FA9C7B13"
+    },
+    {
+      "archivo": "MATRIZ_RUBRICA_S8.md",
+      "bytes": 6819,
+      "sha256": "AF6A7758F0F3103D492169AE6BA33F7E66B3DBACBCFDB9971351751899A57799"
+    },
+    {
+      "archivo": "Ficha_Play_Store_AgendaDental_S8.docx",
+      "bytes": 174650,
+      "sha256": "A8EFF0E21ACEF28989AF89746E2DB62EA22244186266B02C69DF3CB9D1A6FEB7"
+    },
+    {
+      "archivo": "Formulario_Validacion_Play_Store_S8.json",
+      "bytes": 4696,
+      "sha256": "43A5BF5B0339C64299C0F4251BEE74751CDE4B457E9A82BD13B98578991382B7"
+    },
+    {
+      "archivo": "ENLACES_ENTREGA.txt",
+      "bytes": 2660,
+      "sha256": "783A1391905BC4CA03B950F56862080837BDCD2A67215264362FB7034721D2A4"
+    },
+    {
+      "archivo": "README.md",
+      "bytes": 6669,
+      "sha256": "A3567D0F5A0D261D73A62A2E507FB39C317CFBCE70C92D529DB437AE6A9428ED"
+    }
+  ]
+}

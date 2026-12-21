@@ -1,0 +1,11 @@
+{
+  "inicio": "2026-12-13T19:39:43.951Z",
+  "fin": "2026-12-13T19:40:38.191Z",
+  "comando": "npm run test:s8",
+  "codigo": 0,
+  "pruebas": 167,
+  "aprobadas": 167,
+  "fallidas": 0,
+  "omitidas": 0,
+  "aprobado": true
+}

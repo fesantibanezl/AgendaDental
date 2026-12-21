@@ -1,0 +1,56 @@
+{
+  "fase": "persistencia",
+  "paquete": "cl.duoc.agendadental",
+  "androidApi": 36,
+  "modelo": "sdk_gphone64_x86_64",
+  "depurable": false,
+  "metodo": "Instrumentation sobre APK release; eventos de interfaz en WebView y cámara nativa; SQLite leído sin sustituir plugins",
+  "sesionRecuperadaTrasForceStop": true,
+  "sqlite": {
+    "motor": "SQLite Android real",
+    "archivo": "databases\/agendadental.db",
+    "bytes": 122880,
+    "integridad": "ok",
+    "citasConfirmadas": 1,
+    "consultasMs": [
+      0.2804,
+      0.178,
+      0.185,
+      0.2504,
+      0.1839,
+      0.1727,
+      0.2253,
+      0.2555,
+      0.1616,
+      0.1582,
+      0.1455,
+      0.151,
+      0.1673,
+      0.1514,
+      0.5798,
+      0.825,
+      0.1185,
+      0.1007,
+      0.141,
+      0.1099
+    ]
+  },
+  "perfilConservadoTrasForceStop": true,
+  "fotoConservadaTrasForceStop": true,
+  "aprobado": true,
+  "metricas": [
+    {
+      "nombre": "aperturaHastaInterfazMs",
+      "ms": 5566
+    },
+    {
+      "nombre": "abrirCitasPersistidasMs",
+      "ms": 3069
+    },
+    {
+      "nombre": "ingresoCuentaRegistradaMs",
+      "ms": 886
+    }
+  ],
+  "duracionTotalMs": 14563
+}

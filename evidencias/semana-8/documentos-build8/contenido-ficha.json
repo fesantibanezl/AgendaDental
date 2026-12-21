@@ -1,0 +1,5 @@
+{
+  "nombre": "AgendaDental",
+  "descripcionBreve": "Organiza citas de demostración y consulta profesionales dentales.",
+  "descripcionCompleta": "AgendaDental reúne en una misma aplicación la reserva y la consulta de citas dentales. Elige una prestación, revisa los profesionales disponibles y organiza tus próximos horarios.\n\nDesde Mis citas puedes consultar tus reservas y cancelarlas con confirmación. La agenda compartida en el servidor evita que dos pacientes ocupen el mismo horario.\n\nConsulta las fichas del equipo, su experiencia y certificaciones. En Mi perfil puedes actualizar tus datos y guardar una fotografía en este dispositivo. Mi ubicación permite consultar tus coordenadas.\n\nPara iniciar sesión, consultar disponibilidad y guardar cambios necesitas conexión. La cámara y la ubicación requieren los permisos correspondientes.\n\nEsta es una versión académica de demostración con datos ficticios. No permite reservar atenciones en una clínica real ni ofrece diagnóstico o tratamiento."
+}

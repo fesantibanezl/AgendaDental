@@ -1,0 +1,22 @@
+﻿{
+    "fechaUTC":  "2026-12-11T05:57:10.6332247Z",
+    "apk":  "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\entregas\\semana-8\\AgendaDental-S8-v1.0.4-release.apk",
+    "bytes":  13697932,
+    "sha256":  "33B5A303D6964FC6BDD5CFE4C9C8631BB1FC3D485C70BEDE513D27358FC69935",
+    "version":  "1.0.4",
+    "versionCode":  5,
+    "mismaIdentidadQueSemana7":  true,
+    "claveExistenteReutilizada":  true,
+    "alias":  "agendadental-release",
+    "algoritmo":  "RSA 3072 / SHA256withRSA",
+    "validezDias":  10000,
+    "esquemasVerificados":  [
+                                "v2",
+                                "v3"
+                            ],
+    "alineacion":  "16 KiB para bibliotecas nativas, 4 bytes para otros datos",
+    "firma":  "VERIFICADA",
+    "clavePrivada":  "C:\\Users\\slfel\\Documents\\ChatGPT\\desarrollo de aplicaciones\\AgendaDental\\.firma\\agendadental-release.p12",
+    "credenciales":  "Protegidas por DPAPI; solo la cuenta Windows que las creó puede descifrarlas",
+    "certificadoPublico":  "certificado-publico.pem"
+}

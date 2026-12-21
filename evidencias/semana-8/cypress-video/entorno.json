@@ -1,0 +1,52 @@
+{
+  "fechaUTC": "2026-12-14T19:04:15.012360+00:00",
+  "versionApp": "1.1.0",
+  "versionCode": 8,
+  "herramienta": "Cypress",
+  "versionCypress": "16.5.1",
+  "navegador": "electron",
+  "comandoInteractivo": "npm.cmd run pruebas:video",
+  "comandoVerificacion": "npm.cmd run pruebas:video:verificar",
+  "unitariasAprobadas": 3,
+  "e2eAprobadas": 3,
+  "fallidas": 0,
+  "typescript": "APROBADO",
+  "puertosCerradosAlTerminar": [
+    3177,
+    8177
+  ],
+  "manual": {
+    "archivo": "entregas/semana-8/MANUAL_PRUEBAS_VIDEO_VSCODE_CYPRESS.md",
+    "sha256": "7F4D5F6C0A737F7EC71DC788D2B2E2FB63BD290DFF6A0FFD0BD3A835FA9C7B13"
+  },
+  "casos": [
+    {
+      "archivo": "pruebas-video/unitarias/01-usuario.cy.ts",
+      "sha256": "DA1671B67A8E33F552F1D356E49D77CE4DC8E07A6AAB026B76C342EA2FD93AE3"
+    },
+    {
+      "archivo": "pruebas-video/unitarias/02-clave.cy.ts",
+      "sha256": "EEC7ADD4696ECF66273FE1C2A2212ED3F3EC8E182A1734B2BE01DA3E61BAF08A"
+    },
+    {
+      "archivo": "pruebas-video/unitarias/03-rut.cy.ts",
+      "sha256": "8100D2D4166000D6C3B3F6E276BB7AFEB909779769AD5F84B4BBFD89ACEDFA3E"
+    },
+    {
+      "archivo": "e2e/src/cypress/01-ingreso.cy.ts",
+      "sha256": "9DE20294F1060E6CC8094AEBC3952226B5371C6532C358EA24F07BC1704AA990"
+    },
+    {
+      "archivo": "e2e/src/cypress/02-reserva.cy.ts",
+      "sha256": "5C01881F6D1101FACB81FBC85CDFD44142D5836B4ED770FC59B4601D53997DC4"
+    },
+    {
+      "archivo": "e2e/src/cypress/03-cancelacion.cy.ts",
+      "sha256": "EC6EA8241AD552CCCF8095B1B2E44A45A05334C0D7656D15C56E6A0EE36F08B4"
+    }
+  ],
+  "videoGrabado": false,
+  "validacionFisicaAndroid": "PENDIENTE_CONFIRMACION_USUARIO",
+  "alcance": "Suite adicional del video. Código de aplicación y APK/AAB sin cambios.",
+  "rutaE2E": "e2e/src/cypress"
+}

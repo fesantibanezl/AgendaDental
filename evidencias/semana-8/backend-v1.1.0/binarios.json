@@ -1,0 +1,22 @@
+{
+  "version": "1.1.0",
+  "versionCode": 6,
+  "api": "https://agendadental-api-online-production.up.railway.app",
+  "artefactos": [
+    {
+      "archivo": "AgendaDental-S8-v1.1.0-release.aab",
+      "bytes": 10680849,
+      "sha256": "22346d17b61e228fb21ca628683a307df3560b9696a32d574cad43083cf9beca"
+    },
+    {
+      "archivo": "AgendaDental-S8-v1.1.0-release.apk",
+      "bytes": 13722975,
+      "sha256": "db7627a1a800f23cd77a20c9dbbbc66c8f044452dc56940ffdd417b2ebcf2d37"
+    },
+    {
+      "archivo": "AgendaDental-S8-v1.1.0-unsigned.apk",
+      "bytes": 13511828,
+      "sha256": "4196e8e58e1b2428207f871e55750b1b5ed0d4833529283cd7cfb16c9ea0fc02"
+    }
+  ]
+}

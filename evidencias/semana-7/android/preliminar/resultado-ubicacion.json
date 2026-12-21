@@ -1,0 +1,26 @@
+{
+  "fase": "ubicacion",
+  "paquete": "cl.duoc.agendadental",
+  "androidApi": 36,
+  "modelo": "sdk_gphone64_x86_64",
+  "depurable": false,
+  "metodo": "Instrumentation sobre APK release; eventos de interfaz en WebView y cámara nativa; SQLite leído sin sustituir plugins",
+  "ubicacionAndroid": true,
+  "coordenadasDePrueba": "-33.4372,-70.6506 (simuladas por el emulador)",
+  "seguimientoActivo": true,
+  "mapaVisible": true,
+  "textoPantalla": "Mi ubicación\nINICIO\nMi ubicación\n\nConsulta tu posición actual en el mapa. El seguimiento se detiene al salir de esta página.\n\nUbicación actual\n\nLatitud: -33,437198\nLongitud: -70,650598\n\nPrecisión aproximada: 5 metros.\nÚltima actualización: 15:43:27\n\nUbicación en actualización.\n\nACTUALIZAR UBICACIÓN",
+  "seguimientoReiniciadoAlVolver": true,
+  "aprobado": true,
+  "metricas": [
+    {
+      "nombre": "aperturaHastaInterfazMs",
+      "ms": 4282
+    },
+    {
+      "nombre": "geolocalizacionNativaHastaCoordenadasMs",
+      "ms": 10019
+    }
+  ],
+  "duracionTotalMs": 26534
+}

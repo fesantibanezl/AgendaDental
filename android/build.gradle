@@ -24,6 +24,15 @@ allprojects {
     }
 }
 
+// Mantiene también los resultados de plugins dentro del proyecto nativo activo.
+// Las dependencias de node_modules se comparten como fuente, sin reutilizar sus
+// directorios build anteriores, que pueden estar abiertos por otra compilación.
+subprojects { subproyecto ->
+    if (subproyecto.name != 'app') {
+        subproyecto.layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("plugins/${subproyecto.name}"))
+    }
+}
+
 task clean(type: Delete) {
     delete rootProject.buildDir
 }

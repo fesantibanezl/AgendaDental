@@ -6,6 +6,18 @@ import { vi } from 'vitest';
 import { ABRIR_CONEXION } from './conexion';
 import { MotorWeb } from './motor-sql';
 import { StorageService } from './storage.service';
+import { DBTask } from './dbtask.service';
+import { verificarClave } from './credenciales';
+import type { PerfilPaciente } from '../acceso/sesion.service';
+
+// Datos exclusivos de pruebas: nunca se importan desde la aplicación.
+export async function crearCuentaPrueba(
+  perfil: PerfilPaciente = { usuario: 'dental07', nombre: 'Paciente', apellido: 'Demo', correo: 'paciente@example.com' },
+  clave = 'ClaveUnit2026!',
+): Promise<void> {
+  const sal = Array.from(crypto.getRandomValues(new Uint8Array(16)));
+  await TestBed.inject(DBTask).crearCuenta(perfil, { sal, verificador: await verificarClave(clave, sal) });
+}
 
 export class StoragePrueba {
   readonly datos = new Map<string, unknown>();
