@@ -45,6 +45,13 @@ describe('agenda confirmada por el servidor',()=>{
     pedir.mockRejectedValue(new ErrorServidor(0,'SIN_CONEXION','Sin conexión'));
     await expect(servicio.sincronizar()).rejects.toThrow();expect(servicio.sinConexion()).toBe(true);expect(servicio.misCitas()).toEqual([cita]);
   });
+  it('lee la última copia ante un 404 de la consulta sin tratarlo como desconexión', async () => {
+    pedir.mockRejectedValue(new ErrorServidor(404, 'NO_ENCONTRADO', 'No encontrado'));
+    await expect(servicio.sincronizar()).rejects.toMatchObject({ estado: 404 });
+    expect(servicio.usandoCopia()).toBe(true);
+    expect(servicio.sinConexion()).toBe(false);
+    expect(servicio.misCitas()).toEqual([cita]);
+  });
   it('cancela en el servidor y refleja su respuesta',async()=>{
     pedir.mockResolvedValueOnce([cita]);await servicio.sincronizar();
     pedir.mockResolvedValueOnce({...cita,estado:'Cancelada'});expect(await servicio.cancelar('cita1')).toBe(true);

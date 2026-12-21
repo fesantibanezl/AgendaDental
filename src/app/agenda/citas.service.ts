@@ -11,19 +11,27 @@ export class CitasService {
   private readonly servidor = inject(ServidorService);
   private readonly citas = signal<Cita[]>([]);
   readonly sinConexion = signal(false);
+  readonly usandoCopia = signal(false);
   readonly misCitas = computed(() => this.citas().filter(c => c.usuario === this.sesion.perfil()?.usuario).sort((a,b) => (a.fecha+a.hora).localeCompare(b.fecha+b.hora)));
   async sincronizar(): Promise<void> {
     const usuario = this.sesion.perfil()?.usuario;
+    this.sinConexion.set(false);
+    this.usandoCopia.set(false);
     if (!usuario) { this.citas.set([]); return; }
     try {
       const citas = await this.servidor.pedir<Cita[]>('/citas');
       if (this.sesion.perfil()?.usuario !== usuario) return;
-      this.citas.set(citas); this.sinConexion.set(false);
+      this.citas.set(citas);
       await this.db.guardarCacheRemota(usuario, 'citas', citas);
     } catch (error) {
-      if (error instanceof ErrorServidor && error.codigo === 'SIN_CONEXION' && this.sesion.perfil()?.usuario === usuario) {
-        this.citas.set(await this.db.leerCacheRemota<Cita[]>(usuario, 'citas') || []);
-        this.sinConexion.set(true);
+      if (error instanceof ErrorServidor && (error.codigo === 'SIN_CONEXION' || error.estado === 404) &&
+          this.sesion.perfil()?.usuario === usuario) {
+        const copia = await this.db.leerCacheRemota<Cita[]>(usuario, 'citas');
+        if (this.sesion.perfil()?.usuario === usuario) {
+          this.citas.set(copia ?? []);
+          this.sinConexion.set(error.codigo === 'SIN_CONEXION');
+          this.usandoCopia.set(copia != null);
+        }
       }
       throw error;
     }

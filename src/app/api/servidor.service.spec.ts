@@ -26,18 +26,31 @@ describe('transporte autenticado y revocación',()=>{
   });
   it('un login público no envía credenciales de la sesión anterior',async()=>{
     fetchMock.mockResolvedValue(response({...credencial,perfil}));
-    expect(await servicio.ingresar('ana01','Prueba2026!')).toBe(true);
+    expect(await servicio.ingresar('ana01','fixture-unitario')).toBe(true);
     expect(fetchMock.mock.calls[0][1].headers.Authorization).toBeUndefined();
     expect(segura.guardar).toHaveBeenCalledWith(credencial);
   });
   it('no informa una sesión persistida si falla el almacenamiento seguro',async()=>{
     fetchMock.mockResolvedValue(response({...credencial,perfil}));segura.guardar.mockRejectedValue(new Error('Almacén cerrado'));
-    await expect(servicio.ingresar('ana01','Prueba2026!')).rejects.toThrow('Almacén cerrado');
+    await expect(servicio.ingresar('ana01','fixture-unitario')).rejects.toThrow('Almacén cerrado');
     expect(servicio.perfil()).toBeNull();expect(fetchMock.mock.calls[1][0]).toContain('/auth/logout');
   });
   it('una desconexión no repite automáticamente las escrituras',async()=>{
     fetchMock.mockRejectedValue(new Error('Offline'));await expect(servicio.pedir('/citas','POST',{})).rejects.toMatchObject({codigo:'SIN_CONEXION'});
     expect(fetchMock).toHaveBeenCalledOnce();
+  });
+  it('mantiene accesible el perfil de la sesión vigente cuando se pierde la conexión', async () => {
+    await servicio.verificar();
+    fetchMock.mockRejectedValue(new Error('Offline'));
+    await expect(servicio.verificar()).resolves.toMatchObject({ usuario: 'ana01' });
+  });
+  it('una credencial almacenada sin un perfil validado no abre la sesión sin conexión', async () => {
+    fetchMock.mockRejectedValue(new Error('Offline'));
+    await expect(servicio.verificar()).resolves.toBeNull();
+  });
+  it('conserva el estado HTTP si la respuesta de error no contiene JSON', async () => {
+    fetchMock.mockResolvedValue(new Response('<h1>No encontrado</h1>', { status: 404 }));
+    await expect(servicio.pedir('/citas')).rejects.toMatchObject({ estado: 404 });
   });
   it('una consulta pendiente no vuelve a activar la cuenta después del cierre',async()=>{
     let resolver!:(r:unknown)=>void;fetchMock.mockReturnValueOnce(new Promise(r=>resolver=r));

@@ -1,7 +1,7 @@
 ﻿param([string]$Salida)
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
-if (-not $Salida) { $Salida = Join-Path (Split-Path -Parent $raiz) 'SEMANA 8/ARCHIVOS COMPLEMENTARIOS/configuracion' }
+if (-not $Salida) { $Salida = Join-Path $raiz 'tmp/configuracion' }
 New-Item -ItemType Directory -Path $Salida -Force | Out-Null
 [xml]$xml = Get-Content -LiteralPath (Join-Path $raiz 'config.xml') -Raw -Encoding utf8
 $widget = $xml.DocumentElement

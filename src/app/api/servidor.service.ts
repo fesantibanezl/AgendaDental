@@ -54,12 +54,15 @@ export class ServidorService {
     } catch { throw new ErrorServidor(0, 'SIN_CONEXION', 'No pudimos conectar con el servidor. Comprueba tu conexión e inténtalo nuevamente.'); }
     if (autenticada && revision !== this.revision) throw new ErrorServidor(401, 'SESION_CAMBIADA', 'La cuenta activa cambió. Vuelve a abrir esta pantalla.');
     if (response.status === 204) return undefined as T;
-    const body = await response.json() as { codigo?: string; mensaje?: string };
     if (!response.ok) {
+      const body = await response.json().catch(() => null) as { codigo?: string; mensaje?: string } | null;
+      if (autenticada && revision !== this.revision) throw new ErrorServidor(401, 'SESION_CAMBIADA', 'La cuenta activa cambió. Vuelve a abrir esta pantalla.');
       if (response.status === 401 && autenticada) await this.olvidar();
-      throw new ErrorServidor(response.status, body.codigo || 'ERROR_SERVIDOR', body.mensaje || 'No pudimos completar la operación.');
+      throw new ErrorServidor(response.status, body?.codigo || 'ERROR_SERVIDOR', body?.mensaje || 'No pudimos completar la operación.');
     }
-    return body as T;
+    const body = await response.json() as T;
+    if (autenticada && revision !== this.revision) throw new ErrorServidor(401, 'SESION_CAMBIADA', 'La cuenta activa cambió. Vuelve a abrir esta pantalla.');
+    return body;
   }
   async ingresar(usuario: string, clave: string): Promise<boolean> {
     try {
@@ -80,11 +83,19 @@ export class ServidorService {
   async verificar(): Promise<PerfilPaciente | null> {
     await this.preparar();
     if (!this.credencial) return null;
+    const revision = this.revision;
     try {
       const result = await this.pedir<PerfilPaciente>('/me');
       this.perfil.set(result);
       return result;
-    } catch (error) { if (error instanceof ErrorServidor && error.estado === 401) return null; throw error; }
+    } catch (error) {
+      if (error instanceof ErrorServidor && error.estado === 401) return null;
+      if (error instanceof ErrorServidor && error.codigo === 'SIN_CONEXION' &&
+          revision === this.revision && this.credencial && Date.parse(this.credencial.expira) > Date.now()) {
+        return this.perfil();
+      }
+      throw error;
+    }
   }
   async olvidar(): Promise<void> {
     this.revision++; this.credencial = null; this.perfil.set(null);
